@@ -1,6 +1,7 @@
 import React from "react";
 import { X, FileText, Check, Download } from "lucide-react";
 import api from "@/lib/api";
+import ChapterBlocks from "@/components/ChapterBlocks";
 
 export default function DocumentReader({ document, progress, readonly, onClose, onProgressUpdate }) {
   if (!document) return null;
@@ -49,7 +50,11 @@ export default function DocumentReader({ document, progress, readonly, onClose, 
             <p className="font-serif italic text-base text-[var(--bloom-ink-soft)] mb-8">{document.description}</p>
             <div className="bloom-divider mb-8">{document.pages} pages · v1.0 · Draft</div>
 
-            <div className="bloom-prose whitespace-pre-line">{document.body}</div>
+            {document.blocks && document.blocks.length > 0 ? (
+              <ChapterBlocks blocks={document.blocks} />
+            ) : (
+              <div className="bloom-prose whitespace-pre-line">{document.body}</div>
+            )}
 
             <div className="bloom-divider my-10">✦ end of document ✦</div>
 

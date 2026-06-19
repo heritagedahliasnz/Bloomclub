@@ -1997,7 +1997,234 @@ PROSPECTUS_CHAPTERS = [
 
 
 KEY_DOCUMENTS = [
-    {"id": "doc-key-01", "title": "Founding Grower Charter", "category": "key", "description": "The foundational document setting out the principles of the Bloom Club.", "pages": 8},
+    {
+        "id": "doc-key-01",
+        "title": "Founding Grower Charter",
+        "category": "key",
+        "description": "The foundational statement of who we are, what we believe, and how we will grow together.",
+        "pages": 8,
+        "blocks": [
+            {
+                "type": "text",
+                "content": (
+                    "Heritage Bloom Club · Version 1.0 · 2026 / 2027 Founding Grower Release. "
+                    "This Charter is not a legal agreement. It is a statement of who we are, what we believe, "
+                    "and how we intend to grow together. It represents the values that guide our decisions "
+                    "and the culture we hope to build throughout the Bloom Club network."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ A Message To Founding Growers ✦"},
+            {
+                "type": "callout",
+                "content": (
+                    "Thank you. By considering becoming a Founding Grower, you are helping build something that has never existed before."
+                ),
+            },
+            {
+                "type": "text",
+                "content": (
+                    "The Heritage Bloom Club was created with a simple belief: "
+                    "local flower growers deserve better systems, stronger support and more predictable opportunities to succeed."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Our Purpose ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "The Heritage Bloom Club exists to connect local flower growers with local communities through seasonal flower subscriptions. "
+                    "We believe flowers should be grown close to the people who enjoy them. "
+                    "We believe growers should be rewarded fairly for the value they create. "
+                    "We believe technology should support growers, not replace them. "
+                    "Most importantly, we believe independent flower farms have an important role to play in the future of New Zealand agriculture and local communities."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Our Vision ✦"},
+            {
+                "type": "callout",
+                "content": (
+                    "To become New Zealand's most trusted network of local flower growers."
+                ),
+            },
+            {
+                "type": "text",
+                "content": (
+                    "A network where customers know who grows their flowers. "
+                    "A network where growers support one another. "
+                    "A network built on trust, quality, authenticity and community. "
+                    "We are not building one giant flower farm. "
+                    "We are building the strongest network of local flower farms in New Zealand."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Our Mission ✦"},
+            {
+                "type": "text",
+                "content": "To help flower growers build stronger, more sustainable businesses through:",
+            },
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Income & Customers",
+                    "items": [
+                        "Recurring subscription income",
+                        "Customer acquisition",
+                        "Professional marketing",
+                    ],
+                },
+                "right": {
+                    "title": "Tools & Support",
+                    "items": [
+                        "Shared technology",
+                        "Community connection",
+                        "Practical support",
+                    ],
+                },
+                "footer": "Our success will be measured by the success of the growers we serve.",
+            },
+
+            {"type": "heading", "content": "✦ Our Values ✦"},
+            {
+                "type": "values",
+                "items": [
+                    {
+                        "name": "Local First",
+                        "description": (
+                            "We believe local flowers create stronger communities. "
+                            "Whenever possible, flowers should be grown, delivered and enjoyed within the communities they serve."
+                        ),
+                    },
+                    {
+                        "name": "Quality Always",
+                        "description": (
+                            "Every Bloom Box represents the grower, the network and the Bloom Club. "
+                            "We strive to deliver flowers people genuinely love."
+                        ),
+                    },
+                    {
+                        "name": "Independence Matters",
+                        "description": (
+                            "Every grower remains the owner of their own farm, business and future. "
+                            "The Bloom Club exists to strengthen independent growers, not replace them."
+                        ),
+                    },
+                    {
+                        "name": "Community Over Competition",
+                        "description": (
+                            "We believe flower growers achieve more together than they do alone. "
+                            "Knowledge shared strengthens everyone."
+                        ),
+                    },
+                    {
+                        "name": "Success Shared",
+                        "description": (
+                            "When growers succeed, the Bloom Club succeeds. "
+                            "When the Bloom Club succeeds, new opportunities become available for growers. We grow together."
+                        ),
+                    },
+                    {
+                        "name": "Long-Term Thinking",
+                        "description": (
+                            "We are building something designed to last. "
+                            "Every decision should support the long-term health of growers, customers and communities."
+                        ),
+                    },
+                ],
+            },
+
+            {"type": "heading", "content": "✦ What We Ask Of Founding Growers ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "In Your Work",
+                    "items": [
+                        "Deliver flowers with pride",
+                        "Treat customers with respect",
+                        "Represent the Bloom Club professionally",
+                        "Embrace continuous improvement",
+                    ],
+                },
+                "right": {
+                    "title": "In Your Conduct",
+                    "items": [
+                        "Support fellow growers",
+                        "Communicate openly",
+                        "Help shape the future of the network",
+                    ],
+                },
+                "footer": "No grower is expected to be perfect. Every grower is expected to care.",
+            },
+
+            {"type": "heading", "content": "✦ What Growers Can Expect From Heritage ✦"},
+            {
+                "type": "text",
+                "content": "As the Bloom Club grows, Heritage commits to:",
+            },
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Investment",
+                    "items": [
+                        "Investing in technology",
+                        "Investing in marketing",
+                        "Investing in customer acquisition",
+                    ],
+                },
+                "right": {
+                    "title": "Partnership",
+                    "items": [
+                        "Listening to grower feedback",
+                        "Supporting grower success",
+                        "Protecting the reputation of the network",
+                        "Continuing to improve the platform",
+                    ],
+                },
+                "footer": "We will never stop working to create more opportunities for local flower growers.",
+            },
+
+            {"type": "heading", "content": "✦ The Founding Grower Commitment ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Founding Growers occupy a unique place in the history of the Heritage Bloom Club. "
+                    "The systems we build. The standards we establish. The culture we create. The reputation we earn. "
+                    "All of these things will be shaped by the growers who join us at the beginning."
+                ),
+            },
+            {
+                "type": "callout",
+                "content": (
+                    "The opportunity to become a Founding Grower exists only once. "
+                    "Your contribution will help define what the Bloom Club becomes for years to come."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Our Guiding Principle ✦"},
+            {"type": "tagline", "content": "Local Flowers. Local Growers. Local Communities."},
+            {
+                "type": "text",
+                "content": (
+                    "These three ideas sit at the centre of everything we do. "
+                    "If we remain true to them, the opportunities ahead are extraordinary."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Welcome ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Thank you for considering becoming a Founding Grower. "
+                    "We look forward to building the future of local flower farming together.\n\n"
+                    "Kayla Roche\n"
+                    "Founder & Managing Director\n"
+                    "Heritage Dahlias NZ Ltd\n"
+                    "The Heritage Bloom Club"
+                ),
+            },
+        ],
+    },
     {"id": "doc-key-02", "title": "Grower Handbook", "category": "key", "description": "Your day-to-day reference for life as a Bloom Club grower.", "pages": 24},
     {"id": "doc-key-03", "title": "Brand Standards Guide", "category": "key", "description": "Visual identity, packaging, photography and social media standards.", "pages": 16},
     {"id": "doc-key-04", "title": "Bloom Box Standards", "category": "key", "description": "Exactly how every Bloom Box should look, feel and smell.", "pages": 12},
@@ -2049,7 +2276,10 @@ def all_documents():
     docs = []
     for d in KEY_DOCUMENTS + FINANCIAL_DOCUMENTS + LEGAL_DOCUMENTS:
         d = dict(d)
-        d["body"] = _doc_body(d)
+        if "blocks" not in d:
+            d["body"] = _doc_body(d)
+        else:
+            d.setdefault("body", "")
         docs.append(d)
     return docs
 
