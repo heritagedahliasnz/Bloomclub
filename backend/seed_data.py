@@ -1287,27 +1287,368 @@ PROSPECTUS_CHAPTERS = [
     {
         "id": "ch-14",
         "number": 14,
-        "title": "Governance & Terms",
-        "subtitle": "How decisions are made.",
-        "read_minutes": 5,
-        "body": (
-            "The Bloom Club is governed by a Founding Grower Council (5 elected growers + 2 Heritage representatives). "
-            "The Council meets quarterly to review policy, pricing, brand direction and grower welfare. "
-            "Founding Growers have a binding vote on all matters affecting grower revenue. "
-            "Heritage retains rights over brand, technology and subscriber relationships."
-        ),
+        "title": "Governance & Operating Framework",
+        "subtitle": "A handshake and a framework, not a contract.",
+        "read_minutes": 4,
+        "body": "",
+        "blocks": [
+            {
+                "type": "text",
+                "content": (
+                    "By this point in the prospectus, the opportunity should speak for itself. "
+                    "This chapter exists to provide reassurance and clarity — not legal detail. "
+                    "The binding agreements that govern the relationship between each grower and Heritage are presented "
+                    "(and signed) in Stage 3 of the application portal. What follows here is the operating framework "
+                    "that sits underneath all of those documents."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Operating Framework At A Glance ✦"},
+            {
+                "type": "flow",
+                "steps": [
+                    "Independent Growers",
+                    "Shared Systems",
+                    "Shared Standards",
+                    "Shared Success",
+                ],
+                "footer": (
+                    "The purpose of the operating framework is to provide clarity, consistency and confidence "
+                    "while preserving the independence of every participating flower farm."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Independent Contractor Relationship ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Each grower operates as an independent contractor to Heritage Dahlias NZ Ltd. "
+                    "There is no employment relationship, no franchise agreement and no transfer of farm ownership. "
+                    "Heritage does not direct day-to-day farm operations. Growers do not represent Heritage outside the Bloom Club. "
+                    "The relationship is straightforward, professional and clearly defined."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Who Owns What? ✦"},
+            {
+                "type": "checklist",
+                "headers": ["Asset", "Owner"],
+                "show_checks": False,
+                "rows": [
+                    {"label": "Grower's Farm", "value": "Grower"},
+                    {"label": "Grower's Brand", "value": "Grower"},
+                    {"label": "Growing Methods", "value": "Grower"},
+                    {"label": "Equipment & Infrastructure", "value": "Grower"},
+                    {"label": "Bloom Club Brand", "value": "Heritage"},
+                    {"label": "Bloom Club Website", "value": "Heritage"},
+                    {"label": "Growers Portal", "value": "Heritage"},
+                    {"label": "Marketing Systems", "value": "Heritage"},
+                    {"label": "Packaging Systems", "value": "Heritage"},
+                ],
+                "footer": "The Bloom Club strengthens existing businesses rather than replacing them.",
+            },
+
+            {"type": "heading", "content": "✦ Responsibilities Summary ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Grower Responsibilities",
+                    "items": [
+                        "Growing flowers",
+                        "Harvesting and conditioning",
+                        "Packing Bloom Boxes",
+                        "Delivering subscriptions",
+                        "Maintaining quality standards",
+                        "Professional customer interactions",
+                    ],
+                },
+                "right": {
+                    "title": "Heritage Responsibilities",
+                    "items": [
+                        "Marketing",
+                        "Customer acquisition",
+                        "Subscriber management",
+                        "Payment processing",
+                        "Website management",
+                        "Technology development",
+                        "Customer support",
+                        "Network growth",
+                    ],
+                },
+                "footer": "Clear responsibilities create stronger outcomes for everyone involved.",
+            },
+
+            {
+                "type": "text",
+                "content": (
+                    "Note: detailed explanations of the revenue share, fortnightly invoicing, active subscriber definitions "
+                    "and Success Bonus tiers can be found in earlier chapters (Bloom Club Model, Revenue & Financial Structure, "
+                    "and Founding Grower Program & Benefits). The full legal terms are presented in Stage 3 of the application."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Service Interruptions & Managing Challenges ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Flower farming is, by its nature, subject to weather, biology and the unexpected. "
+                    "When a delivery period is at risk — illness, weather event, crop failure, supply chain disruption — "
+                    "the Bloom Club is designed to respond as a network rather than leaving any single grower exposed."
+                ),
+            },
+            {
+                "type": "flow",
+                "steps": [
+                    "Grower notifies Heritage",
+                    "Alternative solutions explored",
+                    "Customer communication coordinated",
+                    "Service disruption minimised",
+                    "Network support activated where possible",
+                ],
+                "footer": "The objective is continuity, communication and customer care.",
+            },
+
+            {"type": "heading", "content": "✦ Bloom Club Values ✦"},
+            {
+                "type": "values",
+                "items": [
+                    {"name": "Respect", "description": "For growers, customers and communities."},
+                    {"name": "Quality", "description": "Flowers people genuinely love."},
+                    {"name": "Transparency", "description": "Clear communication and honest relationships."},
+                    {"name": "Collaboration", "description": "Supporting one another to achieve better outcomes."},
+                    {"name": "Sustainability", "description": "Building businesses designed to thrive long term."},
+                ],
+            },
+            {
+                "type": "text",
+                "content": "These values guide every decision made within the Bloom Club network.",
+            },
+
+            {"type": "heading", "content": "✦ A Framework Built On Confidence ✦"},
+            {
+                "type": "callout",
+                "content": "The Heritage Bloom Club operating framework exists to create confidence.",
+            },
+            {
+                "type": "text",
+                "content": (
+                    "Confidence for growers. Confidence for customers. Confidence in the long-term future of the network. "
+                    "By combining clear expectations, shared standards and independent ownership, "
+                    "the Bloom Club creates a structure capable of supporting sustainable growth "
+                    "while preserving the spirit of local flower farming."
+                ),
+            },
+            {"type": "tagline", "content": "Clear Expectations. Shared Standards. Stronger Businesses."},
+
+            {"type": "heading", "content": "✦ The Bloom Club Framework ✦"},
+            {
+                "type": "flow",
+                "steps": [
+                    "Growers",
+                    "Standards",
+                    "Systems",
+                    "Customers",
+                    "Trust",
+                    "Growth",
+                ],
+            },
+        ],
     },
     {
         "id": "ch-15",
         "number": 15,
         "title": "Five-Year Vision",
-        "subtitle": "Where we are going.",
+        "subtitle": "Where the Bloom Club is going.",
         "read_minutes": 4,
-        "body": (
-            "By 2031 the Heritage Bloom Club aims to support 60 Founding Growers across New Zealand, "
-            "delivering to 10,000 households, and returning over $9 million annually to local flower farms. "
-            "Beyond numbers: a generational shift back to seasonal, local, ethically-grown flowers in every Kiwi home that wants them."
-        ),
+        "body": "",
+        "blocks": [
+            {
+                "type": "text",
+                "content": (
+                    "The Heritage Bloom Club is not designed for a single season. "
+                    "It is designed to become the home of local flowers in New Zealand. "
+                    "What follows is the roadmap that guides every decision — from the first Founding Grower we accept, "
+                    "to the regions we activate, to the community we are quietly building together."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ The Five-Year Roadmap ✦"},
+            {
+                "type": "roadmap",
+                "items": [
+                    {
+                        "year": "Year 1",
+                        "phase": "Foundation",
+                        "bullets": [
+                            "Launch the Bloom Club",
+                            "Support Founding Growers",
+                            "Build subscriber communities",
+                            "Refine systems and operations",
+                            "Validate the subscription model",
+                        ],
+                        "objective": "Build a model worth scaling.",
+                    },
+                    {
+                        "year": "Year 2",
+                        "phase": "Optimisation",
+                        "bullets": [
+                            "Increase subscriber retention",
+                            "Strengthen regional grower networks",
+                            "Improve forecasting and planning",
+                            "Expand technology and automation",
+                        ],
+                        "objective": "Turn subscribers into returning customers.",
+                    },
+                    {
+                        "year": "Year 3",
+                        "phase": "Expansion",
+                        "bullets": [
+                            "Enter additional regions",
+                            "Grow national awareness",
+                            "Increase grower participation",
+                            "Expand customer acquisition",
+                        ],
+                        "objective": "Build a recognised national network.",
+                    },
+                    {
+                        "year": "Year 4",
+                        "phase": "Community",
+                        "bullets": [
+                            "Grow regional leadership",
+                            "Introduce grower events",
+                            "Encourage collaboration",
+                            "Strengthen network culture",
+                        ],
+                        "objective": "Build a community, not just a platform.",
+                    },
+                    {
+                        "year": "Year 5",
+                        "phase": "Leadership",
+                        "bullets": [
+                            "Become New Zealand's most trusted local flower subscription network",
+                            "Create strong regional coverage",
+                            "Support thriving independent growers",
+                            "Establish long-term sustainability",
+                        ],
+                        "objective": "Become the home of local flowers in New Zealand.",
+                    },
+                ],
+            },
+
+            {"type": "heading", "content": "✦ Future Opportunities ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Beyond the core Bloom Box subscription, the platform is designed to support a growing range of seasonal "
+                    "and complementary opportunities. Each new initiative builds on the same foundation: connecting customers "
+                    "with local flower growers."
+                ),
+            },
+            {
+                "type": "columns",
+                "columns": [
+                    {
+                        "title": "Seasonal",
+                        "items": [
+                            "Mother's Day Collections",
+                            "Christmas Flower Collections",
+                            "Premium Seasonal Releases",
+                        ],
+                    },
+                    {
+                        "title": "Experiences",
+                        "items": [
+                            "Workshops & Experiences",
+                            "Farm Events",
+                            "Educational Programs",
+                        ],
+                    },
+                    {
+                        "title": "Network",
+                        "items": [
+                            "Corporate Flower Programs",
+                            "Wedding Referral Networks",
+                            "Exclusive Subscriber Products",
+                        ],
+                    },
+                ],
+                "footer": "Every opportunity builds upon the same foundation: connecting customers with local flower growers.",
+            },
+
+            {"type": "heading", "content": "✦ What Success Looks Like ✦"},
+            {
+                "type": "columns",
+                "columns": [
+                    {
+                        "title": "For Growers",
+                        "items": [
+                            "Predictable seasonal income",
+                            "Loyal returning subscribers",
+                            "Reduced marketing pressure",
+                            "Better cashflow",
+                            "Greater confidence",
+                            "Stronger businesses",
+                        ],
+                    },
+                    {
+                        "title": "For Customers",
+                        "items": [
+                            "Fresh local flowers",
+                            "Seasonal experiences",
+                            "Meaningful grower connections",
+                            "Trusted subscriptions",
+                            "Consistent quality",
+                        ],
+                    },
+                    {
+                        "title": "For Communities",
+                        "items": [
+                            "Stronger local farms",
+                            "Local economic activity",
+                            "Greater appreciation for flower farming",
+                            "More resilient regional businesses",
+                        ],
+                    },
+                ],
+            },
+
+            {"type": "heading", "content": "✦ How We Will Measure Success ✦"},
+            {
+                "type": "callout",
+                "content": (
+                    "Five years from now, success will not be measured solely by subscriber numbers, revenue or regional coverage."
+                ),
+            },
+            {
+                "type": "text",
+                "content": (
+                    "Success will be measured by the strength of the growers behind the network. "
+                    "By the number of flower farms operating with greater confidence. "
+                    "By the communities choosing to support local flowers. "
+                    "By the businesses that become more resilient, more profitable and more sustainable because they chose to grow together."
+                ),
+            },
+            {
+                "type": "callout",
+                "content": (
+                    "The Heritage Bloom Club is not simply building a subscription platform. "
+                    "We are building the future of local flower farming in New Zealand."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ The Bloom Club Vision ✦"},
+            {
+                "type": "flow",
+                "steps": [
+                    "2026 · Launch",
+                    "2027 · Growth",
+                    "2028 · Expansion",
+                    "2029 · Community",
+                    "2030 · National Network",
+                ],
+                "footer": "Five years. One quiet revolution in how New Zealand grows and receives its flowers.",
+            },
+        ],
     },
     {
         "id": "ch-16",

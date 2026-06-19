@@ -1,5 +1,5 @@
 import React from "react";
-import { Check, ArrowDown, ArrowRight, Sprout, Globe, CreditCard, Cog, Truck, Box, Heart } from "lucide-react";
+import { Check, ArrowDown, ArrowRight, Sprout, Globe, CreditCard, Cog, Truck, Box, Heart, Leaf } from "lucide-react";
 
 /* ---------------------------------------------------------------------------
    ChapterBlocks — renders structured visual blocks within a chapter.
@@ -206,6 +206,78 @@ function Block({ block }) {
 
     case "nz_map":
       return <NZNetworkMap block={block} />;
+
+    case "values":
+      return (
+        <div className="my-10 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 max-w-3xl mx-auto">
+          {block.items.map((v, i) => (
+            <div key={i} className="flex gap-4">
+              <Leaf size={22} strokeWidth={1.5} className="text-[var(--bloom-brand)] mt-1 shrink-0" />
+              <div>
+                <h4 className="font-serif text-xl mb-1">{v.name}</h4>
+                <p className="text-sm text-[var(--bloom-ink-soft)] leading-relaxed">{v.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      );
+
+    case "columns": {
+      const count = block.columns.length;
+      const colClass = count === 3
+        ? "md:grid-cols-3"
+        : count === 4
+        ? "md:grid-cols-2 lg:grid-cols-4"
+        : "md:grid-cols-2";
+      return (
+        <div className="my-10">
+          <div className={`grid grid-cols-1 ${colClass} gap-px bg-[var(--bloom-border)] border border-[var(--bloom-border)]`}>
+            {block.columns.map((c, i) => (
+              <ColumnPanel key={i} title={c.title} items={c.items} />
+            ))}
+          </div>
+          {block.footer && (
+            <p className="text-center font-serif italic text-base text-[var(--bloom-ink-soft)] mt-6 max-w-xl mx-auto">
+              {block.footer}
+            </p>
+          )}
+        </div>
+      );
+    }
+
+    case "roadmap":
+      return (
+        <div className="my-10 space-y-6 max-w-2xl mx-auto">
+          {block.items.map((r, i) => (
+            <React.Fragment key={i}>
+              <div className="border border-[var(--bloom-border)] bg-[var(--bloom-bg)] p-6 md:p-8">
+                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-4">
+                  <span className="font-serif text-3xl text-[var(--bloom-brand)]">{r.year}</span>
+                  <span className="text-[10px] tracking-[0.25em] uppercase text-[var(--bloom-ink-muted)]">
+                    {r.phase}
+                  </span>
+                </div>
+                <ul className="space-y-2 mb-5">
+                  {r.bullets.map((b, j) => (
+                    <li key={j} className="flex items-start gap-3 text-sm leading-relaxed">
+                      <Leaf size={12} strokeWidth={1.5} className="text-[var(--bloom-brand)] mt-1.5 shrink-0" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="border-t border-[var(--bloom-border)] pt-4 font-serif italic text-base text-[var(--bloom-ink-soft)]">
+                  Objective: {r.objective}
+                </div>
+              </div>
+              {i < block.items.length - 1 && (
+                <div className="flex justify-center">
+                  <ArrowDown size={16} strokeWidth={1.5} className="text-[var(--bloom-brand)]" />
+                </div>
+              )}
+            </React.Fragment>
+          ))}
+        </div>
+      );
 
     default:
       return null;
