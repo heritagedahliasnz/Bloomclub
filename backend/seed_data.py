@@ -2225,7 +2225,245 @@ KEY_DOCUMENTS = [
             },
         ],
     },
-    {"id": "doc-key-02", "title": "Grower Handbook", "category": "key", "description": "Your day-to-day reference for life as a Bloom Club grower.", "pages": 24},
+    {
+        "id": "doc-key-02",
+        "title": "Grower Handbook",
+        "category": "key",
+        "description": "Your day-to-day reference for life as a Bloom Club grower.",
+        "pages": 24,
+        "blocks": [
+            {
+                "type": "text",
+                "content": (
+                    "Welcome to the Grower Handbook. This is your day-to-day reference — "
+                    "everything you need to run your Bloom Club operations from the moment a delivery is scheduled "
+                    "through to the final renewal of the season. Bookmark it. Return to it. It exists for you."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ How To Use This Handbook ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Read End To End",
+                    "items": [
+                        "First week as a Founding Grower",
+                        "Before your first delivery",
+                        "Start of each new season",
+                    ],
+                },
+                "right": {
+                    "title": "Reference Only",
+                    "items": [
+                        "Mid-season operational questions",
+                        "Troubleshooting a specific issue",
+                        "Refreshing a process you already know",
+                    ],
+                },
+            },
+
+            {"type": "heading", "content": "✦ Your First 30 Days ✦"},
+            {
+                "type": "roadmap",
+                "items": [
+                    {
+                        "year": "Week 1",
+                        "phase": "Setup",
+                        "bullets": [
+                            "Confirm Growers Portal access and complete your profile",
+                            "Review the Brand Standards Guide and Bloom Box Standards",
+                            "Receive and unpack your Founding Grower Kit",
+                            "Set your initial subscriber capacity and delivery radius",
+                        ],
+                        "objective": "Be ready to receive your first assigned subscribers.",
+                    },
+                    {
+                        "year": "Week 2",
+                        "phase": "Practice",
+                        "bullets": [
+                            "Pack a practice Bloom Box (each size)",
+                            "Photograph and submit for Heritage review",
+                            "Test your delivery route with a sample drop",
+                            "Confirm your business banking and invoicing setup",
+                        ],
+                        "objective": "Iron out every operational wrinkle before the season starts.",
+                    },
+                    {
+                        "year": "Week 3",
+                        "phase": "Launch",
+                        "bullets": [
+                            "First subscribers assigned via the Growers Portal",
+                            "Welcome message sent through the platform",
+                            "Confirm fortnight delivery schedule",
+                            "Begin harvest planning for delivery week 1",
+                        ],
+                        "objective": "First Bloom Box delivered, photographed, and logged.",
+                    },
+                    {
+                        "year": "Week 4",
+                        "phase": "Rhythm",
+                        "bullets": [
+                            "Review subscriber feedback in the portal",
+                            "Adjust capacity if needed",
+                            "Submit first fortnightly invoice (auto-generated)",
+                            "Receive your first Bloom Club payment",
+                        ],
+                        "objective": "A repeatable weekly rhythm that scales for the rest of the season.",
+                    },
+                ],
+            },
+
+            {"type": "heading", "content": "✦ The Weekly Operating Rhythm ✦"},
+            {
+                "type": "flow",
+                "steps": [
+                    "Sunday — Review subscriber list in Portal",
+                    "Monday — Plan harvest, confirm volumes",
+                    "Tuesday → Wednesday — Harvest and condition",
+                    "Thursday — Pack Bloom Boxes",
+                    "Friday — Deliver and photograph",
+                    "Saturday — Mark deliveries complete, log feedback",
+                ],
+                "footer": "Adjust the days to suit your region's delivery schedule. The order of operations stays the same.",
+            },
+
+            {"type": "heading", "content": "✦ Harvest & Conditioning Standards ✦"},
+            {
+                "type": "checklist",
+                "headers": ["Standard", "Requirement"],
+                "show_checks": False,
+                "rows": [
+                    {"label": "Cut Timing", "value": "Within 24 hrs of pack"},
+                    {"label": "Cut Time Of Day", "value": "Early morning or evening"},
+                    {"label": "Conditioning Time", "value": "Min. 6 hours in clean water"},
+                    {"label": "Stem Length", "value": "On-grade for box size"},
+                    {"label": "Quality Filter", "value": "Pre-pack inspection per stem"},
+                ],
+            },
+
+            {"type": "heading", "content": "✦ Packing A Bloom Box ✦"},
+            {
+                "type": "flow",
+                "steps": [
+                    "Wrap base in tissue (kraft side out)",
+                    "Layer feature blooms first, supported by foliage",
+                    "Add textural fillers around feature stems",
+                    "Top with care card + signed seasonal note",
+                    "Twine-tie, seal with Heritage label, photograph",
+                ],
+                "footer": "The whole pack should take 8–12 minutes once you've found your rhythm.",
+            },
+
+            {"type": "heading", "content": "✦ Delivery Standards ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Before Delivery",
+                    "items": [
+                        "Confirm address in Portal",
+                        "Send subscriber message via Portal",
+                        "Keep boxes shaded, not refrigerated",
+                    ],
+                },
+                "right": {
+                    "title": "At Delivery",
+                    "items": [
+                        "Place out of direct sun if no-one home",
+                        "Photo of delivered box uploaded to Portal",
+                        "Mark delivery complete in Portal",
+                    ],
+                },
+                "footer": "Failed deliveries: re-attempt within 24 hours and notify Heritage if unable.",
+            },
+
+            {"type": "heading", "content": "✦ Communicating With Subscribers ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "All subscriber communication flows through the Growers Portal so Heritage can support you if something escalates. "
+                    "Direct contact (text, phone) is fine for delivery logistics, but anything related to a subscription, complaint or refund "
+                    "should be logged in the Portal. Three rules: be warm, be honest, be brief."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ The Growers Portal — Quick Reference ✦"},
+            {
+                "type": "checklist",
+                "headers": ["I Need To...", "Where In The Portal"],
+                "show_checks": False,
+                "rows": [
+                    {"label": "Check my subscriber list", "value": "Subscribers tab"},
+                    {"label": "Mark a delivery complete", "value": "Deliveries → This Week"},
+                    {"label": "Upload a delivery photo", "value": "Delivery row → Camera icon"},
+                    {"label": "Pause my capacity for a week", "value": "Settings → Pause Period"},
+                    {"label": "Generate an invoice", "value": "Payments → Generate Invoice"},
+                    {"label": "Update delivery radius", "value": "Settings → Service Area"},
+                    {"label": "Contact Heritage", "value": "Support → New Message"},
+                ],
+            },
+
+            {"type": "heading", "content": "✦ Quality Self-Check ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Run this quick self-check immediately before sealing each box. If you can't tick all five, "
+                    "the box is not ready to leave the farm."
+                ),
+            },
+            {
+                "type": "checklist",
+                "headers": ["Check", "Confirmed"],
+                "rows": [
+                    {"label": "All stems are within 24 hrs of cut and 6 hrs of hydration", "value": "Yes"},
+                    {"label": "Zero pest, disease or petal damage", "value": "Yes"},
+                    {"label": "Stem count matches box size (S 8+ / M 12+ / L 18+)", "value": "Yes"},
+                    {"label": "Heritage branding visible and clean", "value": "Yes"},
+                    {"label": "Grower-signed seasonal note enclosed", "value": "Yes"},
+                ],
+            },
+
+            {"type": "heading", "content": "✦ When Things Go Wrong ✦"},
+            {
+                "type": "flow",
+                "steps": [
+                    "Notify Heritage immediately via Portal",
+                    "Photograph the issue (crop, weather, damage)",
+                    "Heritage works with you on next steps",
+                    "Subscriber communication coordinated",
+                    "Network support activated if needed",
+                ],
+                "footer": "Risk is shared. The network exists, in part, for moments like these.",
+            },
+
+            {"type": "heading", "content": "✦ End Of Season ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Final Two Weeks",
+                    "items": [
+                        "Send subscribers a seasonal thank-you note",
+                        "Final delivery photo + Portal sign-off",
+                        "Final fortnightly invoice generated",
+                    ],
+                },
+                "right": {
+                    "title": "Within 30 Days",
+                    "items": [
+                        "Season debrief with Heritage (15 min call)",
+                        "Success Bonus calculated and paid",
+                        "Renewal planning for next season begins",
+                    ],
+                },
+            },
+
+            {"type": "heading", "content": "✦ One Last Thing ✦"},
+            {
+                "type": "callout",
+                "content": "When in doubt, pick up the phone. We're a network, not a portal.",
+            },
+            {"type": "tagline", "content": "Less Administration. More Flowers. Better Businesses."},
+        ],
+    },
     {"id": "doc-key-03", "title": "Brand Standards Guide", "category": "key", "description": "Visual identity, packaging, photography and social media standards.", "pages": 16},
     {"id": "doc-key-04", "title": "Bloom Box Standards", "category": "key", "description": "Exactly how every Bloom Box should look, feel and smell.", "pages": 12},
     {"id": "doc-key-05", "title": "Quality Assurance Guide", "category": "key", "description": "Stem-level quality requirements, audit process and remediation steps.", "pages": 10},
