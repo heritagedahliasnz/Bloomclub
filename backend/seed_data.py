@@ -1654,13 +1654,102 @@ PROSPECTUS_CHAPTERS = [
         "id": "ch-16",
         "number": 16,
         "title": "Becoming A Founding Grower",
-        "subtitle": "Your next step.",
+        "subtitle": "Short, practical, and ready when you are.",
         "read_minutes": 3,
-        "body": (
-            "If you have read this far — thank you. The next step is to complete the Knowledge Check, "
-            "sign the Acknowledgement, and proceed to Stage 3 where you will register, sign agreements, and activate your membership. "
-            "We are quietly thrilled that you are considering this journey with us."
-        ),
+        "body": "",
+        "blocks": [
+            {
+                "type": "text",
+                "content": (
+                    "The Heritage Bloom Club is opening applications for its founding cohort of growers. "
+                    "This chapter outlines what we are looking for, what is required, and how the application process works "
+                    "from first enquiry through to becoming an active grower in the network."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Who We Are Looking For ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Essential",
+                    "items": [
+                        "An existing or developing flower farm",
+                        "Pride in quality and presentation",
+                        "Reliable delivery capability within a region",
+                        "Genuine love of the craft",
+                    ],
+                },
+                "right": {
+                    "title": "Helpful (but not required)",
+                    "items": [
+                        "Existing customer relationships",
+                        "Experience with dahlias or seasonal cut flowers",
+                        "Active local presence (markets, socials, events)",
+                        "Curiosity about working as part of a network",
+                    ],
+                },
+            },
+
+            {"type": "heading", "content": "✦ Minimum Requirements ✦"},
+            {
+                "type": "checklist",
+                "headers": ["Requirement", "Confirmed"],
+                "rows": [
+                    {"label": "Growing space and capacity to fulfil seasonal subscriptions", "value": "Yes"},
+                    {"label": "Independent contractor status (sole trader or company)", "value": "Yes"},
+                    {"label": "Reliable local delivery method", "value": "Yes"},
+                    {"label": "Mobile internet access for the Growers Portal", "value": "Yes"},
+                    {"label": "Commitment to Bloom Club presentation standards", "value": "Yes"},
+                ],
+                "footer": "If any of these are uncertain, a conversation with Heritage will help clarify before applying.",
+            },
+
+            {"type": "heading", "content": "✦ The Application Journey ✦"},
+            {
+                "type": "flow",
+                "steps": [
+                    "Application Submitted",
+                    "Heritage Review",
+                    "Interview & Questions",
+                    "Approval Notification",
+                    "Document Signing",
+                    "Growers Portal Setup",
+                    "Launch Preparation",
+                    "Active Grower",
+                ],
+                "footer": "From application to active status typically takes two to four weeks.",
+            },
+
+            {"type": "heading", "content": "✦ Onboarding & Launch Support ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Approved growers receive their Founding Grower Kit, a tailored Growers Portal setup, "
+                    "and a guided run-through with Heritage covering subscriber assignment, packing standards, photography, "
+                    "and the first season's delivery schedule. We support every step before the first Bloom Box leaves the farm."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ The Future Is Local ✦"},
+            {
+                "type": "callout",
+                "content": (
+                    "The Heritage Bloom Club was created because we believe local flower farming deserves a stronger future."
+                ),
+            },
+            {
+                "type": "text",
+                "content": (
+                    "A future with predictable income. A future with loyal customers. "
+                    "A future where growers spend more time growing and less time chasing sales. "
+                    "The growers who join us today will help shape what that future looks like. "
+                    "We're not building one giant flower farm. "
+                    "We're building New Zealand's strongest network of local flower farms."
+                ),
+            },
+            {"type": "tagline", "content": "Local Flowers. Local Growers. Local Communities."},
+            {"type": "tagline", "content": "Applications Now Open."},
+        ],
     },
 ]
 
