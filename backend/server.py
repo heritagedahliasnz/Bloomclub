@@ -734,6 +734,76 @@ class WaitlistStatusIn(BaseModel):
     status: Literal["new", "invited", "subscribed", "declined"]
 
 
+class InviteGrowerIn(BaseModel):
+    name: str = Field(min_length=2, max_length=120)
+    email: EmailStr
+    farm_name: Optional[str] = ""
+    region: Optional[str] = ""
+
+
+def _generate_temp_password() -> str:
+    import secrets
+    import string
+    # Memorable but secure: 3 syllables + 2 digits + symbol
+    alpha = string.ascii_letters
+    body = "".join(secrets.choice(alpha) for _ in range(8))
+    return f"Bloom-{body}{secrets.randbelow(90) + 10}"
+
+
+@api.post("/admin/growers")
+async def admin_invite_grower(payload: InviteGrowerIn, admin: dict = Depends(require_admin)):
+    email = payload.email.lower().strip()
+    existing = await db.users.find_one({"email": email})
+    if existing:
+        raise HTTPException(status_code=400, detail="An account with this email already exists.")
+    temp_password = _generate_temp_password()
+    user_doc = {
+        "id": str(uuid.uuid4()),
+        "name": payload.name.strip(),
+        "email": email,
+        "password_hash": hash_password(temp_password),
+        "role": "grower",
+        "farm_name": (payload.farm_name or "").strip(),
+        "region": (payload.region or "").strip(),
+        "created_at": utcnow_iso(),
+        "invited_by": admin["id"],
+        "invited_at": utcnow_iso(),
+        "must_change_password": True,
+    }
+    await db.users.insert_one(user_doc)
+    await db.progress.insert_one({
+        "user_id": user_doc["id"],
+        "chapters": {},
+        "documents": {},
+        "knowledge_check": None,
+        "acknowledgement": None,
+        "stage3_unlocked": False,
+        "updated_at": utcnow_iso(),
+    })
+    return {
+        "user": user_public(user_doc) | {"farm_name": user_doc["farm_name"], "region": user_doc["region"]},
+        "temp_password": temp_password,
+    }
+
+
+@api.post("/admin/growers/{user_id}/reset-password")
+async def admin_reset_grower_password(user_id: str, admin: dict = Depends(require_admin)):
+    g = await db.users.find_one({"id": user_id, "role": "grower"})
+    if not g:
+        raise HTTPException(status_code=404, detail="Grower not found")
+    temp_password = _generate_temp_password()
+    await db.users.update_one(
+        {"id": user_id},
+        {"$set": {
+            "password_hash": hash_password(temp_password),
+            "must_change_password": True,
+            "password_reset_by": admin["id"],
+            "password_reset_at": utcnow_iso(),
+        }},
+    )
+    return {"temp_password": temp_password}
+
+
 @api.post("/admin/waitlist/{entry_id}/status")
 async def admin_waitlist_status(entry_id: str, payload: WaitlistStatusIn, admin: dict = Depends(require_admin)):
     res = await db.waitlist.update_one(

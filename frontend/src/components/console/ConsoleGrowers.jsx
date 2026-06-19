@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import api from "@/lib/api";
-import { Search, ChevronLeft, Sparkles, Sprout, FileText, BookOpen, UserCheck, X, ExternalLink, Mail } from "lucide-react";
+import { Search, ChevronLeft, Sparkles, Sprout, FileText, BookOpen, UserCheck, X, Mail, UserPlus, Key, Copy } from "lucide-react";
+import InviteGrowerModal from "@/components/console/InviteGrowerModal";
 
 const STAGE_META = {
   registered: { label: "Registered", icon: UserCheck, color: "text-[var(--bloom-ink-muted)]" },
@@ -27,6 +28,7 @@ export default function ConsoleGrowers() {
   const [q, setQ] = useState("");
   const [stage, setStage] = useState("");
   const [selected, setSelected] = useState(null);
+  const [showInvite, setShowInvite] = useState(false);
 
   const load = async () => {
     setLoading(true);
@@ -47,10 +49,15 @@ export default function ConsoleGrowers() {
 
   return (
     <div data-testid="console-growers">
-      <div className="mb-8">
-        <div className="text-[10px] tracking-[0.3em] uppercase text-[var(--bloom-ink-muted)] mb-1">Heritage Bloom Club</div>
-        <h1 className="font-serif text-5xl md:text-6xl leading-none">Growers</h1>
-        <p className="font-serif italic text-lg text-[var(--bloom-ink-soft)] mt-3">Every soul in the orchard — from the first sign-up to the activated Founding Grower.</p>
+      <div className="mb-8 flex items-end justify-between flex-wrap gap-4">
+        <div>
+          <div className="text-[10px] tracking-[0.3em] uppercase text-[var(--bloom-ink-muted)] mb-1">Heritage Bloom Club</div>
+          <h1 className="font-serif text-5xl md:text-6xl leading-none">Growers</h1>
+          <p className="font-serif italic text-lg text-[var(--bloom-ink-soft)] mt-3">Every soul in the orchard — from the first sign-up to the activated Founding Grower.</p>
+        </div>
+        <button onClick={() => setShowInvite(true)} className="bloom-btn bloom-btn-primary" data-testid="invite-grower-btn">
+          <UserPlus size={14} /> Invite a Grower
+        </button>
       </div>
 
       {/* Filter / Search */}
@@ -129,11 +136,21 @@ export default function ConsoleGrowers() {
       )}
 
       {selected && <GrowerDrawer data={selected} onClose={() => setSelected(null)} />}
+      {showInvite && (
+        <InviteGrowerModal
+          onClose={() => setShowInvite(false)}
+          onInvited={() => { load(); }}
+        />
+      )}
     </div>
   );
 }
 
 function GrowerDrawer({ data, onClose }) {
+  const [resetPw, setResetPw] = useState(null);
+  const [resetBusy, setResetBusy] = useState(false);
+  const [copied, setCopied] = useState(false);
+
   if (data.loading) {
     return (
       <div className="fixed inset-0 z-50 bg-[var(--bloom-ink)]/60 backdrop-blur-sm flex items-center justify-center">
@@ -142,6 +159,24 @@ function GrowerDrawer({ data, onClose }) {
     );
   }
   const { user, summary, application, signature_status } = data;
+
+  const doReset = async () => {
+    if (!window.confirm(`Generate a new temporary password for ${user.name}? Their current password will stop working.`)) return;
+    setResetBusy(true);
+    try {
+      const { data: r } = await api.post(`/admin/growers/${user.id}/reset-password`);
+      setResetPw(r.temp_password);
+    } finally {
+      setResetBusy(false);
+    }
+  };
+
+  const copyPw = () => {
+    navigator.clipboard.writeText(resetPw);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+
   return (
     <div className="fixed inset-0 z-50 bg-[var(--bloom-ink)]/60 backdrop-blur-sm" onClick={onClose} data-testid="grower-drawer-overlay">
       <div className="absolute right-0 top-0 bottom-0 w-full md:w-[720px] bg-[var(--bloom-bg)] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
@@ -208,8 +243,26 @@ function GrowerDrawer({ data, onClose }) {
           {/* Quick links */}
           <div className="mt-8 flex gap-3 flex-wrap border-t border-[var(--bloom-border)] pt-6">
             <a href={`mailto:${user.email}`} className="bloom-btn bloom-btn-outline text-xs"><Mail size={12} /> Send email</a>
+            <button onClick={doReset} disabled={resetBusy} className="bloom-btn bloom-btn-outline text-xs" data-testid="grower-reset-password">
+              <Key size={12} /> {resetBusy ? "Resetting…" : "Reset password"}
+            </button>
             <span className="text-xs text-[var(--bloom-ink-muted)] italic font-serif self-center">Created {new Date(user.created_at).toLocaleDateString()}</span>
           </div>
+
+          {resetPw && (
+            <div className="mt-4 border border-[var(--bloom-border)] bg-[var(--bloom-surface)] p-5" data-testid="grower-reset-password-result">
+              <div className="bloom-label mb-2">New temporary password</div>
+              <div className="flex items-center justify-between gap-3">
+                <code className="font-mono text-base">{resetPw}</code>
+                <button onClick={copyPw} className="bloom-btn bloom-btn-outline text-xs" data-testid="grower-reset-copy">
+                  <Copy size={12} /> {copied ? "Copied" : "Copy"}
+                </button>
+              </div>
+              <p className="text-xs italic text-[var(--bloom-ink-muted)] mt-3 font-serif">
+                Share with the grower so they can sign in. Their previous password no longer works.
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </div>

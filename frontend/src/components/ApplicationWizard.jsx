@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import api, { formatApiError } from "@/lib/api";
-import { ChevronLeft, ChevronRight, Save, Send, Check, AlertCircle, Plus, Trash2, Upload, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Save, Send, Check, AlertCircle, Plus, Trash2, Upload, X, Sparkles } from "lucide-react";
 
 const NZ_REGIONS = [
   "Northland", "Auckland", "Waikato", "Bay of Plenty", "Gisborne", "Hawke's Bay",
@@ -63,6 +63,10 @@ export default function ApplicationWizard({ application, onSaved, onSubmitted })
   const [savedAt, setSavedAt] = useState(application?.updated_at || null);
   const [err, setErr] = useState("");
   const [missing, setMissing] = useState(application?.completion?.missing || []);
+  const [autoSaveStatus, setAutoSaveStatus] = useState("idle"); // idle | pending | saving | saved
+  const dirtyRef = useRef(false);
+  const lastSavedDataRef = useRef(JSON.stringify(application?.data || {}));
+  const autoSaveTimerRef = useRef(null);
 
   // ensure photos & references arrays exist
   useEffect(() => {
@@ -74,6 +78,30 @@ export default function ApplicationWizard({ application, onSaved, onSubmitted })
       current_outlets: d.current_outlets || [],
     }));
   }, []);
+
+  // Debounced auto-save: whenever data changes, schedule a save 1.2s later
+  useEffect(() => {
+    const snapshot = JSON.stringify(data);
+    if (snapshot === lastSavedDataRef.current) return;
+    dirtyRef.current = true;
+    setAutoSaveStatus("pending");
+    if (autoSaveTimerRef.current) clearTimeout(autoSaveTimerRef.current);
+    autoSaveTimerRef.current = setTimeout(async () => {
+      if (!dirtyRef.current) return;
+      setAutoSaveStatus("saving");
+      const ok = await save(true);
+      if (ok) {
+        lastSavedDataRef.current = JSON.stringify(data);
+        dirtyRef.current = false;
+        setAutoSaveStatus("saved");
+        setTimeout(() => setAutoSaveStatus("idle"), 1500);
+      } else {
+        setAutoSaveStatus("idle");
+      }
+    }, 1200);
+    return () => clearTimeout(autoSaveTimerRef.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data]);
 
   const set = (patch) => setData((d) => ({ ...d, ...patch }));
 
@@ -129,8 +157,35 @@ export default function ApplicationWizard({ application, onSaved, onSubmitted })
 
   const StepPanel = STEP_RENDERERS[STEPS[step].id];
 
+  // 12 required slots total per backend `required_field_status`
+  const TOTAL_REQUIRED = 12;
+  const completed = Math.max(0, TOTAL_REQUIRED - (missing?.length || TOTAL_REQUIRED));
+  const completePct = Math.round((completed / TOTAL_REQUIRED) * 100);
+
+  const autoSaveText = autoSaveStatus === "saving" ? "Saving…"
+    : autoSaveStatus === "saved" ? "Saved ✓"
+    : autoSaveStatus === "pending" ? "Unsaved changes…"
+    : (savedAt ? `Last saved · ${new Date(savedAt).toLocaleTimeString()}` : "Not yet saved");
+
   return (
     <div data-testid="application-wizard">
+      {/* Top status bar */}
+      <div className="mb-5 flex items-center justify-between gap-4 flex-wrap" data-testid="wizard-statusbar">
+        <div className="flex items-center gap-3" data-testid="wizard-completeness">
+          <div className="flex items-center gap-1 text-[var(--bloom-brand)]">
+            <Sparkles size={14} strokeWidth={1.5} />
+            <span className="font-serif italic text-lg">{completed}<span className="text-[var(--bloom-ink-muted)] text-sm">/{TOTAL_REQUIRED}</span></span>
+          </div>
+          <span className="text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)]">required fields complete</span>
+          <div className="hidden md:block w-40 h-1 bg-[var(--bloom-border)] overflow-hidden ml-2">
+            <div className="h-full bg-[var(--bloom-brand)]" style={{ width: `${completePct}%`, transition: "width 0.4s" }} />
+          </div>
+        </div>
+        <div className="text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)]" data-testid="wizard-autosave">
+          {autoSaveText}
+        </div>
+      </div>
+
       {/* Stepper */}
       <div className="grid grid-cols-4 md:grid-cols-8 gap-2 mb-10" data-testid="wizard-stepper">
         {STEPS.map((s, i) => {
@@ -169,7 +224,7 @@ export default function ApplicationWizard({ application, onSaved, onSubmitted })
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--bloom-border)] pt-6">
           <div className="text-[11px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)]">
-            {savedAt ? `Saved · ${new Date(savedAt).toLocaleString()}` : "Not yet saved"}
+            Drafts auto-save as you type
           </div>
           <div className="flex items-center gap-3">
             <button
