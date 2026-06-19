@@ -3258,16 +3258,13 @@ KEY_DOCUMENTS = [
             {"type": "tagline", "content": "Local Flowers. Local Growers. Local Communities."},
         ],
     },
-    {"id": "doc-key-09", "title": "Frequently Asked Questions", "category": "key", "description": "The questions every grower asks before signing on.", "pages": 6},
+    {"id": "doc-key-09", "title": "Frequently Asked Questions", "category": "key", "description": "See Appendix B.", "pages": 6, "_removed": True},
 ]
 
 FINANCIAL_DOCUMENTS = [
-    {"id": "doc-fin-01", "title": "Revenue Share Structure", "category": "financial", "description": "Detailed breakdown of the 60/40 and 65/35 splits.", "pages": 4},
-    {"id": "doc-fin-02", "title": "Subscriber Revenue Examples", "category": "financial", "description": "Worked examples at 10, 25, 50, 75 and 100 subscribers.", "pages": 6},
-    {"id": "doc-fin-03", "title": "Bonus Programme", "category": "financial", "description": "Quarterly retention and quality bonus pools explained.", "pages": 5},
+    {"id": "doc-fin-01", "title": "Revenue Share Structure", "category": "financial", "description": "Detailed breakdown of the 60/40 and 70/30 splits.", "pages": 4},
+    {"id": "doc-fin-03", "title": "Bonus Programme", "category": "financial", "description": "Seasonal Success Bonus details and qualification rules.", "pages": 5},
     {"id": "doc-fin-04", "title": "Payment Schedule", "category": "financial", "description": "Exact fortnightly payment cycle and timings.", "pages": 3},
-    {"id": "doc-fin-05", "title": "Grower Responsibilities", "category": "financial", "description": "What growers fund vs. what Heritage funds.", "pages": 4},
-    {"id": "doc-fin-06", "title": "Tax & Contractor Information", "category": "financial", "description": "GST, IRD, and independent contractor obligations.", "pages": 5},
 ]
 
 LEGAL_DOCUMENTS = [
@@ -3393,6 +3390,8 @@ def _doc_body(doc):
 def all_documents():
     docs = []
     for d in KEY_DOCUMENTS + FINANCIAL_DOCUMENTS + LEGAL_DOCUMENTS:
+        if d.get("_removed"):
+            continue
         d = dict(d)
         if "blocks" not in d:
             d["body"] = _doc_body(d)
