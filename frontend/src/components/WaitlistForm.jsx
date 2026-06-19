@@ -40,7 +40,7 @@ export default function WaitlistForm({ compact = false }) {
         <Check className="mx-auto mb-3 text-[var(--bloom-brand)]" strokeWidth={1.5} size={36} />
         <h3 className="font-serif text-3xl mb-2">You're on the list.</h3>
         <p className="font-serif italic text-[var(--bloom-ink-soft)] max-w-md mx-auto">{done}</p>
-        <p className="text-[10px] tracking-[0.25em] uppercase text-[var(--bloom-ink-muted)] mt-6">No payment yet — this just holds your spot.</p>
+        <p className="text-[10px] tracking-[0.25em] uppercase text-[var(--bloom-ink-muted)] mt-6">No payment yet. This just holds your spot.</p>
       </div>
     );
   }
@@ -100,7 +100,7 @@ export default function WaitlistForm({ compact = false }) {
 
       <div className="mt-6 flex items-center justify-between gap-4 flex-wrap">
         <p className="text-[10px] tracking-[0.25em] uppercase text-[var(--bloom-ink-muted)]">
-          No payment yet — this just holds your spot in the queue.
+          No payment yet. This just holds your spot in the queue.
         </p>
         <button type="submit" disabled={busy} className="bloom-btn bloom-btn-primary" data-testid="waitlist-submit">
           {busy ? "Adding…" : "Add me to the waitlist"}

@@ -121,10 +121,10 @@ export default function AdminApplications() {
                       <div className="text-xs text-[var(--bloom-ink-muted)]">{u?.email}</div>
                       {a.data?.farm_name && <div className="text-xs italic text-[var(--bloom-ink-muted)]">{a.data.farm_name}</div>}
                     </Td>
-                    <Td>{a.data?.region || u?.region || <em className="text-[var(--bloom-ink-muted)]">—</em>}</Td>
+                    <Td>{a.data?.region || u?.region || <em className="text-[var(--bloom-ink-muted)]"></em>}</Td>
                     <Td><span className={`font-serif text-sm ${pill.color}`} style={{ textTransform: "capitalize" }}>{pill.label}</span></Td>
-                    <Td>{a.score ? <span className="font-serif text-base">{a.score.score}<span className="text-xs text-[var(--bloom-ink-muted)]">/100</span></span> : <span className="text-xs text-[var(--bloom-ink-muted)]">—</span>}</Td>
-                    <Td>{a.submitted_at ? <span className="text-xs">{new Date(a.submitted_at).toLocaleDateString()}</span> : <span className="text-xs text-[var(--bloom-ink-muted)]">—</span>}</Td>
+                    <Td>{a.score ? <span className="font-serif text-base">{a.score.score}<span className="text-xs text-[var(--bloom-ink-muted)]">/100</span></span> : <span className="text-xs text-[var(--bloom-ink-muted)]"></span>}</Td>
+                    <Td>{a.submitted_at ? <span className="text-xs">{new Date(a.submitted_at).toLocaleDateString()}</span> : <span className="text-xs text-[var(--bloom-ink-muted)]"></span>}</Td>
                     <Td><Eye size={16} className="text-[var(--bloom-ink-muted)]" /></Td>
                   </tr>
                 );

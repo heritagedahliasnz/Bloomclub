@@ -145,7 +145,7 @@ export default function ApplicationWizard({ application, onSaved, onSubmitted })
       const d = e.response?.data?.detail;
       if (d && typeof d === "object" && d.missing) {
         setMissing(d.missing);
-        setErr(`Application incomplete — ${d.missing.length} item(s) need attention.`);
+        setErr(`Application incomplete. ${d.missing.length} item(s) need attention.`);
         setStep(STEPS.length - 1);
       } else {
         setErr(formatApiError(d));
@@ -420,7 +420,7 @@ const StepLand = ({ data, set }) => (
       <ChipInput values={data.crops_grown} onChange={(v) => set({ crops_grown: v })} placeholder="e.g. Dahlias" testid="input-crops" />
     </Field>
 
-    <Field label="Where do you currently sell your flowers?" hint="e.g. Farmers markets, florists, weddings — add each one" testid="field-outlets">
+    <Field label="Where do you currently sell your flowers?" hint="e.g. Farmers markets, florists, weddings. Add each one." testid="field-outlets">
       <ChipInput values={data.current_outlets} onChange={(v) => set({ current_outlets: v })} placeholder="e.g. Mt Eden Farmers Market" testid="input-outlets" />
     </Field>
 
@@ -519,7 +519,7 @@ const StepReferences = ({ data, set }) => {
 
 const StepStory = ({ data, set }) => (
   <div className="space-y-8" data-testid="step-story">
-    <Field label="Why do you want to join the Bloom Club?" hint="Min 60 characters — speak from the heart." testid="field-why">
+    <Field label="Why do you want to join the Bloom Club?" hint="Min 60 characters. Speak from the heart." testid="field-why">
       <Textarea rows={5} value={data.why_join} onChange={(v) => set({ why_join: v })} placeholder="What draws you to the Heritage Bloom Club model?" testid="input-why" />
       <CharCount value={data.why_join} min={60} />
     </Field>
@@ -645,7 +645,7 @@ const StepReview = ({ data, missing }) => (
         </div>
         <ul className="text-sm space-y-1">
           {missing.map((m, i) => (
-            <li key={i} className="font-serif italic">— {m}</li>
+            <li key={i} className="font-serif italic">· {m}</li>
           ))}
         </ul>
       </div>

@@ -54,7 +54,7 @@ export default function ConsoleTerritory() {
                 </div>
                 {r.waitlist > 0 && r.active === 0 && (
                   <div className="mt-4 text-xs italic font-serif text-[var(--bloom-warning)] border-t border-[var(--bloom-border)] pt-3">
-                    ✦ {r.waitlist} subscriber{r.waitlist !== 1 ? "s" : ""} waiting — recruit a grower here.
+                    ✦ {r.waitlist} subscriber{r.waitlist !== 1 ? "s" : ""} waiting. Recruit a grower here.
                   </div>
                 )}
               </div>

@@ -54,7 +54,7 @@ export default function ApplicationPage() {
         </h1>
         <p className="font-serif italic text-xl text-[var(--bloom-ink-soft)] mt-6 max-w-2xl">
           Tell us about your farm, your craft, and the bloom future you wish to grow with us.
-          Save and return at any time — only press <em>submit</em> when you are ready.
+          Save and return at any time. Only press <em>submit</em> when you are ready.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)]">
           <span>7 sections · ~15 minutes</span>

@@ -27,10 +27,10 @@ export default function HomePage() {
       {/* ===== HERO ===== */}
       <section className="max-w-3xl mx-auto px-5 md:px-8 pt-8 md:pt-12 pb-10 text-center" data-testid="hero-section">
         <img
-          src={BRAND_ASSETS.logo_tile}
+          src={BRAND_ASSETS.banner}
           alt="Heritage Bloom Club Est 2026"
           className="w-full object-contain mx-auto"
-          style={{ maxHeight: 360, filter: "drop-shadow(0 10px 30px rgba(61,31,71,0.15))" }}
+          style={{ filter: "drop-shadow(0 14px 36px rgba(61,31,71,0.18))" }}
         />
 
         <h1 className="font-serif italic text-3xl md:text-5xl leading-[1.1] mt-12 md:mt-16 px-2" data-testid="hero-headline">
@@ -89,8 +89,8 @@ export default function HomePage() {
         <div className="space-y-6 font-serif text-lg text-[var(--bloom-ink-soft)] leading-[1.85] text-left">
           <p>
             Customers sign up to receive a seasonal bloom box filled with freshly picked dahlias and complementary flowers,
-            all grown by farmers in their own region. The flowers arrive flat-laid and unarranged, allowing customers to create
-            something beautiful themselves at home &mdash; part flower delivery, part creative experience, part connection to the seasons.
+            all grown by farmers in their own region. The flowers arrive flat laid and unarranged, allowing customers to create
+            something beautiful themselves at home. Part flower delivery, part creative experience, part connection to the seasons.
           </p>
           <p>
             What makes the idea unique is that it doesn&rsquo;t rely on flowers being shipped around the country.
@@ -113,7 +113,7 @@ export default function HomePage() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           <Pillar n="I" title="Local to local"
-            body="Local flower farms service their own communities. No long-haul shipping, fresher blooms." />
+            body="Local flower farms service their own communities. No long haul shipping, fresher blooms." />
           <Pillar n="II" title="Creative + connected"
             body="Flat-laid and unarranged. You make something beautiful yourself, the way it used to be." />
           <Pillar n="III" title="Seasonal + honest"
@@ -162,7 +162,7 @@ export default function HomePage() {
             One season. One region.<br/>One bloom box at a time.
           </h2>
           <p className="font-serif italic text-base text-[var(--bloom-ink-soft)] mt-5">
-            We&rsquo;re building this carefully &mdash; together, slowly, beautifully.
+            We&rsquo;re building this carefully. Together, slowly, beautifully.
           </p>
         </div>
       </section>
@@ -203,7 +203,7 @@ function GrowerCardMini({ grower }) {
       </div>
       <div className="mt-4 text-center">
         <div className="flex items-center justify-center gap-2 text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)] mb-1">
-          <MapPin size={11} /> {grower.region || "—"}
+          <MapPin size={11} /> {grower.region || ""}
         </div>
         <div className="font-serif text-2xl italic leading-tight">{grower.farm_name}</div>
         <div className="font-serif italic text-sm text-[var(--bloom-ink-soft)] mt-1">{grower.name}</div>

@@ -101,7 +101,7 @@ export default function PortalPage() {
       </section>
 
       {/* SECTION 1 — PROSPECTUS CHAPTERS */}
-      <Section id="prospectus" eyebrow="Section 01" title="Founding Grower Prospectus" intro="Each chapter opens into a quiet reader. Time and completion are recorded — but nothing is rushed.">
+      <Section id="prospectus" eyebrow="Section 01" title="Founding Grower Prospectus" intro="Each chapter opens into a quiet reader. Time and completion are recorded. Nothing is rushed.">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" data-testid="prospectus-grid">
           {chapters.map((c, i) => {
             const cp = progress?.chapters?.[c.id];
@@ -149,7 +149,7 @@ export default function PortalPage() {
       </Section>
 
       {/* SECTION 4b — APPENDICES (reference) */}
-      <Section id="appendices" eyebrow="Section 04 · Reference" title="Appendices" intro="Quick-reference material — financial scenarios, FAQs, readiness checklist and plain-English agreement summary.">
+      <Section id="appendices" eyebrow="Section 04 · Reference" title="Appendices" intro="Quick reference material. Financial scenarios, FAQs, readiness checklist and plain English agreement summary.">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" data-testid="appendix-grid">
           {appendices.map((a, i) => (
             <button

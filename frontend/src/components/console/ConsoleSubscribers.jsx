@@ -104,7 +104,7 @@ export default function ConsoleSubscribers() {
                     <Td><span className="text-xs">{new Date(e.created_at).toLocaleDateString()}</span></Td>
                     <Td><div className="font-serif">{e.name}</div>{e.notes && <div className="text-[11px] italic text-[var(--bloom-ink-muted)] mt-0.5">{e.notes}</div>}</Td>
                     <Td><a href={`mailto:${e.email}`} className="inline-flex items-center gap-1 underline text-xs"><Mail size={11} /> {e.email}</a></Td>
-                    <Td>{e.region || <em className="text-[var(--bloom-ink-muted)]">—</em>}</Td>
+                    <Td>{e.region || <em className="text-[var(--bloom-ink-muted)]"></em>}</Td>
                     <Td className="capitalize">{e.box_size || "—"}</Td>
                     <Td className="capitalize">{e.frequency || "—"}</Td>
                     <Td>

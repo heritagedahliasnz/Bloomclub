@@ -25,7 +25,7 @@ const STATUS_META = {
   approved: {
     icon: Sparkles,
     title: "Welcome, Founding Grower",
-    blurb: "Congratulations — your application has been accepted. Below you will find the documents to sign in order to formally activate your place in the 2026 / 2027 cohort.",
+    blurb: "Congratulations. Your application has been accepted. Below you will find the documents to sign in order to formally activate your place in the 2026 / 2027 cohort.",
     color: "var(--bloom-brand)",
   },
   active: {

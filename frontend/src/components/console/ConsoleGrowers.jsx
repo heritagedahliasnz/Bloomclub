@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import api from "@/lib/api";
-import { Search, ChevronLeft, Sparkles, Sprout, FileText, BookOpen, UserCheck, X, Mail, UserPlus, Key, Copy } from "lucide-react";
+import { Search, ChevronLeft, Sparkles, Sprout, FileText, BookOpen, UserCheck, X, Mail, UserPlus, Key, Copy, Unlock } from "lucide-react";
 import InviteGrowerModal from "@/components/console/InviteGrowerModal";
 
 const STAGE_META = {
@@ -53,7 +53,7 @@ export default function ConsoleGrowers() {
         <div>
           <div className="text-[10px] tracking-[0.3em] uppercase text-[var(--bloom-ink-muted)] mb-1">Heritage Bloom Club</div>
           <h1 className="font-serif text-5xl md:text-6xl leading-none">Growers</h1>
-          <p className="font-serif italic text-lg text-[var(--bloom-ink-soft)] mt-3">Every soul in the orchard — from the first sign-up to the activated Founding Grower.</p>
+          <p className="font-serif italic text-lg text-[var(--bloom-ink-soft)] mt-3">Every soul in the orchard, from the first sign up to the activated Founding Grower.</p>
         </div>
         <button onClick={() => setShowInvite(true)} className="bloom-btn bloom-btn-primary" data-testid="invite-grower-btn">
           <UserPlus size={14} /> Invite a Grower
@@ -117,15 +117,15 @@ export default function ConsoleGrowers() {
                       <div className="font-serif text-base">{g.user.name}</div>
                       <div className="text-xs text-[var(--bloom-ink-muted)]">{g.user.email}</div>
                     </Td>
-                    <Td>{g.user.farm_name || <em className="text-[var(--bloom-ink-muted)]">—</em>}</Td>
-                    <Td>{g.user.region || <em className="text-[var(--bloom-ink-muted)]">—</em>}</Td>
+                    <Td>{g.user.farm_name || <em className="text-[var(--bloom-ink-muted)]"></em>}</Td>
+                    <Td>{g.user.region || <em className="text-[var(--bloom-ink-muted)]"></em>}</Td>
                     <Td>
                       <span className={`inline-flex items-center gap-2 text-xs tracking-[0.1em] uppercase ${meta.color}`}>
                         <Icon size={11} strokeWidth={1.5} /> {meta.label}
                       </span>
                     </Td>
                     <Td><span className="font-serif text-base">{chapters}</span><span className="text-xs text-[var(--bloom-ink-muted)] ml-1">ch</span></Td>
-                    <Td>{g.application_status ? <span className="text-xs tracking-[0.1em] uppercase">{g.application_status.replace(/_/g, " ")}{g.score ? ` · ${g.score}` : ""}</span> : <em className="text-xs text-[var(--bloom-ink-muted)]">—</em>}</Td>
+                    <Td>{g.application_status ? <span className="text-xs tracking-[0.1em] uppercase">{g.application_status.replace(/_/g, " ")}{g.score ? ` · ${g.score}` : ""}</span> : <em className="text-xs text-[var(--bloom-ink-muted)]"></em>}</Td>
                     <Td><span className="text-xs">{g.updated_at ? new Date(g.updated_at).toLocaleDateString() : "—"}</span></Td>
                   </tr>
                 );
@@ -150,6 +150,8 @@ function GrowerDrawer({ data, onClose }) {
   const [resetPw, setResetPw] = useState(null);
   const [resetBusy, setResetBusy] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [unlockBusy, setUnlockBusy] = useState(false);
+  const [unlockedNote, setUnlockedNote] = useState(false);
 
   if (data.loading) {
     return (
@@ -159,6 +161,7 @@ function GrowerDrawer({ data, onClose }) {
     );
   }
   const { user, summary, application, signature_status } = data;
+  const alreadyUnlocked = summary.stage3_unlocked || unlockedNote;
 
   const doReset = async () => {
     if (!window.confirm(`Generate a new temporary password for ${user.name}? Their current password will stop working.`)) return;
@@ -168,6 +171,17 @@ function GrowerDrawer({ data, onClose }) {
       setResetPw(r.temp_password);
     } finally {
       setResetBusy(false);
+    }
+  };
+
+  const doUnlock = async () => {
+    if (!window.confirm(`Unlock Stage 3 (application) for ${user.name}? This skips the prospectus and knowledge check.`)) return;
+    setUnlockBusy(true);
+    try {
+      await api.post(`/admin/growers/${user.id}/unlock-stage3`);
+      setUnlockedNote(true);
+    } finally {
+      setUnlockBusy(false);
     }
   };
 
@@ -201,7 +215,7 @@ function GrowerDrawer({ data, onClose }) {
           </div>
 
           {/* Stage 2 progress */}
-          <Section title="Stage 2 — Prospectus">
+          <Section title="Stage 2 · Prospectus">
             <Row k="Knowledge check" v={summary.knowledge_check_passed ? `Passed (${summary.knowledge_check_score}%)` : (summary.knowledge_check_score != null ? `Attempted (${summary.knowledge_check_score}%)` : "Not attempted")} />
             <Row k="Acknowledgement" v={summary.acknowledgement_completed ? "Signed" : "—"} />
             <Row k="Stage 3 unlocked" v={summary.stage3_unlocked ? "Yes" : "No"} />
@@ -246,6 +260,16 @@ function GrowerDrawer({ data, onClose }) {
             <button onClick={doReset} disabled={resetBusy} className="bloom-btn bloom-btn-outline text-xs" data-testid="grower-reset-password">
               <Key size={12} /> {resetBusy ? "Resetting…" : "Reset password"}
             </button>
+            {!alreadyUnlocked && (
+              <button onClick={doUnlock} disabled={unlockBusy} className="bloom-btn bloom-btn-outline text-xs" data-testid="grower-unlock-stage3" title="Skip the prospectus and let this grower access Stage 3 immediately">
+                <Unlock size={12} /> {unlockBusy ? "Unlocking…" : "Unlock Stage 3"}
+              </button>
+            )}
+            {alreadyUnlocked && (
+              <span className="text-xs italic font-serif text-[var(--bloom-brand)] inline-flex items-center gap-1" data-testid="grower-stage3-unlocked-badge">
+                <Sparkles size={11} /> Stage 3 unlocked
+              </span>
+            )}
             <span className="text-xs text-[var(--bloom-ink-muted)] italic font-serif self-center">Created {new Date(user.created_at).toLocaleDateString()}</span>
           </div>
 

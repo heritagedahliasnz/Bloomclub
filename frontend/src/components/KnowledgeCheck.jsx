@@ -61,7 +61,7 @@ export default function KnowledgeCheck({ questions, locked, lastResult, onSubmit
             </p>
           ) : (
             <p className="mt-6 font-serif italic text-lg text-[var(--bloom-accent)] max-w-md mx-auto">
-              Not quite. A 100% score is required — please revisit the prospectus and try again.
+              Not quite. A 100% score is required. Please revisit the prospectus and try again.
             </p>
           )}
         </div>

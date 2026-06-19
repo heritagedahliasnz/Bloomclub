@@ -29,7 +29,7 @@ export default function GrowersPage() {
           Meet our <em>growers</em>.
         </h1>
         <p className="font-serif italic text-xl text-[var(--bloom-ink-soft)] mt-6 max-w-2xl">
-          A small, independent network of flower farms across Aotearoa — each one shaping the Bloom Club from their own corner of the country.
+          A small, independent network of flower farms across Aotearoa. Each one shaping the Bloom Club from their own corner of the country.
         </p>
         {regions.length > 0 && (
           <div className="mt-10 flex items-center gap-3 flex-wrap" data-testid="growers-filter">
@@ -69,7 +69,7 @@ export default function GrowersPage() {
                   <MapPin size={11} /> {g.town_city ? `${g.town_city}, ` : ""}{g.region || "Aotearoa"}
                   {g.is_active && <span className="ml-2 text-[var(--bloom-brand)]">✦ Active</span>}
                 </div>
-                <h3 className="font-serif text-3xl leading-tight mb-1">{g.farm_name || "—"}</h3>
+                <h3 className="font-serif text-3xl leading-tight mb-1">{g.farm_name || ""}</h3>
                 <div className="font-serif italic text-base text-[var(--bloom-ink-soft)] mb-3">{g.name}</div>
                 {g.vision && <p className="font-serif italic text-sm text-[var(--bloom-ink)] leading-relaxed">"{g.vision}"</p>}
                 {g.crops && g.crops.length > 0 && (

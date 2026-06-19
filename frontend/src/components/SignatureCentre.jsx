@@ -32,7 +32,7 @@ export default function SignatureCentre({ application, signatureStatus, onSigned
           </div>
           <p className="font-serif italic text-[var(--bloom-ink-soft)] text-sm max-w-xl">
             Sign your Founding Grower Agreement and the supporting legal documents. Each signature
-            is electronically witnessed with date, time, IP and device — legally binding under the
+            is electronically witnessed with date, time, IP and device. Legally binding under the
             Contract and Commercial Law Act 2017.
           </p>
         </div>

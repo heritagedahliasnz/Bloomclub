@@ -3,6 +3,7 @@
 
 export const BRAND_ASSETS = {
   // Master Heritage Bloom Club marks
+  banner: "https://customer-assets.emergentagent.com/job_component-ship/artifacts/y50aiu5u_Bannerbloomclubheritagedahlias.jpg",
   logo_circle: "https://customer-assets.emergentagent.com/job_component-ship/artifacts/08q2xeql_Herologoheritage.png",
   logo_tile: "https://customer-assets.emergentagent.com/job_component-ship/artifacts/vd6ntw1m_Bloomclubtile-HQ.png",
   logo_card: "https://customer-assets.emergentagent.com/job_component-ship/artifacts/qhhkmf9r_Webcardheritagedahlias.png",

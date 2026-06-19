@@ -17,7 +17,7 @@ export default function TerritoriesPage() {
         <div className="bloom-divider mb-6">✦ Chapter V · Territory ✦</div>
         <h1 className="font-serif text-5xl md:text-7xl leading-[0.95] max-w-3xl">Where we <em>bloom</em>.</h1>
         <p className="font-serif italic text-xl text-[var(--bloom-ink-soft)] mt-6 max-w-2xl">
-          A living map of our growing network across Aotearoa — one carefully chosen region at a time.
+          A living map of our growing network across Aotearoa. One carefully chosen region at a time.
         </p>
         <div className="mt-10 flex flex-wrap items-end gap-x-10 gap-y-4">
           <Stat n={data.total_growers} l="growers in network" />
@@ -28,7 +28,7 @@ export default function TerritoriesPage() {
       <section className="max-w-7xl mx-auto px-6 md:px-12 pb-24">
         {data.regions.length === 0 ? (
           <div className="bloom-card p-14 text-center font-serif italic text-[var(--bloom-ink-soft)]">
-            No regions live yet — but the map will fill in as growers join.
+            No regions live yet. The map will fill in as growers join.
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="territory-grid">
@@ -59,7 +59,7 @@ export default function TerritoriesPage() {
 function Stat({ n, l }) {
   return (
     <div className="border-l-2 border-[var(--bloom-brand)] pl-4">
-      <div className="font-serif text-4xl">{n || "—"}</div>
+      <div className="font-serif text-4xl">{n || "0"}</div>
       <div className="text-[10px] tracking-[0.25em] uppercase text-[var(--bloom-ink-muted)] mt-1">{l}</div>
     </div>
   );

@@ -804,6 +804,26 @@ async def admin_reset_grower_password(user_id: str, admin: dict = Depends(requir
     return {"temp_password": temp_password}
 
 
+@api.post("/admin/growers/{user_id}/unlock-stage3")
+async def admin_unlock_stage3(user_id: str, admin: dict = Depends(require_admin)):
+    """Admin shortcut: skip the prospectus / knowledge-check / acknowledgement
+    and unlock Stage 3 (the application wizard) for a grower. Useful for testing."""
+    g = await db.users.find_one({"id": user_id, "role": "grower"})
+    if not g:
+        raise HTTPException(status_code=404, detail="Grower not found")
+    await db.progress.update_one(
+        {"user_id": user_id},
+        {"$set": {
+            "stage3_unlocked": True,
+            "unlocked_by_admin": admin["id"],
+            "unlocked_at": utcnow_iso(),
+            "updated_at": utcnow_iso(),
+        }},
+        upsert=True,
+    )
+    return {"ok": True, "stage3_unlocked": True}
+
+
 @api.post("/admin/waitlist/{entry_id}/status")
 async def admin_waitlist_status(entry_id: str, payload: WaitlistStatusIn, admin: dict = Depends(require_admin)):
     res = await db.waitlist.update_one(
@@ -1242,26 +1262,35 @@ async def on_startup():
     await db.waitlist.create_index("email", unique=True)
     await db.waitlist.create_index("created_at")
 
-    existing = await db.users.find_one({"email": ADMIN_EMAIL.lower()})
-    if not existing:
-        admin_doc = {
-            "id": str(uuid.uuid4()),
-            "name": "Heritage Admin",
-            "email": ADMIN_EMAIL.lower(),
-            "password_hash": hash_password(ADMIN_PASSWORD),
-            "role": "admin",
-            "created_at": utcnow_iso(),
-        }
-        await db.users.insert_one(admin_doc)
-        logger.info(f"Seeded admin user: {ADMIN_EMAIL}")
-    else:
-        # keep password in sync with .env
-        if not verify_password(ADMIN_PASSWORD, existing["password_hash"]):
-            await db.users.update_one(
-                {"email": ADMIN_EMAIL.lower()},
-                {"$set": {"password_hash": hash_password(ADMIN_PASSWORD), "role": "admin"}},
-            )
-            logger.info(f"Updated admin password for: {ADMIN_EMAIL}")
+    # Seed both the legacy and the club admin so the user can sign in
+    # with either heritagebloomclub@gmail.com or the original admin email.
+    club_admins = [
+        (ADMIN_EMAIL.lower(), "Heritage Admin"),
+        ("heritagebloomclub@gmail.com", "Bloom Club Admin"),
+    ]
+    for email, name in club_admins:
+        existing = await db.users.find_one({"email": email})
+        if not existing:
+            admin_doc = {
+                "id": str(uuid.uuid4()),
+                "name": name,
+                "email": email,
+                "password_hash": hash_password(ADMIN_PASSWORD),
+                "role": "admin",
+                "created_at": utcnow_iso(),
+            }
+            await db.users.insert_one(admin_doc)
+            logger.info(f"Seeded admin user: {email}")
+        else:
+            # keep password in sync with .env, ensure admin role
+            if not verify_password(ADMIN_PASSWORD, existing["password_hash"]):
+                await db.users.update_one(
+                    {"email": email},
+                    {"$set": {"password_hash": hash_password(ADMIN_PASSWORD), "role": "admin"}},
+                )
+                logger.info(f"Updated admin password for: {email}")
+            elif existing.get("role") != "admin":
+                await db.users.update_one({"email": email}, {"$set": {"role": "admin"}})
 
 
 @app.on_event("shutdown")

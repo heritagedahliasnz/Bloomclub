@@ -17,8 +17,8 @@ export default function AboutPage() {
             </p>
             <p>
               Customers sign up to receive a seasonal bloom box filled with freshly picked dahlias and complementary flowers,
-              all grown by farmers in their own region. The flowers arrive flat-laid and unarranged, allowing customers to create
-              something beautiful themselves at home — part flower delivery, part creative experience, part connection to the seasons.
+              all grown by farmers in their own region. The flowers arrive flat laid and unarranged, allowing customers to create
+              something beautiful themselves at home. Part flower delivery, part creative experience, part connection to the seasons.
             </p>
             <p>
               What makes the idea unique is that it doesn't rely on flowers being shipped around the country. Local flower farms service

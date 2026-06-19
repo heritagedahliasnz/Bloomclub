@@ -20,7 +20,7 @@ export default function PublicFooter() {
             </div>
           </div>
           <p className="font-serif italic text-lg mt-6 max-w-md" style={{ color: "rgba(239,229,239,0.72)" }}>
-            Local flowers. Local farms. A small, considered way to bring the season home — built quietly, season after season.
+            Local flowers. Local farms. A small, considered way to bring the season home. Built quietly, season after season.
           </p>
           <div className="mt-8 flex items-center gap-3">
             <a href="https://heritagedahlias.co.nz" target="_blank" rel="noreferrer" className="text-[10px] tracking-[0.25em] uppercase" style={{ color: "rgba(239,229,239,0.6)" }}>
@@ -52,8 +52,18 @@ export default function PublicFooter() {
           <div className="text-[10px] tracking-[0.25em] uppercase" style={{ color: "rgba(239,229,239,0.45)" }}>
             © 2026 Heritage Dahlias NZ Ltd · Heritage Bloom Club
           </div>
-          <div className="text-[10px] tracking-[0.25em] uppercase" style={{ color: "rgba(239,229,239,0.45)" }}>
-            Built with care in Aotearoa
+          <div className="flex items-center gap-5">
+            <div className="text-[10px] tracking-[0.25em] uppercase" style={{ color: "rgba(239,229,239,0.45)" }}>
+              Built with care in Aotearoa
+            </div>
+            <Link
+              to="/login"
+              className="text-[9px] tracking-[0.3em] uppercase opacity-40 hover:opacity-90 transition"
+              style={{ color: "rgba(239,229,239,0.6)" }}
+              data-testid="footer-admin-link"
+            >
+              · Admin ·
+            </Link>
           </div>
         </div>
       </div>
@@ -73,7 +83,7 @@ function FooterCol({ title, links, contact }) {
         ))}
         {contact && (
           <li className="pt-4 flex items-center gap-3">
-            <a href="mailto:hello@heritagedahlias.co.nz" style={{ color: "rgba(239,229,239,0.6)" }}><Mail size={16} /></a>
+            <a href="mailto:heritagebloomclub@gmail.com" style={{ color: "rgba(239,229,239,0.6)" }}><Mail size={16} /></a>
             <a href="https://instagram.com/heritagedahlias" target="_blank" rel="noreferrer" style={{ color: "rgba(239,229,239,0.6)" }}><Instagram size={16} /></a>
           </li>
         )}

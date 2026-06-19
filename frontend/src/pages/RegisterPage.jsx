@@ -33,7 +33,7 @@ export default function RegisterPage() {
             </h1>
             <p className="mt-8 font-serif italic text-lg opacity-70 leading-relaxed">
               Your prospectus account tracks every chapter read, document signed,
-              and acknowledgement made — a quiet record of your journey to the Bloom Club.
+              and acknowledgement made. A quiet record of your journey to the Bloom Club.
             </p>
           </div>
         </div>

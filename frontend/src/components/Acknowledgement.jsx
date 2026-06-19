@@ -74,7 +74,7 @@ export default function Acknowledgement({ locked, completed, onComplete }) {
       </div>
       <p className="text-sm text-[var(--bloom-ink-soft)] mb-10 max-w-xl">
         A final declaration. Tick each statement, sign your full legal name, and unlock
-        Stage 3 — where you will complete registration and sign the binding agreements.
+        Stage 3, where you will complete registration and sign the binding agreements.
       </p>
 
       <div className="space-y-4">

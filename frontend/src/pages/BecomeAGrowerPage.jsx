@@ -6,7 +6,7 @@ import { ArrowRight, Check } from "lucide-react";
 
 const PILLARS = [
   { title: "Starter package", body: "Every approved grower receives a starter package with packaging, promotional materials for your farm, and our guide to how we do things." },
-  { title: "No buy-in. No scheme.", body: "This isn't franchising. You operate as an independent contractor — your income, your tax, your GST. We bring the customers and the brand." },
+  { title: "No buy in. No scheme.", body: "This isn't franchising. You operate as an independent contractor. Your income, your tax, your GST. We bring the customers and the brand." },
   { title: "Run by you, your way", body: "You set the area you service, your delivery days, and your prices. Your customers will choose you from the list." },
 ];
 
@@ -28,7 +28,7 @@ export default function BecomeAGrowerPage() {
         <h1 className="font-serif text-5xl md:text-7xl leading-[0.95] max-w-3xl">Grow <em>with</em> us.</h1>
         <p className="font-serif italic text-xl text-[var(--bloom-ink-soft)] mt-6 max-w-2xl">
           Heritage handles the brand, customer experience and subscriptions. You harvest, pack and deliver
-          from your own region — and get paid for it.
+          from your own region, and get paid for it.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/register" className="bloom-btn bloom-btn-primary" data-testid="apply-cta">Apply now <ArrowRight size={14} /></Link>

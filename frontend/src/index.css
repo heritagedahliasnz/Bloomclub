@@ -2,6 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ----- Hide platform-injected badges ----- */
+#emergent-badge,
+[id^="emergent-badge"],
+a[href*="emergent"][target="_blank"][class*="badge"],
+a[aria-label*="Made with Emergent"],
+a[title*="Made with Emergent"],
+div[class*="emergent-badge"],
+div[class*="MadeWith"],
+.made-with-emergent,
+.emergent-watermark {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
 /* ----- Public Bloom Club site — Lavender & Plum theme -----
    Scoped to `.club-theme` so the Prospectus Portal keeps its olive/parchment look. */
 .club-theme {
