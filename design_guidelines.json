@@ -1,0 +1,128 @@
+{
+  "theme": "light",
+  "archetype": "1 (Organic & Earthy)",
+  "typography": {
+    "headings": {
+      "font_family": "Cormorant Garamond, serif",
+      "weights": ["400", "600"],
+      "usage": "H1-H4. Used for section titles, prospectus chapters, and heritage branding elements."
+    },
+    "body": {
+      "font_family": "Work Sans, sans-serif",
+      "weights": ["400", "500"],
+      "usage": "General reading text, document descriptions, financial data."
+    },
+    "accent": {
+      "font_family": "Cormorant Garamond, serif",
+      "style": "italic",
+      "usage": "Used for 'Est. 1932', 'One family. Many stories.', and subtle botanical captions."
+    }
+  },
+  "color_palette": {
+    "background": {
+      "base": "#FDFBF7",
+      "surface": "#F4F1EA",
+      "overlay": "rgba(45, 55, 32, 0.4)"
+    },
+    "text": {
+      "primary": "#2D3720",
+      "secondary": "#5C664D",
+      "muted": "#8A947A",
+      "inverse": "#FDFBF7"
+    },
+    "brand": {
+      "primary": "#4A5D23",
+      "primary_hover": "#3B4A1C",
+      "accent": "#C86B52",
+      "accent_hover": "#B35A42"
+    },
+    "ui": {
+      "border": "#E3DCCF",
+      "success": "#4A5D23",
+      "error": "#C86B52",
+      "warning": "#E8A365"
+    }
+  },
+  "spacing_and_layout": {
+    "container_padding": "p-6 md:p-12 lg:p-16",
+    "section_gap": "gap-12 md:gap-24",
+    "bento_grid": {
+      "dashboard": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+      "prospectus": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+    },
+    "border_radius": "rounded-sm md:rounded-md",
+    "shadows": {
+      "card_default": "shadow-sm",
+      "card_hover": "shadow-md",
+      "overlay": "shadow-xl"
+    }
+  },
+  "components": {
+    "prospectus_reader": {
+      "style": "Editorial card layout. Large serif numbers for chapters. Subtle botanical watermark on background.",
+      "interaction": "Card click opens full-screen or modal reader with smooth scroll."
+    },
+    "document_cards": {
+      "style": "Clean, flat cards with 1px border (#E3DCCF). Left-aligned text. Document icon.",
+      "interaction": "Hover lifts card slightly (-translate-y-1)."
+    },
+    "revenue_calculator": {
+      "style": "Slider using Shadcn Slider. Earthy green fill. Large serif numbers for financial output.",
+      "interaction": "Real-time calculation updates."
+    },
+    "knowledge_check": {
+      "style": "Minimalist quiz interface. Focus on readability. Radio group for options.",
+      "interaction": "Immediate feedback. 100% required state unlocks the next section."
+    },
+    "acknowledgement": {
+      "style": "Formal, legal-style list with checkboxes. Clear 'Sign & Unlock' primary CTA.",
+      "interaction": "Button disabled until all checkboxes are checked."
+    },
+    "admin_dashboard": {
+      "style": "Mode B 'Control Room' grid but styled softly. Clean tables, progress bars in heritage green."
+    }
+  },
+  "media_and_assets": {
+    "images": {
+      "hero_background": {
+        "url": "https://images.pexels.com/photos/9350696/pexels-photo-9350696.jpeg",
+        "description": "Vintage botanical illustration for atmospheric backgrounds."
+      },
+      "brand_seal": {
+        "url": "https://heritagedahlias.co.nz/photos/brand/heritage-seal.png",
+        "description": "Heritage Dahlias official seal/logo."
+      },
+      "dahlia_field": {
+        "url": "https://images.unsplash.com/photo-1601021215663-ee72b7063578?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwxfHxoZXJpdGFnZSUyMGZsb3dlciUyMGZhcm0lMjBkYWhsaWFzfGVufDB8fHx8MTc4MTgzMTY2N3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Pink dahlias in the field, used for Prospectus cover."
+      },
+      "farmer_working": {
+        "url": "https://images.pexels.com/photos/30422915/pexels-photo-30422915.jpeg",
+        "description": "Farmer tending to flowers, used in the Admin or Onboarding welcome."
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "usage": "Use thin, elegant variants if possible (strokeWidth={1.5})."
+    }
+  },
+  "animations": {
+    "hover": "transition-all duration-300 ease-in-out",
+    "page_load": "fade-in with slight upward stagger",
+    "progress_bar": "smooth width transition"
+  },
+  "accessibility": {
+    "contrast": "Ensure #2D3720 text on #FDFBF7 background. Minimum 4.5:1 ratio.",
+    "focus": "focus:ring-2 focus:ring-[#4A5D23] focus:outline-none",
+    "motion": "Respect prefers-reduced-motion for page transitions."
+  },
+  "instructions_to_main_agent": [
+    "Use pure HTML + Tailwind for marketing/editorial sections like the Prospectus Reader.",
+    "Use Shadcn UI for the Revenue Calculator slider, Knowledge Check forms, and Admin Dashboard tables.",
+    "Do NOT use standard SaaS blue/purple. Strictly adhere to the Organic & Earthy palette.",
+    "Ensure all components have 'data-testid' attributes for testing.",
+    "Apply 'Generous Spacing Philosophy' - don't cramp the text, let it breathe like a high-end magazine.",
+    "The Prospectus Reader should feel like a premium digital book, not a settings menu.",
+    "Install and use lucide-react for iconography."
+  ]
+}
