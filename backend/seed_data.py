@@ -2465,8 +2465,410 @@ KEY_DOCUMENTS = [
         ],
     },
     {"id": "doc-key-03", "title": "Brand Standards Guide", "category": "key", "description": "Visual identity, packaging, photography and social media standards.", "pages": 16},
-    {"id": "doc-key-04", "title": "Bloom Box Standards", "category": "key", "description": "Exactly how every Bloom Box should look, feel and smell.", "pages": 12},
-    {"id": "doc-key-05", "title": "Quality Assurance Guide", "category": "key", "description": "Stem-level quality requirements, audit process and remediation steps.", "pages": 10},
+    {
+        "id": "doc-key-04",
+        "title": "Bloom Box Standards",
+        "category": "key",
+        "description": "Exactly how every Bloom Box should look, feel and smell.",
+        "pages": 12,
+        "blocks": [
+            {
+                "type": "text",
+                "content": (
+                    "Heritage Bloom Club · Version 1.0 · Founding Grower Edition. "
+                    "The Bloom Box is the heart of the Heritage Bloom Club. "
+                    "Every subscriber experience begins when they open their Bloom Box. "
+                    "For this reason, consistency, quality, abundance and presentation matter. "
+                    "These standards have been developed to provide flexibility for growers while ensuring "
+                    "every customer receives a premium experience regardless of location."
+                ),
+            },
+            {"type": "callout", "content": "The objective is not identical boxes. The objective is consistent value."},
+
+            {"type": "heading", "content": "✦ Core Principles ✦"},
+            {
+                "type": "checklist",
+                "headers": ["Every Bloom Box Should Deliver", "Required"],
+                "rows": [
+                    {"label": "Fresh flowers", "value": "Yes"},
+                    {"label": "Seasonal variety", "value": "Yes"},
+                    {"label": "Beautiful presentation", "value": "Yes"},
+                    {"label": "Good value", "value": "Yes"},
+                    {"label": "Local connection", "value": "Yes"},
+                    {"label": "A premium experience", "value": "Yes"},
+                ],
+                "footer": "The exact flowers may vary. The quality of the experience should not.",
+            },
+
+            {"type": "heading", "content": "✦ The Bloom Box Philosophy ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "The Heritage Bloom Club does not sell bouquets. The Heritage Bloom Club delivers ingredients. "
+                    "Subscribers receive a carefully curated collection of flowers and foliage that allow them to create "
+                    "their own arrangements at home. The flowers remain unarranged by design — to create creativity, "
+                    "connection, seasonality and customer engagement."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ The Three Box Sizes ✦"},
+            {
+                "type": "columns",
+                "columns": [
+                    {
+                        "title": "Small · $65",
+                        "items": [
+                            "Kitchen benches, home offices, gifts",
+                            "Recommended: 10–15 stems",
+                            "One or two vase arrangements",
+                            "Feature flowers, supporting blooms, texture, foliage",
+                        ],
+                    },
+                    {
+                        "title": "Medium · $90",
+                        "items": [
+                            "Family homes, dining tables, regular flower lovers",
+                            "Recommended: 18–25 stems",
+                            "Abundant, balanced, versatile",
+                            "Premium feature flowers, supporting blooms, texture, foliage",
+                        ],
+                    },
+                    {
+                        "title": "Large · $120",
+                        "items": [
+                            "Flower enthusiasts, entertainers, larger homes",
+                            "Recommended: 30–40 stems",
+                            "Maximum abundance and visual impact",
+                            "Premium feature + additional focals, generous foliage",
+                        ],
+                    },
+                ],
+                "footer": "Large Bloom Boxes should feel noticeably more abundant than Medium. Seasonality may influence exact quantities.",
+            },
+
+            {"type": "heading", "content": "✦ Seasonal Flexibility ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Flower farming is seasonal. No two weeks are identical. No two farms are identical. No two seasons are identical. "
+                    "Growers are encouraged to work with what is naturally performing well at the time of harvest. "
+                    "Subscribers are joining a seasonal experience rather than ordering specific varieties."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Acceptable Flower Content ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Feature & Supporting Flowers",
+                    "items": [
+                        "Dahlias",
+                        "Zinnias",
+                        "Cosmos",
+                        "Snapdragons",
+                        "Stocks",
+                        "Scabiosa",
+                    ],
+                },
+                "right": {
+                    "title": "Texture & Foliage",
+                    "items": [
+                        "Calendula",
+                        "Nigella",
+                        "Cornflowers",
+                        "Strawflowers",
+                        "Specialty seasonal crops",
+                        "Foliage & textural elements",
+                    ],
+                },
+                "footer": "The emphasis should remain on quality rather than specific varieties.",
+            },
+
+            {"type": "heading", "content": "✦ Focal Flowers, Foliage & Substitutions ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Focals & Foliage",
+                    "items": [
+                        "Every box: at least one focal flower",
+                        "Focals create visual impact and value",
+                        "Foliage adds structure, volume, contrast",
+                        "Never use foliage to inflate stem counts",
+                    ],
+                },
+                "right": {
+                    "title": "Substitutions",
+                    "items": [
+                        "Seasonal substitutions are expected",
+                        "Overall value must remain comparable",
+                        "Quality must remain high",
+                        "Customer experience must be protected",
+                    ],
+                },
+                "footer": "Subscribers should experience seasonality, not disappointment.",
+            },
+
+            {"type": "heading", "content": "✦ Presentation Standards ✦"},
+            {
+                "type": "checklist",
+                "headers": ["Every Box Should Be", "Required"],
+                "rows": [
+                    {"label": "Clean", "value": "Yes"},
+                    {"label": "Professional", "value": "Yes"},
+                    {"label": "Well presented", "value": "Yes"},
+                    {"label": "Securely packed", "value": "Yes"},
+                    {"label": "Easy to unpack", "value": "Yes"},
+                ],
+                "footer": "Flowers should arrive looking fresh, vibrant and cared for.",
+            },
+
+            {"type": "heading", "content": "✦ What Not To Send ✦"},
+            {
+                "type": "checklist",
+                "headers": ["Never Include", "Reason"],
+                "show_checks": False,
+                "rows": [
+                    {"label": "Damaged stems", "value": "Below standard"},
+                    {"label": "Diseased flowers", "value": "Risk to customer"},
+                    {"label": "Pest-infested material", "value": "Zero tolerance"},
+                    {"label": "Severely bent stems", "value": "Presentation failure"},
+                    {"label": "Flowers unlikely to last", "value": "Damages trust"},
+                    {"label": "Material below Bloom Club standards", "value": "Damages brand"},
+                ],
+                "footer": "If in doubt — leave it out.",
+            },
+
+            {"type": "heading", "content": "✦ Customer Delight ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Every Bloom Box should contain at least one element that creates excitement. "
+                    "This may include exceptional focal blooms, rare varieties, seasonal surprises, "
+                    "special colour combinations or a grower note. The goal is to create a box customers look forward to receiving."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ The Final Test ✦"},
+            {
+                "type": "callout",
+                "content": (
+                    "Would I be excited to receive this? "
+                    "Would I proudly photograph this? "
+                    "Would I happily send this to a friend?"
+                ),
+            },
+            {"type": "text", "content": "If the answer is yes, the Bloom Box is likely ready."},
+
+            {"type": "heading", "content": "✦ Our Standard ✦"},
+            {"type": "tagline", "content": "Not identical. Not perfect. Consistently beautiful."},
+            {
+                "type": "text",
+                "content": "Every Bloom Box should reflect the pride, care and craftsmanship of the grower who created it.",
+            },
+            {"type": "tagline", "content": "Local Flowers. Local Growers. Local Communities."},
+        ],
+    },
+    {
+        "id": "doc-key-05",
+        "title": "Quality Assurance Guide",
+        "category": "key",
+        "description": "Stem-level quality requirements, audit process and remediation steps.",
+        "pages": 10,
+        "blocks": [
+            {
+                "type": "text",
+                "content": (
+                    "Heritage Bloom Club · Version 1.0 · Founding Grower Edition. "
+                    "Every Bloom Box delivered through the Heritage Bloom Club reflects three things: the grower, "
+                    "the Bloom Club, and the wider network. Quality standards exist to protect customers, growers "
+                    "and the reputation of the Bloom Club."
+                ),
+            },
+            {"type": "callout", "content": "The objective is not perfection. The objective is consistency."},
+            {
+                "type": "text",
+                "content": "Customers should feel confident that every Bloom Box has been prepared with care and professionalism.",
+            },
+
+            {"type": "heading", "content": "✦ Our Quality Philosophy ✦"},
+            {"type": "callout", "content": "Quality is determined by one simple question: would I be happy to receive this myself?"},
+            {
+                "type": "text",
+                "content": (
+                    "If the answer is no, it should not be included. "
+                    "Every stem, flower, foliage component and Bloom Box should contribute positively to the customer experience."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ The Three Quality Categories ✦"},
+            {
+                "type": "columns",
+                "columns": [
+                    {
+                        "title": "Green · Suitable",
+                        "items": [
+                            "Fresh and healthy",
+                            "Well conditioned",
+                            "Free from significant damage",
+                            "Expected good vase life",
+                            "Pack confidently",
+                        ],
+                    },
+                    {
+                        "title": "Amber · Judgement",
+                        "items": [
+                            "Minor cosmetic imperfections",
+                            "Slight stem curvature",
+                            "Small petal blemishes",
+                            "Minor weather marks",
+                            "May still deliver excellent value",
+                        ],
+                    },
+                    {
+                        "title": "Red · Do Not Send",
+                        "items": [
+                            "Disease or pest infestation",
+                            "Severe damage",
+                            "Poor conditioning",
+                            "Excessive wilting",
+                            "Broken stems / short vase life",
+                        ],
+                    },
+                ],
+                "footer": "If in doubt — leave it out.",
+            },
+
+            {"type": "heading", "content": "✦ Harvest & Conditioning Standards ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Harvest",
+                    "items": [
+                        "Correct stage of maturity",
+                        "Appropriate harvest conditions",
+                        "Clean equipment",
+                        "Care to minimise damage",
+                    ],
+                },
+                "right": {
+                    "title": "Conditioning",
+                    "items": [
+                        "Hydration",
+                        "Cooling",
+                        "Foliage removal",
+                        "Stem cleaning & appropriate storage",
+                    ],
+                },
+                "footer": "Conditioning should never be skipped. Good conditioning creates good customer experiences.",
+            },
+
+            {"type": "heading", "content": "✦ Stem Quality ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Acceptable Stems",
+                    "items": [
+                        "Strong",
+                        "Healthy",
+                        "Presentable",
+                        "Suitable for arranging",
+                    ],
+                },
+                "right": {
+                    "title": "Avoid",
+                    "items": [
+                        "Weak stems",
+                        "Severely bent stems",
+                        "Damaged stems",
+                        "Poorly developed stems",
+                    ],
+                },
+                "footer": "Subscribers should feel proud displaying every flower they receive.",
+            },
+
+            {"type": "heading", "content": "✦ Pest, Disease & Foliage ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Flowers should be inspected before packing. Do not send flowers showing active pests, "
+                    "significant disease, contamination or visible mould. Minor field imperfections may occur naturally — "
+                    "but active problems should never reach customers. "
+                    "Foliage should be fresh, healthy, add value and enhance arrangements. "
+                    "Do not use foliage simply to increase stem counts. Every stem included should earn its place in the Bloom Box."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Packing Inspection Checklist ✦"},
+            {
+                "type": "checklist",
+                "headers": ["Check", "Confirmed Before Sealing"],
+                "rows": [
+                    {"label": "Flowers fresh", "value": "Yes"},
+                    {"label": "Flowers conditioned", "value": "Yes"},
+                    {"label": "No visible pests", "value": "Yes"},
+                    {"label": "No obvious disease", "value": "Yes"},
+                    {"label": "Appropriate stem count for box size", "value": "Yes"},
+                    {"label": "Presentation acceptable", "value": "Yes"},
+                    {"label": "Packaging clean", "value": "Yes"},
+                    {"label": "Grower note included (if applicable)", "value": "Yes"},
+                    {"label": "Box ready for delivery", "value": "Yes"},
+                ],
+                "footer": "Every box should pass this inspection before leaving the farm.",
+            },
+
+            {"type": "heading", "content": "✦ Customer Feedback ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Customer feedback is one of the most valuable quality tools available. "
+                    "Positive feedback helps identify strengths. Constructive feedback helps identify opportunities for improvement. "
+                    "Quality assurance should be viewed as a continuous process rather than a one-time standard."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Quality Remediation ✦"},
+            {
+                "type": "flow",
+                "steps": [
+                    "Review the issue",
+                    "Identify the cause",
+                    "Implement improvements",
+                    "Monitor future outcomes",
+                ],
+                "footer": "The objective is improvement, not punishment.",
+            },
+
+            {"type": "heading", "content": "✦ Network Standards ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "As the Bloom Club grows, maintaining quality becomes increasingly important. "
+                    "Every grower contributes to the reputation of the network. "
+                    "Every Bloom Box delivered influences customer trust."
+                ),
+            },
+            {"type": "tagline", "content": "Consistency creates confidence. Confidence creates loyalty. Loyalty creates stronger businesses."},
+
+            {"type": "heading", "content": "✦ The Final Quality Test ✦"},
+            {
+                "type": "callout",
+                "content": (
+                    "Would I happily pay for this? "
+                    "Would I proudly send this to a friend? "
+                    "Would this strengthen trust in the Bloom Club?"
+                ),
+            },
+            {"type": "text", "content": "If the answer is yes, the flowers are ready."},
+
+            {"type": "heading", "content": "✦ Our Standard ✦"},
+            {"type": "tagline", "content": "Fresh Flowers. Professional Presentation. Consistent Quality."},
+            {
+                "type": "text",
+                "content": "Every Bloom Box should leave the farm representing the very best of local flower farming.",
+            },
+            {"type": "tagline", "content": "Local Flowers. Local Growers. Local Communities."},
+        ],
+    },
     {"id": "doc-key-06", "title": "Customer Service Standards", "category": "key", "description": "How we treat subscribers — written, spoken and in person.", "pages": 8},
     {"id": "doc-key-07", "title": "Delivery & Logistics Guide", "category": "key", "description": "Cool chain, timing, drop-points and contingency planning.", "pages": 14},
     {"id": "doc-key-08", "title": "Grower Portal User Guide", "category": "key", "description": "How to use Heritage HQ for confirmations, invoices and photos.", "pages": 18},
