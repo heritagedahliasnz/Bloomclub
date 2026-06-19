@@ -378,22 +378,8 @@ PROSPECTUS_CHAPTERS = [
         ),
     },
     {
-        "id": "ch-06",
-        "number": 6,
-        "title": "Revenue & Financial Structure",
-        "subtitle": "How the money flows.",
-        "read_minutes": 5,
-        "body": (
-            "Year One revenue split: 60% Grower / 40% Heritage. "
-            "Year Two onwards (for Founding Growers): 65% / 35%. "
-            "Payments are made fortnightly, two business days after delivery confirmation. "
-            "Growers invoice Heritage as independent contractors. GST is the grower's responsibility. "
-            "Bonus pools are paid quarterly for subscriber retention above 90% and quality scores above 4.7/5."
-        ),
-    },
-    {
         "id": "ch-07",
-        "number": 7,
+        "number": 6,
         "title": "Founding Grower Program & Benefits",
         "subtitle": "Building the foundation.",
         "read_minutes": 6,
@@ -677,7 +663,7 @@ PROSPECTUS_CHAPTERS = [
     },
     {
         "id": "ch-09",
-        "number": 9,
+        "number": 8,
         "title": "Operations & Payment Structure",
         "subtitle": "How the business relationship works.",
         "read_minutes": 6,
@@ -815,7 +801,7 @@ PROSPECTUS_CHAPTERS = [
     },
     {
         "id": "ch-10",
-        "number": 10,
+        "number": 9,
         "title": "Marketing & Subscriber Growth",
         "subtitle": "How Heritage brings customers to you.",
         "read_minutes": 6,
@@ -991,7 +977,7 @@ PROSPECTUS_CHAPTERS = [
     },
     {
         "id": "ch-11",
-        "number": 11,
+        "number": 10,
         "title": "Territory Management & National Network",
         "subtitle": "How the Bloom Club scales without losing its local character.",
         "read_minutes": 6,
@@ -1204,7 +1190,7 @@ PROSPECTUS_CHAPTERS = [
     },
     {
         "id": "ch-12",
-        "number": 12,
+        "number": 11,
         "title": "Brand Standards & Customer Experience",
         "subtitle": "What customers receive — and why they stay.",
         "read_minutes": 6,
@@ -1373,7 +1359,7 @@ PROSPECTUS_CHAPTERS = [
     },
     {
         "id": "ch-13",
-        "number": 13,
+        "number": 12,
         "title": "Quality Standards, Risk Management & Operational Excellence",
         "subtitle": "What 'good' looks like in the Bloom Club network.",
         "read_minutes": 7,
@@ -1542,7 +1528,7 @@ PROSPECTUS_CHAPTERS = [
     },
     {
         "id": "ch-14",
-        "number": 14,
+        "number": 13,
         "title": "Governance & Operating Framework",
         "subtitle": "A handshake and a framework, not a contract.",
         "read_minutes": 4,
@@ -1712,7 +1698,7 @@ PROSPECTUS_CHAPTERS = [
     },
     {
         "id": "ch-15",
-        "number": 15,
+        "number": 14,
         "title": "Five-Year Vision",
         "subtitle": "Where the Bloom Club is going.",
         "read_minutes": 4,
@@ -1908,7 +1894,7 @@ PROSPECTUS_CHAPTERS = [
     },
     {
         "id": "ch-16",
-        "number": 16,
+        "number": 15,
         "title": "Becoming A Founding Grower",
         "subtitle": "Short, practical, and ready when you are.",
         "read_minutes": 3,

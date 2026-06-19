@@ -159,22 +159,19 @@ function GrowerDetail({ detail }) {
 
       <h3 className="font-serif text-xl mt-10 mb-3">Chapter activity</h3>
       <div className="border border-[var(--bloom-border)]">
-        {Array.from({ length: 16 }, (_, i) => i + 1).map((n) => {
-          const id = `ch-${String(n).padStart(2, "0")}`;
-          const c = progress.chapters?.[id];
-          return (
-            <div key={id} className="flex justify-between items-center px-4 py-2 border-b border-[var(--bloom-border)] last:border-b-0 text-xs">
-              <span>Chapter {String(n).padStart(2, "0")}</span>
-              {c?.completed ? (
-                <span className="flex items-center gap-1 text-[var(--bloom-brand)]"><Check size={12} /> Read · {formatMins(c.time_seconds)}</span>
-              ) : c?.last_viewed_at ? (
-                <span className="text-[var(--bloom-warning)]">Started · {formatMins(c.time_seconds)}</span>
-              ) : (
-                <span className="text-[var(--bloom-ink-muted)]">Not viewed</span>
-              )}
-            </div>
-          );
-        })}
+        {Object.entries(progress.chapters || {}).length === 0 && (
+          <div className="px-4 py-3 text-xs text-[var(--bloom-ink-muted)] italic">No chapters viewed yet.</div>
+        )}
+        {Object.entries(progress.chapters || {}).map(([id, c]) => (
+          <div key={id} className="flex justify-between items-center px-4 py-2 border-b border-[var(--bloom-border)] last:border-b-0 text-xs">
+            <span>{id.replace("ch-", "Chapter ")}</span>
+            {c?.completed ? (
+              <span className="flex items-center gap-1 text-[var(--bloom-brand)]"><Check size={12} /> Read · {formatMins(c.time_seconds)}</span>
+            ) : (
+              <span className="text-[var(--bloom-warning)]">Started · {formatMins(c.time_seconds)}</span>
+            )}
+          </div>
+        ))}
       </div>
 
       {progress.acknowledgement?.submitted_at && (

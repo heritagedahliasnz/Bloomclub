@@ -54,7 +54,7 @@ export default function ChapterReader({ chapter, progress, onClose, onProgressUp
           {/* Top bar */}
           <div className="sticky top-0 z-10 flex items-center justify-between px-8 md:px-14 py-5 border-b border-[var(--bloom-border)] bg-[var(--bloom-bg)]">
             <div className="flex items-center gap-4 text-xs text-[var(--bloom-ink-muted)] tracking-[0.15em] uppercase">
-              <span>Chapter {String(chapter.number).padStart(2, "0")} / 16</span>
+              <span>Chapter {String(chapter.number).padStart(2, "0")} / 15</span>
               <span className="flex items-center gap-1"><Clock size={12} /> {formatTime(totalSeconds)}</span>
               {alreadyCompleted && <span className="flex items-center gap-1 text-[var(--bloom-brand)]"><Check size={12} /> Read</span>}
             </div>
