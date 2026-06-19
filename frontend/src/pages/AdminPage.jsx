@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import PortalHeader from "@/components/PortalHeader";
+import AdminApplications from "@/components/AdminApplications";
 import api from "@/lib/api";
-import { Check, X, ChevronRight, ChevronLeft } from "lucide-react";
+import { Check, ChevronRight, ChevronLeft } from "lucide-react";
 
 export default function AdminPage() {
   const { user, logout } = useAuth();
@@ -124,6 +125,9 @@ export default function AdminPage() {
             </table>
           </div>
         )}
+
+        {/* ========== Stage 3 Applications ========== */}
+        <AdminApplications />
       </div>
 
       {/* Detail drawer */}

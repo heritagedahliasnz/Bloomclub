@@ -5,6 +5,7 @@ import { AuthProvider, useAuth } from "@/context/AuthContext";
 import LoginPage from "@/pages/LoginPage";
 import RegisterPage from "@/pages/RegisterPage";
 import PortalPage from "@/pages/PortalPage";
+import ApplicationPage from "@/pages/ApplicationPage";
 import AdminPage from "@/pages/AdminPage";
 
 function Protected({ children, adminOnly = false }) {
@@ -38,6 +39,7 @@ function App() {
             <Route path="/login" element={<PublicOnly><LoginPage /></PublicOnly>} />
             <Route path="/register" element={<PublicOnly><RegisterPage /></PublicOnly>} />
             <Route path="/portal" element={<Protected><PortalPage /></Protected>} />
+            <Route path="/application" element={<Protected><ApplicationPage /></Protected>} />
             <Route path="/admin" element={<Protected adminOnly><AdminPage /></Protected>} />
             <Route path="*" element={<Navigate to="/portal" replace />} />
           </Routes>

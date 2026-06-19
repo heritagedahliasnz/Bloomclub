@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Sparkles, Lock } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import api from "@/lib/api";
 
 const STATEMENTS = [
@@ -11,6 +12,7 @@ const STATEMENTS = [
 ];
 
 export default function Acknowledgement({ locked, completed, onComplete }) {
+  const navigate = useNavigate();
   const [checks, setChecks] = useState(Object.fromEntries(STATEMENTS.map((s) => [s.key, false])));
   const [name, setName] = useState("");
   const [err, setErr] = useState("");
@@ -54,11 +56,11 @@ export default function Acknowledgement({ locked, completed, onComplete }) {
           Beautifully done. Your acknowledgement has been recorded. You may now proceed
           to registration and contract signing.
         </p>
-        <button className="bloom-btn bloom-btn-primary" data-testid="stage3-continue-btn">
+        <button onClick={() => navigate("/application")} className="bloom-btn bloom-btn-primary" data-testid="stage3-continue-btn">
           Continue to Stage 3 →
         </button>
         <div className="mt-6 text-[11px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)]">
-          (Stage 3 will be enabled in the main Heritage HQ application)
+          (Begin your Founding Grower application)
         </div>
       </div>
     );

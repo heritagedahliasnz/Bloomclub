@@ -176,6 +176,169 @@ class AcknowledgementIn(BaseModel):
     full_legal_name: str = Field(min_length=2, max_length=120)
 
 
+# ---- Stage 3 application models ------------------------------------------
+ApplicationStatus = Literal[
+    "draft",
+    "submitted",
+    "under_review",
+    "more_info_requested",
+    "approved",
+    "rejected",
+]
+
+
+class ApplicantReference(BaseModel):
+    name: str = ""
+    role: str = ""
+    email: str = ""
+    phone: str = ""
+    relationship: str = ""
+
+
+class ApplicationPhoto(BaseModel):
+    # base64 data URL string (data:image/...;base64,xxx)
+    data_url: str
+    caption: Optional[str] = ""
+
+
+class ApplicationData(BaseModel):
+    # 1. About you
+    full_legal_name: Optional[str] = ""
+    phone: Optional[str] = ""
+    farm_name: Optional[str] = ""
+    address_line: Optional[str] = ""
+    town_city: Optional[str] = ""
+    region: Optional[str] = ""
+    postcode: Optional[str] = ""
+    ownership: Optional[Literal["owned", "leased", "shared", "other"]] = None
+    # 2. Land & growing experience
+    growing_area_sqm: Optional[int] = 0
+    years_growing: Optional[int] = 0
+    dahlia_years: Optional[int] = 0
+    crops_grown: List[str] = []
+    current_outlets: List[str] = []
+    scale_description: Optional[str] = ""
+    # 3. Logistics & capability
+    has_refrigeration: Optional[bool] = False
+    has_packing_space: Optional[bool] = False
+    has_reliable_vehicle: Optional[bool] = False
+    can_deliver_locally: Optional[bool] = False
+    delivery_radius_km: Optional[int] = 0
+    # 4. Bloom Club plan
+    target_subscribers: Optional[int] = 0
+    season_start_month: Optional[str] = ""
+    season_end_month: Optional[str] = ""
+    weekly_capacity_boxes: Optional[int] = 0
+    # 5. References
+    references: List[ApplicantReference] = []
+    # 6. Motivation
+    why_join: Optional[str] = ""
+    vision_statement: Optional[str] = ""
+    unique_strengths: Optional[str] = ""
+    # 7. Photos (base64 data URLs)
+    photos: List[ApplicationPhoto] = []
+
+
+class ApplicationSaveIn(BaseModel):
+    data: ApplicationData
+
+
+class ApplicationDecisionIn(BaseModel):
+    status: ApplicationStatus
+    notes: Optional[str] = ""
+
+
+def score_application(d: dict) -> dict:
+    """Lightweight, transparent eligibility scoring (0-100)."""
+    breakdown = {}
+    score = 0
+
+    # Land & experience (35)
+    years = int(d.get("years_growing") or 0)
+    dahlia_years = int(d.get("dahlia_years") or 0)
+    growing_area = int(d.get("growing_area_sqm") or 0)
+    exp_pts = min(15, years * 1.5) + min(10, dahlia_years * 2.5) + (10 if growing_area >= 200 else 6 if growing_area >= 80 else 3 if growing_area >= 20 else 0)
+    breakdown["experience"] = round(exp_pts)
+    score += exp_pts
+
+    # Logistics (25)
+    log_pts = 0
+    if d.get("has_refrigeration"):
+        log_pts += 8
+    if d.get("has_packing_space"):
+        log_pts += 6
+    if d.get("has_reliable_vehicle"):
+        log_pts += 6
+    if d.get("can_deliver_locally"):
+        log_pts += 5
+    breakdown["logistics"] = round(log_pts)
+    score += log_pts
+
+    # Capacity (20)
+    target = int(d.get("target_subscribers") or 0)
+    cap = int(d.get("weekly_capacity_boxes") or 0)
+    cap_pts = (10 if target >= 30 else 6 if target >= 15 else 3 if target >= 5 else 0) + (10 if cap >= 40 else 6 if cap >= 20 else 3 if cap >= 8 else 0)
+    breakdown["capacity"] = round(cap_pts)
+    score += cap_pts
+
+    # Storytelling / fit (10)
+    fit = 0
+    if len((d.get("why_join") or "").strip()) >= 120:
+        fit += 4
+    if len((d.get("vision_statement") or "").strip()) >= 80:
+        fit += 3
+    if len((d.get("unique_strengths") or "").strip()) >= 60:
+        fit += 3
+    breakdown["fit"] = fit
+    score += fit
+
+    # References & photos (10)
+    refs = d.get("references") or []
+    completed_refs = sum(1 for r in refs if (r.get("name") or "").strip() and ((r.get("phone") or "").strip() or (r.get("email") or "").strip()))
+    photos = d.get("photos") or []
+    rp = min(6, completed_refs * 3) + min(4, len(photos))
+    breakdown["references_photos"] = rp
+    score += rp
+
+    final = int(round(min(100, max(0, score))))
+    breakdown["total"] = final
+    tier = "strong" if final >= 75 else "promising" if final >= 55 else "needs_review"
+    return {"score": final, "tier": tier, "breakdown": breakdown}
+
+
+def required_field_status(d: dict) -> dict:
+    """Returns which required fields are missing for submission."""
+    missing = []
+    def check(field, label):
+        v = d.get(field)
+        if v in (None, "", 0):
+            missing.append(label)
+    check("full_legal_name", "Full legal name")
+    check("phone", "Phone")
+    check("farm_name", "Farm name")
+    check("address_line", "Address")
+    check("town_city", "Town / City")
+    check("region", "Region")
+    check("ownership", "Land ownership")
+    if not (int(d.get("growing_area_sqm") or 0) > 0):
+        missing.append("Growing area")
+    if not (int(d.get("years_growing") or 0) > 0):
+        missing.append("Years growing")
+    if not (int(d.get("target_subscribers") or 0) > 0):
+        missing.append("Target subscribers")
+    if not (int(d.get("weekly_capacity_boxes") or 0) > 0):
+        missing.append("Weekly capacity")
+    if len((d.get("why_join") or "").strip()) < 60:
+        missing.append("Why join (60+ chars)")
+    refs = d.get("references") or []
+    valid_refs = sum(1 for r in refs if (r.get("name") or "").strip() and ((r.get("phone") or "").strip() or (r.get("email") or "").strip()))
+    if valid_refs < 2:
+        missing.append("At least 2 references with contact")
+    if len(d.get("photos") or []) < 1:
+        missing.append("At least 1 photo")
+    return {"complete": len(missing) == 0, "missing": missing}
+
+
 # ---------------------------------------------------------------------------
 # Auth endpoints
 # ---------------------------------------------------------------------------
@@ -451,6 +614,160 @@ async def admin_grower_detail(user_id: str, admin: dict = Depends(require_admin)
 
 
 # ---------------------------------------------------------------------------
+# Stage 3 — Grower Application
+# ---------------------------------------------------------------------------
+def _default_app(user_id: str) -> dict:
+    return {
+        "id": str(uuid.uuid4()),
+        "user_id": user_id,
+        "status": "draft",
+        "data": ApplicationData().model_dump(),
+        "score": None,
+        "review_notes": "",
+        "decision_at": None,
+        "decided_by": None,
+        "created_at": utcnow_iso(),
+        "updated_at": utcnow_iso(),
+        "submitted_at": None,
+    }
+
+
+async def _get_or_create_application(user_id: str) -> dict:
+    a = await db.applications.find_one({"user_id": user_id}, {"_id": 0})
+    if not a:
+        a = _default_app(user_id)
+        await db.applications.insert_one(dict(a))
+    return a
+
+
+def _public_application(a: dict) -> dict:
+    return {
+        "id": a["id"],
+        "user_id": a["user_id"],
+        "status": a["status"],
+        "data": a.get("data") or {},
+        "score": a.get("score"),
+        "completion": required_field_status(a.get("data") or {}),
+        "review_notes": a.get("review_notes", ""),
+        "decision_at": a.get("decision_at"),
+        "submitted_at": a.get("submitted_at"),
+        "created_at": a.get("created_at"),
+        "updated_at": a.get("updated_at"),
+    }
+
+
+@api.get("/me/application")
+async def get_my_application(user: dict = Depends(get_current_user)):
+    p = await _get_progress(user["id"])
+    if not p.get("stage3_unlocked"):
+        raise HTTPException(status_code=403, detail="Complete Stage 2 (knowledge check + acknowledgement) to unlock the application.")
+    a = await _get_or_create_application(user["id"])
+    return {"application": _public_application(a)}
+
+
+@api.put("/me/application")
+async def save_my_application(payload: ApplicationSaveIn, user: dict = Depends(get_current_user)):
+    p = await _get_progress(user["id"])
+    if not p.get("stage3_unlocked"):
+        raise HTTPException(status_code=403, detail="Stage 3 not unlocked.")
+    a = await _get_or_create_application(user["id"])
+    if a["status"] not in ("draft", "more_info_requested"):
+        raise HTTPException(status_code=400, detail="Application is already submitted and cannot be edited.")
+    new_data = payload.data.model_dump()
+    await db.applications.update_one(
+        {"user_id": user["id"]},
+        {"$set": {
+            "data": new_data,
+            "updated_at": utcnow_iso(),
+        }},
+    )
+    a["data"] = new_data
+    a["updated_at"] = utcnow_iso()
+    return {"application": _public_application(a)}
+
+
+@api.post("/me/application/submit")
+async def submit_my_application(user: dict = Depends(get_current_user)):
+    p = await _get_progress(user["id"])
+    if not p.get("stage3_unlocked"):
+        raise HTTPException(status_code=403, detail="Stage 3 not unlocked.")
+    a = await _get_or_create_application(user["id"])
+    if a["status"] not in ("draft", "more_info_requested"):
+        raise HTTPException(status_code=400, detail="Application already submitted.")
+    data = a.get("data") or {}
+    completion = required_field_status(data)
+    if not completion["complete"]:
+        raise HTTPException(status_code=400, detail={"message": "Application is incomplete", "missing": completion["missing"]})
+    sc = score_application(data)
+    now = utcnow_iso()
+    await db.applications.update_one(
+        {"user_id": user["id"]},
+        {"$set": {
+            "status": "submitted",
+            "submitted_at": now,
+            "score": sc,
+            "updated_at": now,
+        }},
+    )
+    a["status"] = "submitted"
+    a["submitted_at"] = now
+    a["score"] = sc
+    a["updated_at"] = now
+    return {"application": _public_application(a)}
+
+
+# ---- Admin application endpoints -----------------------------------------
+@api.get("/admin/applications")
+async def admin_list_applications(admin: dict = Depends(require_admin), status: Optional[str] = None):
+    query = {} if not status else {"status": status}
+    apps_cur = db.applications.find(query, {"_id": 0})
+    apps = await apps_cur.to_list(length=1000)
+    out = []
+    for a in apps:
+        u = await db.users.find_one({"id": a["user_id"]}, {"_id": 0, "password_hash": 0})
+        out.append({
+            "application": _public_application(a),
+            "user": (user_public(u) | {"farm_name": u.get("farm_name", ""), "region": u.get("region", "")}) if u else None,
+        })
+    out.sort(key=lambda x: x["application"].get("updated_at") or "", reverse=True)
+    return {"applications": out}
+
+
+@api.get("/admin/applications/{app_id}")
+async def admin_application_detail(app_id: str, admin: dict = Depends(require_admin)):
+    a = await db.applications.find_one({"id": app_id}, {"_id": 0})
+    if not a:
+        raise HTTPException(status_code=404, detail="Application not found")
+    u = await db.users.find_one({"id": a["user_id"]}, {"_id": 0, "password_hash": 0})
+    return {
+        "application": _public_application(a),
+        "user": (user_public(u) | {"farm_name": u.get("farm_name", ""), "region": u.get("region", "")}) if u else None,
+        "raw_score": a.get("score"),
+    }
+
+
+@api.post("/admin/applications/{app_id}/decision")
+async def admin_application_decision(app_id: str, payload: ApplicationDecisionIn, admin: dict = Depends(require_admin)):
+    a = await db.applications.find_one({"id": app_id}, {"_id": 0})
+    if not a:
+        raise HTTPException(status_code=404, detail="Application not found")
+    if payload.status not in ("under_review", "more_info_requested", "approved", "rejected"):
+        raise HTTPException(status_code=400, detail="Invalid status")
+    now = utcnow_iso()
+    update = {
+        "status": payload.status,
+        "review_notes": payload.notes or "",
+        "decided_by": admin["id"],
+        "updated_at": now,
+    }
+    if payload.status in ("approved", "rejected"):
+        update["decision_at"] = now
+    await db.applications.update_one({"id": app_id}, {"$set": update})
+    a.update(update)
+    return {"application": _public_application(a)}
+
+
+# ---------------------------------------------------------------------------
 # Public health
 # ---------------------------------------------------------------------------
 @api.get("/")
@@ -477,6 +794,9 @@ async def on_startup():
     await db.users.create_index("email", unique=True)
     await db.users.create_index("id", unique=True)
     await db.progress.create_index("user_id", unique=True)
+    await db.applications.create_index("user_id", unique=True)
+    await db.applications.create_index("id", unique=True)
+    await db.applications.create_index("status")
 
     existing = await db.users.find_one({"email": ADMIN_EMAIL.lower()})
     if not existing:
