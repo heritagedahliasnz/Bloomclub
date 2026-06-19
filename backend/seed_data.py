@@ -718,13 +718,177 @@ PROSPECTUS_CHAPTERS = [
         "id": "ch-10",
         "number": 10,
         "title": "Marketing & Subscriber Growth",
-        "subtitle": "Heritage does the heavy lifting.",
-        "read_minutes": 4,
-        "body": (
-            "Heritage invests in subscriber acquisition through editorial content, partnerships with local florists, "
-            "regional press, and a referral programme. Growers are not required to do any marketing — "
-            "but those who choose to share their stories on Heritage channels are featured prominently and receive an attribution bonus."
-        ),
+        "subtitle": "How Heritage brings customers to you.",
+        "read_minutes": 6,
+        "body": "",  # rendered via blocks below
+        "blocks": [
+            {
+                "type": "text",
+                "content": (
+                    "One of the most important responsibilities Heritage takes on behalf of every grower in the Bloom Club "
+                    "is finding and keeping subscribers. Growers should not need to become marketers, advertisers or content creators to succeed. "
+                    "They should simply need to grow exceptional flowers. "
+                    "This chapter explains how customers discover the Bloom Club, the marketing channels Heritage uses to attract them, "
+                    "and why network-level marketing delivers far more value to growers than marketing alone ever could."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ The Heritage Marketing Model ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Most flower farms market alone. The Bloom Club markets together. "
+                    "Rather than each grower building separate websites, advertising campaigns, subscriber systems and customer funnels, "
+                    "Heritage invests in marketing infrastructure that benefits the entire network. "
+                    "This allows growers to focus on growing flowers while Heritage focuses on attracting subscribers."
+                ),
+            },
+            {"type": "tagline", "content": "Growers grow. Heritage markets."},
+
+            {"type": "heading", "content": "✦ How A Subscriber Joins The Bloom Club ✦"},
+            {
+                "type": "flow",
+                "steps": [
+                    "Social Media",
+                    "Website Visit",
+                    "Email Subscription",
+                    "Bloom Club Discovery",
+                    "Subscriber Signup",
+                    "Local Grower Match",
+                    "Seasonal Deliveries",
+                    "Renewal",
+                ],
+                "footer": (
+                    "Customer acquisition is a journey, not a single interaction. "
+                    "The Heritage Bloom Club manages this process on behalf of participating growers."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Digital Marketing & Subscriber Growth ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Subscriber acquisition relies on multiple channels working together. "
+                    "Heritage invests in a coordinated marketing programme across social media, search, email, partnerships and paid acquisition — "
+                    "each channel reinforcing the others. "
+                    "No single channel carries the load alone, and no single grower is asked to fund campaigns out of pocket. "
+                    "Marketing costs are absorbed by Heritage and recovered through the platform's share of subscription revenue."
+                ),
+            },
+            {
+                "type": "checklist",
+                "title": "Marketing Channels",
+                "headers": ["Channel", "Purpose"],
+                "show_checks": False,
+                "rows": [
+                    {"label": "Social Media", "value": "Brand awareness"},
+                    {"label": "Email Marketing", "value": "Subscriber retention"},
+                    {"label": "Search Engines", "value": "Customer discovery"},
+                    {"label": "Paid Advertising", "value": "Subscriber growth"},
+                    {"label": "Referral Programmes", "value": "Word-of-mouth growth"},
+                    {"label": "Grower Stories", "value": "Trust building"},
+                    {"label": "Seasonal Campaigns", "value": "Subscription sales"},
+                    {"label": "Website Content", "value": "Education & conversion"},
+                ],
+                "footer": "Multiple marketing channels create multiple opportunities for customers to discover the Bloom Club.",
+            },
+
+            {"type": "heading", "content": "✦ The Power Of Storytelling ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Modern customers buy stories, not products. "
+                    "They buy the grower behind the flowers, the season behind the bloom, the place behind the box. "
+                    "Heritage actively promotes the people and farms that make up the Bloom Club — through grower profiles, "
+                    "behind-the-scenes content, seasonal updates and feature articles. "
+                    "The grower is the hero. Heritage is the storyteller."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ What Makes The Bloom Club Different? ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Customers are not simply purchasing flowers. They are supporting:"
+                ),
+            },
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Customers Support",
+                    "items": [
+                        "Local growers",
+                        "Local communities",
+                        "Seasonal production",
+                    ],
+                },
+                "right": {
+                    "title": "Customers Believe In",
+                    "items": [
+                        "Sustainable agriculture",
+                        "Small businesses",
+                        "Authentic experiences",
+                    ],
+                },
+                "footer": "This emotional connection creates stronger customer loyalty and higher subscriber retention.",
+            },
+
+            {"type": "heading", "content": "✦ Marketing Benefits For Growers ✦"},
+            {
+                "type": "checklist",
+                "headers": ["Benefit", "Included"],
+                "rows": [
+                    {"label": "National Marketing Campaigns", "value": "Yes"},
+                    {"label": "Subscriber Acquisition", "value": "Yes"},
+                    {"label": "Grower Profiles", "value": "Yes"},
+                    {"label": "Website Presence", "value": "Yes"},
+                    {"label": "Social Media Promotion", "value": "Yes"},
+                    {"label": "Email Marketing", "value": "Yes"},
+                    {"label": "Seasonal Campaigns", "value": "Yes"},
+                    {"label": "Marketing Templates", "value": "Yes"},
+                    {"label": "Brand Assets", "value": "Yes"},
+                    {"label": "Customer Referral Systems", "value": "Yes"},
+                ],
+            },
+            {"type": "tagline", "content": "Increase visibility. Increase subscribers. Increase grower success."},
+
+            {"type": "heading", "content": "✦ Building Something Bigger ✦"},
+            {
+                "type": "callout",
+                "content": (
+                    "The long-term goal of the Heritage Bloom Club is to become "
+                    "New Zealand's most trusted platform for locally grown flower subscriptions."
+                ),
+            },
+            {
+                "type": "text",
+                "content": (
+                    "Every new subscriber strengthens the network. "
+                    "Every successful grower strengthens the brand. "
+                    "Every positive customer experience creates opportunities for future growth. "
+                    "By combining professional marketing, compelling storytelling and local flower farming, "
+                    "the Bloom Club creates a platform capable of delivering sustainable growth for growers throughout New Zealand."
+                ),
+            },
+            {"type": "tagline", "content": "Customers discover Heritage. Customers connect with growers. Growers build stronger businesses."},
+
+            {"type": "heading", "content": "✦ Customer Acquisition Funnel ✦"},
+            {
+                "type": "funnel",
+                "steps": [
+                    {"number": "10,000", "label": "People see content"},
+                    {"number": "1,000", "label": "Visit website"},
+                    {"number": "300", "label": "Join email list"},
+                    {"number": "100", "label": "Request information"},
+                    {"number": "50", "label": "Subscribe"},
+                    {"number": "50", "label": "Assigned to growers"},
+                ],
+                "footer": (
+                    "Reaching one subscriber takes hundreds of impressions. "
+                    "Network-level marketing makes that possible — and is the reason the Heritage share exists."
+                ),
+            },
+        ],
     },
     {
         "id": "ch-11",

@@ -99,7 +99,9 @@ function Block({ block }) {
         </div>
       );
 
-    case "checklist":
+    case "checklist": {
+      const headers = block.headers || ["Item", "Grower Retains Control"];
+      const showChecks = block.show_checks !== false;
       return (
         <div className="my-10">
           {block.title && (
@@ -107,8 +109,8 @@ function Block({ block }) {
           )}
           <div className="border border-[var(--bloom-border)] overflow-hidden max-w-2xl mx-auto">
             <div className="grid grid-cols-[1fr_auto] bg-[var(--bloom-surface)] border-b border-[var(--bloom-border)] px-5 py-3 text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)]">
-              <span>Item</span>
-              <span>Grower Retains Control</span>
+              <span>{headers[0]}</span>
+              <span>{headers[1]}</span>
             </div>
             {block.rows.map((r, i) => (
               <div
@@ -116,15 +118,53 @@ function Block({ block }) {
                 className={`grid grid-cols-[1fr_auto] px-5 py-3 items-center ${i < block.rows.length - 1 ? "border-b border-[var(--bloom-border)]" : ""}`}
               >
                 <span className="font-serif text-base">{r.label}</span>
-                <span className="flex items-center gap-2 text-[var(--bloom-brand)]">
-                  <Check size={16} strokeWidth={2} />
-                  <span className="text-sm">{r.value}</span>
+                <span className={`flex items-center gap-2 ${showChecks ? "text-[var(--bloom-brand)]" : "text-[var(--bloom-ink)]"}`}>
+                  {showChecks && <Check size={16} strokeWidth={2} />}
+                  <span className={showChecks ? "text-sm" : "font-serif text-base"}>{r.value}</span>
                 </span>
               </div>
             ))}
           </div>
           {block.footer && (
             <p className="text-center font-serif italic text-base text-[var(--bloom-ink-soft)] mt-6 max-w-xl mx-auto">
+              {block.footer}
+            </p>
+          )}
+        </div>
+      );
+    }
+
+    case "funnel":
+      return (
+        <div className="my-12">
+          {block.title && (
+            <h4 className="font-serif text-2xl mb-8 text-center">{block.title}</h4>
+          )}
+          <div className="space-y-2 max-w-lg mx-auto">
+            {block.steps.map((s, i) => {
+              const widthPct = 100 - i * (70 / Math.max(1, block.steps.length - 1));
+              return (
+                <React.Fragment key={i}>
+                  <div
+                    className="bg-[var(--bloom-ink)] text-[var(--bloom-bg)] mx-auto py-4 px-6 flex items-baseline justify-between gap-6"
+                    style={{ width: `${widthPct}%`, minWidth: "240px" }}
+                  >
+                    <span className="font-serif text-2xl">{s.number}</span>
+                    <span className="text-[10px] tracking-[0.2em] uppercase opacity-80 text-right leading-tight">
+                      {s.label}
+                    </span>
+                  </div>
+                  {i < block.steps.length - 1 && (
+                    <div className="flex justify-center">
+                      <ArrowDown size={16} className="text-[var(--bloom-brand)]" strokeWidth={1.5} />
+                    </div>
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </div>
+          {block.footer && (
+            <p className="text-center font-serif italic text-base text-[var(--bloom-ink-soft)] mt-8 max-w-xl mx-auto">
               {block.footer}
             </p>
           )}
