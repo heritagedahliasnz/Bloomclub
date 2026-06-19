@@ -5,7 +5,7 @@ import { BRAND_ASSETS } from "@/lib/brandAssets";
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen" data-testid="about-page">
+    <div className="club-theme min-h-screen" data-testid="about-page">
       <PublicHeader />
       <section className="max-w-4xl mx-auto px-6 md:px-12 pt-20 pb-16">
         <div className="bloom-divider mb-6">✦ The Manifesto ✦</div>

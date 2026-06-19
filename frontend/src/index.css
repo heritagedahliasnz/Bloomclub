@@ -2,7 +2,109 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ----- Heritage Bloom Club Portal — Organic & Earthy theme ----- */
+/* ----- Public Bloom Club site — Lavender & Plum theme -----
+   Scoped to `.club-theme` so the Prospectus Portal keeps its olive/parchment look. */
+.club-theme {
+    --bloom-bg: #EFE5EF;
+    --bloom-surface: #E5D6E6;
+    --bloom-border: #C9B0CC;
+    --bloom-ink: #3D1F47;
+    --bloom-ink-soft: #5B3262;
+    --bloom-ink-muted: #8A6A91;
+    --bloom-brand: #3D1F47;
+    --bloom-brand-hover: #2A1432;
+    --bloom-accent: #7C3F84;
+    --bloom-accent-hover: #6B3373;
+    --bloom-warning: #C68A52;
+    background: var(--bloom-bg);
+    color: var(--bloom-ink);
+}
+
+.club-theme .bloom-btn {
+    border-radius: 9999px;
+    padding: 0.95rem 1.85rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.club-theme .bloom-btn-primary {
+    background: var(--bloom-ink);
+    color: #FAF4FA;
+    border-color: var(--bloom-ink);
+}
+
+.club-theme .bloom-btn-primary:hover:not(:disabled) {
+    background: var(--bloom-brand-hover);
+    border-color: var(--bloom-brand-hover);
+}
+
+.club-theme .bloom-btn-outline {
+    background: transparent;
+    color: var(--bloom-ink);
+    border-color: var(--bloom-ink);
+}
+
+.club-theme .bloom-btn-outline:hover:not(:disabled) {
+    background: var(--bloom-ink);
+    color: #FAF4FA;
+}
+
+.club-theme .bloom-card {
+    background: rgba(255, 255, 255, 0.45);
+    border-color: var(--bloom-border);
+}
+
+.club-theme ::selection {
+    background: var(--bloom-ink);
+    color: var(--bloom-bg);
+}
+
+.club-link {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--bloom-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color 0.2s;
+}
+.club-link:hover { color: var(--bloom-accent); }
+
+.club-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.85rem 1.6rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid var(--bloom-border);
+}
+
+.club-stat-divider {
+    width: 1px;
+    align-self: stretch;
+    background: var(--bloom-border);
+}
+
+.club-flower-divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    color: var(--bloom-accent);
+    font-size: 1.4rem;
+}
+.club-flower-divider::before,
+.club-flower-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--bloom-border);
+}
+
+/* ----- Heritage Bloom Club Portal — Organic & Earthy theme (default) ----- */
 
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Work+Sans:wght@300;400;500;600&display=swap');
 

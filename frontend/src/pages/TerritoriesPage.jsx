@@ -11,7 +11,7 @@ export default function TerritoriesPage() {
     api.get("/public/territories").then(({ data }) => setData(data));
   }, []);
   return (
-    <div className="min-h-screen" data-testid="territories-page">
+    <div className="club-theme min-h-screen" data-testid="territories-page">
       <PublicHeader />
       <section className="max-w-7xl mx-auto px-6 md:px-12 pt-20 pb-12">
         <div className="bloom-divider mb-6">✦ Chapter V · Territory ✦</div>

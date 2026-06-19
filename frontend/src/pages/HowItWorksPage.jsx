@@ -14,7 +14,7 @@ const STEPS = [
 
 export default function HowItWorksPage() {
   return (
-    <div className="min-h-screen" data-testid="howitworks-page">
+    <div className="club-theme min-h-screen" data-testid="howitworks-page">
       <PublicHeader />
       <section className="max-w-5xl mx-auto px-6 md:px-12 pt-20 pb-12">
         <div className="bloom-divider mb-6">✦ Chapter I · How it works ✦</div>

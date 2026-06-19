@@ -610,21 +610,51 @@ async def submit_acknowledgement(payload: AcknowledgementIn, user: dict = Depend
 # Admin endpoints
 # ---------------------------------------------------------------------------
 @api.get("/admin/growers")
-async def admin_list_growers(admin: dict = Depends(require_admin)):
-    growers_cur = db.users.find({"role": "grower"}, {"_id": 0, "password_hash": 0})
+async def admin_list_growers(admin: dict = Depends(require_admin), q: Optional[str] = None, status: Optional[str] = None):
+    query = {"role": "grower"}
+    if q:
+        ql = q.strip().lower()
+        query["$or"] = [
+            {"email": {"$regex": ql, "$options": "i"}},
+            {"name": {"$regex": ql, "$options": "i"}},
+            {"farm_name": {"$regex": ql, "$options": "i"}},
+        ]
+    growers_cur = db.users.find(query, {"_id": 0, "password_hash": 0})
     growers = await growers_cur.to_list(length=1000)
     result = []
     for g in growers:
         p = await db.progress.find_one({"user_id": g["id"]}, {"_id": 0}) or {}
         summary = _build_summary(p)
+        a = await db.applications.find_one({"user_id": g["id"]}, {"_id": 0}) or {}
+        # derive lifecycle stage
+        app_status = a.get("status") if a else None
+        if app_status == "active":
+            stage = "active"
+        elif app_status == "approved":
+            stage = "approved"
+        elif app_status in ("submitted", "under_review", "more_info_requested"):
+            stage = "applicant"
+        elif summary.get("acknowledgement_completed"):
+            stage = "ready_to_apply"
+        elif summary.get("chapters_completed", 0) > 0:
+            stage = "reading"
+        else:
+            stage = "registered"
         result.append({
             "user": user_public(g) | {"farm_name": g.get("farm_name", ""), "region": g.get("region", "")},
             "summary": summary,
-            "updated_at": p.get("updated_at"),
+            "application_status": app_status,
+            "stage": stage,
+            "score": (a.get("score") or {}).get("score") if a else None,
+            "submitted_at": a.get("submitted_at") if a else None,
+            "activated_at": a.get("activated_at") if a else None,
+            "signatures_count": len(a.get("signatures") or []),
+            "updated_at": p.get("updated_at") or g.get("created_at"),
         })
-    # most recently updated first
+    if status:
+        result = [r for r in result if r["stage"] == status]
     result.sort(key=lambda r: r.get("updated_at") or "", reverse=True)
-    return {"growers": result}
+    return {"growers": result, "count": len(result)}
 
 
 @api.get("/admin/growers/{user_id}")
@@ -633,11 +663,95 @@ async def admin_grower_detail(user_id: str, admin: dict = Depends(require_admin)
     if not g:
         raise HTTPException(status_code=404, detail="Grower not found")
     p = await db.progress.find_one({"user_id": user_id}, {"_id": 0}) or {}
+    a = await db.applications.find_one({"user_id": user_id}, {"_id": 0})
     return {
         "user": user_public(g) | {"farm_name": g.get("farm_name", ""), "region": g.get("region", "")},
         "progress": p,
         "summary": _build_summary(p),
+        "application": _public_application(a) if a else None,
+        "signature_status": _signature_status(a) if a else None,
     }
+
+
+# ---- Console Overview ----------------------------------------------------
+@api.get("/admin/overview")
+async def admin_overview(admin: dict = Depends(require_admin)):
+    growers_total = await db.users.count_documents({"role": "grower"})
+    apps_cursor = db.applications.find({}, {"status": 1, "_id": 0})
+    apps = await apps_cursor.to_list(length=2000)
+    by_status = {}
+    for a in apps:
+        s = a.get("status", "draft")
+        by_status[s] = by_status.get(s, 0) + 1
+    waitlist_total = await db.waitlist.count_documents({})
+    waitlist_invited = await db.waitlist.count_documents({"status": "invited"})
+    waitlist_new = waitlist_total - waitlist_invited
+
+    # Recent activity
+    recent_apps = await db.applications.find({"submitted_at": {"$ne": None}}, {"_id": 0}).sort("submitted_at", -1).to_list(length=5)
+    recent_waitlist = await db.waitlist.find({}, {"_id": 0}).sort("created_at", -1).to_list(length=5)
+    recent_growers = await db.users.find({"role": "grower"}, {"_id": 0, "password_hash": 0}).sort("created_at", -1).to_list(length=5)
+
+    # Decorate recent_apps with applicant name
+    recent_app_rows = []
+    for a in recent_apps:
+        u = await db.users.find_one({"id": a["user_id"]}, {"_id": 0, "name": 1, "email": 1})
+        recent_app_rows.append({
+            "id": a["id"],
+            "status": a["status"],
+            "submitted_at": a.get("submitted_at"),
+            "applicant_name": (u or {}).get("name", "—"),
+            "applicant_email": (u or {}).get("email", ""),
+            "farm_name": (a.get("data") or {}).get("farm_name", ""),
+            "region": (a.get("data") or {}).get("region", ""),
+            "score": (a.get("score") or {}).get("score"),
+        })
+
+    return {
+        "growers": {
+            "total": growers_total,
+            "active": by_status.get("active", 0),
+            "approved": by_status.get("approved", 0),
+            "in_pipeline": by_status.get("submitted", 0) + by_status.get("under_review", 0) + by_status.get("more_info_requested", 0),
+            "rejected": by_status.get("rejected", 0),
+        },
+        "applications": {
+            "by_status": by_status,
+            "total": sum(by_status.values()),
+        },
+        "subscribers": {
+            "waitlist_total": waitlist_total,
+            "waitlist_new": waitlist_new,
+            "invited": waitlist_invited,
+        },
+        "recent_applications": recent_app_rows,
+        "recent_waitlist": recent_waitlist,
+        "recent_growers": [user_public(g) for g in recent_growers],
+    }
+
+
+class WaitlistStatusIn(BaseModel):
+    status: Literal["new", "invited", "subscribed", "declined"]
+
+
+@api.post("/admin/waitlist/{entry_id}/status")
+async def admin_waitlist_status(entry_id: str, payload: WaitlistStatusIn, admin: dict = Depends(require_admin)):
+    res = await db.waitlist.update_one(
+        {"id": entry_id},
+        {"$set": {"status": payload.status, "status_updated_at": utcnow_iso()}},
+    )
+    if res.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Waitlist entry not found")
+    entry = await db.waitlist.find_one({"id": entry_id}, {"_id": 0})
+    return {"entry": entry}
+
+
+@api.delete("/admin/waitlist/{entry_id}")
+async def admin_waitlist_delete(entry_id: str, admin: dict = Depends(require_admin)):
+    res = await db.waitlist.delete_one({"id": entry_id})
+    if res.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Waitlist entry not found")
+    return {"ok": True}
 
 
 # ---------------------------------------------------------------------------

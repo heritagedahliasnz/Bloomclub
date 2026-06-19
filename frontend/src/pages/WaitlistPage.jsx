@@ -6,7 +6,7 @@ import WaitlistForm from "@/components/WaitlistForm";
 
 export default function WaitlistPage() {
   return (
-    <div className="min-h-screen" data-testid="waitlist-page">
+    <div className="club-theme min-h-screen" data-testid="waitlist-page">
       <PublicHeader />
       <section className="max-w-4xl mx-auto px-6 md:px-12 pt-20 pb-12">
         <div className="bloom-divider mb-6">✦ Chapter III · For Members ✦</div>

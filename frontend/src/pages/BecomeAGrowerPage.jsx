@@ -21,7 +21,7 @@ const STEPS = [
 
 export default function BecomeAGrowerPage() {
   return (
-    <div className="min-h-screen" data-testid="become-grower-page">
+    <div className="club-theme min-h-screen" data-testid="become-grower-page">
       <PublicHeader />
       <section className="max-w-7xl mx-auto px-6 md:px-12 pt-20 pb-12">
         <div className="bloom-divider mb-6">✦ Chapter IV · For Growers ✦</div>
