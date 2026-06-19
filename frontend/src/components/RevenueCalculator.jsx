@@ -1,25 +1,36 @@
 import React, { useMemo, useState } from "react";
-import { Sprout, TrendingUp } from "lucide-react";
+import { Sprout, TrendingUp, Award } from "lucide-react";
 
 const PER_BOX = 45;
 const FORTNIGHTS_PER_YEAR = 26;
+
+const BONUS_TIERS = [
+  { subs: 25, bonus: 1500 },
+  { subs: 50, bonus: 3500 },
+  { subs: 75, bonus: 6000 },
+  { subs: 100, bonus: 10000 },
+];
 
 export default function RevenueCalculator() {
   const [subs, setSubs] = useState(25);
   const [year, setYear] = useState(1);
 
-  const split = year === 1 ? 0.6 : 0.65;
+  const split = year === 1 ? 0.6 : 0.7;
 
   const numbers = useMemo(() => {
     const grossPerFortnight = subs * PER_BOX;
     const growerPerFortnight = grossPerFortnight * split;
     const growerPerYear = growerPerFortnight * FORTNIGHTS_PER_YEAR;
     const heritagePerYear = grossPerFortnight * (1 - split) * FORTNIGHTS_PER_YEAR;
+    // bonus = highest tier reached
+    const bonus = BONUS_TIERS.reduce((acc, t) => (subs >= t.subs ? t.bonus : acc), 0);
     return {
       grossPerFortnight,
       growerPerFortnight,
       growerPerYear,
       heritagePerYear,
+      bonus,
+      totalWithBonus: growerPerYear + bonus,
     };
   }, [subs, split]);
 
@@ -34,7 +45,8 @@ export default function RevenueCalculator() {
       <p className="text-sm text-[var(--bloom-ink-soft)] mb-10 max-w-xl">
         Estimate what the Bloom Club could mean for your farm. Drag the slider to model
         different subscriber volumes — and toggle between your Year One split (60/40) and
-        the enhanced Founding Grower split from Year Two onwards (65/35).
+        the enhanced Founding Grower split from Year Two onwards (70/30). Performance
+        bonuses are included automatically.
       </p>
 
       <div className="grid md:grid-cols-2 gap-12">
@@ -75,8 +87,25 @@ export default function RevenueCalculator() {
                 className={`px-4 py-2 text-xs tracking-[0.15em] uppercase border-l border-[var(--bloom-border)] transition ${year === 2 ? "bg-[var(--bloom-ink)] text-[var(--bloom-bg)]" : "text-[var(--bloom-ink-soft)]"}`}
                 data-testid="calc-year-2-btn"
               >
-                Year 2+ · 65/35
+                Year 2+ · 70/30
               </button>
+            </div>
+          </div>
+
+          {/* Bonus tiers */}
+          <div className="mt-10">
+            <span className="bloom-label block mb-3">Performance Bonus Tiers</span>
+            <div className="space-y-1.5 text-xs">
+              {BONUS_TIERS.map((t) => {
+                const hit = subs >= t.subs;
+                return (
+                  <div key={t.subs} className={`flex items-center gap-3 ${hit ? "text-[var(--bloom-brand)]" : "text-[var(--bloom-ink-muted)]"}`}>
+                    <Award size={12} strokeWidth={1.5} className={hit ? "" : "opacity-40"} />
+                    <span className="flex-1">{t.subs}+ active subscribers</span>
+                    <span className="font-serif text-base">{fmt(t.bonus)}</span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -85,8 +114,10 @@ export default function RevenueCalculator() {
         <div className="space-y-6">
           <Row label="Gross per fortnight" value={fmt(numbers.grossPerFortnight)} subtle />
           <Row label="Your share per fortnight" value={fmt(numbers.growerPerFortnight)} />
+          <Row label="Subscription revenue / year" value={fmt(numbers.growerPerYear)} />
+          <Row label="Performance bonus" value={numbers.bonus > 0 ? `+ ${fmt(numbers.bonus)}` : "—"} subtle={numbers.bonus === 0} />
           <div className="border-t border-[var(--bloom-border)] pt-6">
-            <Row label="Your estimated annual revenue" value={fmt(numbers.growerPerYear)} hero testid="calc-annual-revenue" />
+            <Row label="Estimated annual total" value={fmt(numbers.totalWithBonus)} hero testid="calc-annual-revenue" />
           </div>
           <div className="flex items-center gap-2 text-xs text-[var(--bloom-ink-muted)] mt-4">
             <TrendingUp size={12} />
@@ -96,8 +127,9 @@ export default function RevenueCalculator() {
       </div>
 
       <p className="text-[11px] text-[var(--bloom-ink-muted)] mt-8 italic font-serif">
-        Estimate only. Assumes $45 per Bloom Box, 26 deliveries per year, no bonus pools included.
-        Actual revenue depends on retention, quality scores, and seasonal availability.
+        Estimate only. Assumes $45 per Bloom Box, 26 fortnightly deliveries per year.
+        Actual revenue depends on retention, quality scores and seasonal availability.
+        Bonus paid in cash at season end against active subscriber count.
       </p>
     </div>
   );
