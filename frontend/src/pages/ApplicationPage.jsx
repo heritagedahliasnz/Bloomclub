@@ -12,12 +12,14 @@ export default function ApplicationPage() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [application, setApplication] = useState(null);
+  const [signatureStatus, setSignatureStatus] = useState(null);
   const [error, setError] = useState("");
 
   const load = async () => {
     try {
       const { data } = await api.get("/me/application");
       setApplication(data.application);
+      setSignatureStatus(data.signature_status || null);
       setError("");
     } catch (e) {
       setError(formatApiError(e.response?.data?.detail, "Stage 3 is not yet unlocked."));
@@ -31,6 +33,10 @@ export default function ApplicationPage() {
   }, []);
 
   const onSaved = (app) => setApplication(app);
+  const onSigned = (resp) => {
+    if (resp?.application) setApplication(resp.application);
+    if (resp?.signature_status) setSignatureStatus(resp.signature_status);
+  };
 
   const editable = useMemo(() => {
     if (!application) return false;
@@ -72,7 +78,12 @@ export default function ApplicationPage() {
             </button>
           </div>
         ) : !editable ? (
-          <ApplicationStatus application={application} onReopen={load} />
+          <ApplicationStatus
+            application={application}
+            signatureStatus={signatureStatus}
+            onSigned={onSigned}
+            onReopen={load}
+          />
         ) : (
           <ApplicationWizard application={application} onSaved={onSaved} onSubmitted={load} />
         )}

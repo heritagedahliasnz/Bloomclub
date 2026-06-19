@@ -6,6 +6,8 @@ load_dotenv(ROOT_DIR / ".env")
 
 import os
 import uuid
+import hashlib
+import json
 import logging
 import bcrypt
 import jwt
@@ -184,6 +186,7 @@ ApplicationStatus = Literal[
     "more_info_requested",
     "approved",
     "rejected",
+    "active",
 ]
 
 
@@ -246,6 +249,12 @@ class ApplicationSaveIn(BaseModel):
 class ApplicationDecisionIn(BaseModel):
     status: ApplicationStatus
     notes: Optional[str] = ""
+
+
+class SignDocumentIn(BaseModel):
+    document_id: str
+    signed_name: str = Field(min_length=2, max_length=120)
+    confirm: bool
 
 
 def score_application(d: dict) -> dict:
@@ -419,6 +428,24 @@ async def get_appendices():
 @api.get("/knowledge-check")
 async def get_knowledge_check():
     return {"questions": public_knowledge_check()}
+
+
+@api.get("/signature-pack")
+async def get_signature_pack():
+    """Public: lists the documents required to be signed in Stage 3 post-approval."""
+    docs = []
+    for doc_id in SIGNATURE_REQUIRED_DOCS:
+        d = _document_by_id(doc_id)
+        if d:
+            docs.append({
+                "id": d["id"],
+                "title": d["title"],
+                "description": d.get("description", ""),
+                "pages": d.get("pages", 0),
+                "category": d.get("category", "legal"),
+                "is_primary": d["id"] == SIGNATURE_PRIMARY_DOC,
+            })
+    return {"documents": docs, "primary": SIGNATURE_PRIMARY_DOC}
 
 
 # ---------------------------------------------------------------------------
@@ -653,6 +680,55 @@ def _public_application(a: dict) -> dict:
         "submitted_at": a.get("submitted_at"),
         "created_at": a.get("created_at"),
         "updated_at": a.get("updated_at"),
+        "signatures": a.get("signatures", []),
+        "activated_at": a.get("activated_at"),
+    }
+
+
+# ---- Legal documents that require signing -------------------------------
+SIGNATURE_REQUIRED_DOCS = [
+    "doc-leg-01",  # Founding Grower Agreement (master)
+    "doc-leg-02",  # Terms & Conditions
+    "doc-leg-03",  # Privacy Policy
+    "doc-leg-05",  # Confidentiality Agreement
+    "doc-leg-06",  # Intellectual Property Agreement
+    "doc-leg-07",  # Code Of Conduct
+    "doc-leg-10",  # Health & Safety Acknowledgement
+]
+SIGNATURE_PRIMARY_DOC = "doc-leg-01"
+
+
+def _document_by_id(doc_id: str) -> Optional[dict]:
+    for d in all_documents():
+        if d["id"] == doc_id:
+            return d
+    return None
+
+
+def _document_hash(doc: dict) -> str:
+    # Stable hash of document blocks so signed content is verifiable later.
+    payload = json.dumps({"id": doc["id"], "title": doc["title"], "blocks": doc.get("blocks", [])}, sort_keys=True)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _client_ip(req: Request) -> str:
+    fwd = req.headers.get("x-forwarded-for", "")
+    if fwd:
+        return fwd.split(",")[0].strip()
+    return req.client.host if req.client else "unknown"
+
+
+def _signature_status(a: dict) -> dict:
+    """Return required-docs progress + remaining list."""
+    sigs = {s["document_id"]: s for s in (a.get("signatures") or [])}
+    remaining = [doc_id for doc_id in SIGNATURE_REQUIRED_DOCS if doc_id not in sigs]
+    return {
+        "required": SIGNATURE_REQUIRED_DOCS,
+        "primary": SIGNATURE_PRIMARY_DOC,
+        "signed_count": sum(1 for d in SIGNATURE_REQUIRED_DOCS if d in sigs),
+        "total": len(SIGNATURE_REQUIRED_DOCS),
+        "complete": len(remaining) == 0,
+        "primary_signed": SIGNATURE_PRIMARY_DOC in sigs,
     }
 
 
@@ -662,7 +738,56 @@ async def get_my_application(user: dict = Depends(get_current_user)):
     if not p.get("stage3_unlocked"):
         raise HTTPException(status_code=403, detail="Complete Stage 2 (knowledge check + acknowledgement) to unlock the application.")
     a = await _get_or_create_application(user["id"])
-    return {"application": _public_application(a)}
+    return {
+        "application": _public_application(a),
+        "signature_status": _signature_status(a),
+    }
+
+
+@api.post("/me/application/sign")
+async def sign_document(payload: SignDocumentIn, request: Request, user: dict = Depends(get_current_user)):
+    if not payload.confirm:
+        raise HTTPException(status_code=400, detail="You must confirm before signing.")
+    if payload.document_id not in SIGNATURE_REQUIRED_DOCS:
+        raise HTTPException(status_code=400, detail="That document is not part of the signature pack.")
+    doc = _document_by_id(payload.document_id)
+    if not doc:
+        raise HTTPException(status_code=404, detail="Document not found.")
+
+    a = await db.applications.find_one({"user_id": user["id"]}, {"_id": 0})
+    if not a:
+        raise HTTPException(status_code=404, detail="No application on file.")
+    if a["status"] not in ("approved", "active"):
+        raise HTTPException(status_code=400, detail="Your application must be approved before you can sign documents.")
+
+    sigs = a.get("signatures") or []
+    if any(s["document_id"] == payload.document_id for s in sigs):
+        raise HTTPException(status_code=400, detail="You have already signed this document.")
+
+    sig = {
+        "document_id": payload.document_id,
+        "document_title": doc["title"],
+        "document_hash": _document_hash(doc),
+        "signed_name": payload.signed_name.strip(),
+        "signed_at": utcnow_iso(),
+        "ip": _client_ip(request),
+        "user_agent": request.headers.get("user-agent", "")[:300],
+    }
+    sigs.append(sig)
+
+    update = {"signatures": sigs, "updated_at": utcnow_iso()}
+    # If all required docs are signed, move to active.
+    sig_status = {**_signature_status({"signatures": sigs})}
+    if sig_status["complete"] and a["status"] != "active":
+        update["status"] = "active"
+        update["activated_at"] = utcnow_iso()
+    await db.applications.update_one({"user_id": user["id"]}, {"$set": update})
+    a.update(update)
+    return {
+        "application": _public_application(a),
+        "signature_status": _signature_status(a),
+        "signature": sig,
+    }
 
 
 @api.put("/me/application")
@@ -743,6 +868,7 @@ async def admin_application_detail(app_id: str, admin: dict = Depends(require_ad
         "application": _public_application(a),
         "user": (user_public(u) | {"farm_name": u.get("farm_name", ""), "region": u.get("region", "")}) if u else None,
         "raw_score": a.get("score"),
+        "signature_status": _signature_status(a),
     }
 
 

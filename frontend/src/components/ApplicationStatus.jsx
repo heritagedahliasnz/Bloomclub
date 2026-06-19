@@ -1,5 +1,7 @@
 import React from "react";
-import { Clock, Check, AlertCircle, RefreshCw, Sparkles, XCircle } from "lucide-react";
+import { Clock, Check, AlertCircle, RefreshCw, Sparkles, XCircle, Download } from "lucide-react";
+import SignatureCentre from "@/components/SignatureCentre";
+import { downloadAcceptanceLetter } from "@/lib/acceptanceLetter";
 
 const STATUS_META = {
   submitted: {
@@ -23,7 +25,13 @@ const STATUS_META = {
   approved: {
     icon: Sparkles,
     title: "Welcome, Founding Grower",
-    blurb: "Congratulations — your application has been accepted. You will receive onboarding instructions and your Founding Grower Agreement shortly.",
+    blurb: "Congratulations — your application has been accepted. Below you will find the documents to sign in order to formally activate your place in the 2026 / 2027 cohort.",
+    color: "var(--bloom-brand)",
+  },
+  active: {
+    icon: Sparkles,
+    title: "Founding Grower · Activated",
+    blurb: "Every document is signed. You are formally part of the inaugural Heritage Bloom Club. Your onboarding will open shortly.",
     color: "var(--bloom-brand)",
   },
   rejected: {
@@ -34,10 +42,24 @@ const STATUS_META = {
   },
 };
 
-export default function ApplicationStatus({ application, onReopen }) {
+export default function ApplicationStatus({ application, signatureStatus, onSigned, onReopen }) {
   const meta = STATUS_META[application.status] || STATUS_META.submitted;
   const Icon = meta.icon;
   const s = application.score;
+  const isApproved = application.status === "approved" || application.status === "active";
+
+  const handleDownloadLetter = () => {
+    downloadAcceptanceLetter({
+      name: application.data?.full_legal_name,
+      farmName: application.data?.farm_name,
+      region: application.data?.region,
+      score: application.score,
+      decidedAt: application.decision_at,
+      activatedAt: application.activated_at,
+      notes: application.review_notes,
+      signatureName: application.data?.full_legal_name,
+    });
+  };
 
   return (
     <div className="space-y-8" data-testid="application-status">
@@ -57,6 +79,14 @@ export default function ApplicationStatus({ application, onReopen }) {
             Reopen & Edit Application
           </button>
         )}
+
+        {isApproved && (
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <button onClick={handleDownloadLetter} className="bloom-btn bloom-btn-outline" data-testid="download-acceptance-letter-btn">
+              <Download size={14} /> Download Acceptance Letter
+            </button>
+          </div>
+        )}
       </div>
 
       {application.review_notes && (
@@ -64,6 +94,14 @@ export default function ApplicationStatus({ application, onReopen }) {
           <div className="bloom-label mb-3">Notes from the review team</div>
           <p className="font-serif italic text-lg leading-relaxed">{application.review_notes}</p>
         </div>
+      )}
+
+      {isApproved && (
+        <SignatureCentre
+          application={application}
+          signatureStatus={signatureStatus}
+          onSigned={onSigned}
+        />
       )}
     </div>
   );

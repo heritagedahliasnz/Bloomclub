@@ -8,6 +8,7 @@ const STATUS_OPTIONS = [
   { value: "under_review", label: "Under Review" },
   { value: "more_info_requested", label: "More Info Requested" },
   { value: "approved", label: "Approved" },
+  { value: "active", label: "Active (Signed)" },
   { value: "rejected", label: "Rejected" },
   { value: "draft", label: "Draft" },
 ];
@@ -18,6 +19,7 @@ const STATUS_PILL = {
   under_review: { label: "Under Review", color: "text-[var(--bloom-warning)]" },
   more_info_requested: { label: "More Info", color: "text-[var(--bloom-warning)]" },
   approved: { label: "Approved", color: "text-[var(--bloom-brand)]" },
+  active: { label: "Active", color: "text-[var(--bloom-brand)]" },
   rejected: { label: "Rejected", color: "text-[var(--bloom-accent)]" },
 };
 
@@ -73,11 +75,12 @@ export default function AdminApplications() {
         </select>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-10">
+      <div className="grid grid-cols-2 md:grid-cols-7 gap-4 mb-10">
         <Mini label="Submitted" value={counts.submitted || 0} />
         <Mini label="Under Review" value={counts.under_review || 0} />
         <Mini label="More Info" value={counts.more_info_requested || 0} />
         <Mini label="Approved" value={counts.approved || 0} accent />
+        <Mini label="Active" value={counts.active || 0} accent />
         <Mini label="Rejected" value={counts.rejected || 0} />
         <Mini label="Drafts" value={counts.draft || 0} />
       </div>
@@ -248,6 +251,33 @@ function ApplicationDetail({ detail, onDecision }) {
                 </div>
                 {p.caption && <div className="text-[10px] mt-1 text-[var(--bloom-ink-muted)] truncate">{p.caption}</div>}
               </a>
+            ))}
+          </div>
+        </DetailSection>
+      )}
+
+      {(detail.signature_status?.total ?? 0) > 0 && (
+        <DetailSection title={`Signatures (${detail.signature_status.signed_count}/${detail.signature_status.total})`}>
+          {detail.signature_status.complete ? (
+            <div className="inline-flex items-center gap-1 text-[var(--bloom-brand)] text-xs font-serif" data-testid="admin-sig-complete">
+              <Check size={12} /> All required documents signed · activated {a.activated_at ? new Date(a.activated_at).toLocaleString() : ""}
+            </div>
+          ) : (
+            <div className="text-xs italic text-[var(--bloom-ink-muted)]">
+              Awaiting signatures
+            </div>
+          )}
+          <div className="mt-3 space-y-2" data-testid="admin-sig-list">
+            {(a.signatures || []).map((s, i) => (
+              <div key={i} className="text-xs border-l-2 border-[var(--bloom-brand)] pl-3 py-1">
+                <div className="font-serif text-sm">{s.document_title}</div>
+                <div className="text-[var(--bloom-ink-muted)]">
+                  Signed as <em>{s.signed_name}</em> · {new Date(s.signed_at).toLocaleString()}
+                </div>
+                <div className="text-[10px] text-[var(--bloom-ink-muted)] mt-0.5 font-mono">
+                  ip {s.ip} · hash {s.document_hash?.slice(0, 12)}…
+                </div>
+              </div>
             ))}
           </div>
         </DetailSection>
