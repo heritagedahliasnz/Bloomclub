@@ -894,6 +894,138 @@ async def admin_application_decision(app_id: str, payload: ApplicationDecisionIn
 
 
 # ---------------------------------------------------------------------------
+# Public Bloom Club site endpoints
+# ---------------------------------------------------------------------------
+class WaitlistEntryIn(BaseModel):
+    name: str = Field(min_length=2, max_length=120)
+    email: EmailStr
+    region: Optional[str] = ""
+    postcode: Optional[str] = ""
+    box_size: Optional[Literal["", "small", "medium", "large", "unsure"]] = ""
+    frequency: Optional[Literal["", "weekly", "fortnightly", "monthly", "unsure"]] = ""
+    notes: Optional[str] = ""
+
+
+@api.post("/waitlist")
+async def join_waitlist(payload: WaitlistEntryIn, request: Request):
+    entry = {
+        "id": str(uuid.uuid4()),
+        "name": payload.name.strip(),
+        "email": payload.email.lower(),
+        "region": (payload.region or "").strip(),
+        "postcode": (payload.postcode or "").strip(),
+        "box_size": payload.box_size or "",
+        "frequency": payload.frequency or "",
+        "notes": (payload.notes or "").strip(),
+        "ip": _client_ip(request),
+        "user_agent": request.headers.get("user-agent", "")[:300],
+        "created_at": utcnow_iso(),
+    }
+    # If they're already on the list, just refresh the entry
+    existing = await db.waitlist.find_one({"email": entry["email"]})
+    if existing:
+        await db.waitlist.update_one({"email": entry["email"]}, {"$set": {k: v for k, v in entry.items() if k not in ("id", "created_at")}})
+    else:
+        await db.waitlist.insert_one(dict(entry))
+    return {"ok": True, "message": "You're on the list. We'll let you know the moment your area opens up."}
+
+
+@api.get("/admin/waitlist")
+async def admin_list_waitlist(admin: dict = Depends(require_admin)):
+    cur = db.waitlist.find({}, {"_id": 0}).sort("created_at", -1)
+    items = await cur.to_list(length=5000)
+    return {"entries": items, "count": len(items)}
+
+
+@api.get("/admin/waitlist/export.csv")
+async def admin_export_waitlist(admin: dict = Depends(require_admin)):
+    import csv
+    import io
+    cur = db.waitlist.find({}, {"_id": 0}).sort("created_at", -1)
+    items = await cur.to_list(length=10000)
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(["Date", "Name", "Email", "Region", "Postcode", "Box size", "Frequency", "Notes"])
+    for it in items:
+        writer.writerow([
+            it.get("created_at", ""),
+            it.get("name", ""),
+            it.get("email", ""),
+            it.get("region", ""),
+            it.get("postcode", ""),
+            it.get("box_size", ""),
+            it.get("frequency", ""),
+            it.get("notes", ""),
+        ])
+    return Response(
+        content=buf.getvalue(),
+        media_type="text/csv",
+        headers={"Content-Disposition": "attachment; filename=bloom-club-waitlist.csv"},
+    )
+
+
+def _public_grower_card(app_doc: dict, user_doc: Optional[dict]) -> dict:
+    d = app_doc.get("data") or {}
+    photo = ((d.get("photos") or [])[:1] or [{}])[0].get("data_url", "")
+    return {
+        "id": app_doc["id"],
+        "name": user_doc.get("name") if user_doc else "",
+        "farm_name": d.get("farm_name", ""),
+        "region": d.get("region", ""),
+        "town_city": d.get("town_city", ""),
+        "vision": d.get("vision_statement", ""),
+        "why_join": d.get("why_join", "")[:280],
+        "crops": d.get("crops_grown", [])[:6],
+        "photo": photo,
+        "activated_at": app_doc.get("activated_at"),
+        "is_active": app_doc.get("status") == "active",
+    }
+
+
+@api.get("/public/growers")
+async def public_growers():
+    cur = db.applications.find({"status": {"$in": ["approved", "active"]}}, {"_id": 0})
+    items = await cur.to_list(length=500)
+    out = []
+    for a in items:
+        u = await db.users.find_one({"id": a["user_id"]}, {"_id": 0, "password_hash": 0})
+        out.append(_public_grower_card(a, u))
+    # Active first, then approved; sort by activated/decision date desc
+    out.sort(key=lambda g: (not g["is_active"], g.get("activated_at") or ""), reverse=False)
+    return {"growers": out, "count": len(out)}
+
+
+@api.get("/public/territories")
+async def public_territories():
+    """Aggregate active+approved growers per region for the territory map."""
+    cur = db.applications.find({"status": {"$in": ["approved", "active"]}}, {"_id": 0})
+    items = await cur.to_list(length=500)
+    counts = {}
+    for a in items:
+        region = (a.get("data") or {}).get("region", "") or "Unassigned"
+        if region not in counts:
+            counts[region] = {"region": region, "growers": 0, "active": 0}
+        counts[region]["growers"] += 1
+        if a.get("status") == "active":
+            counts[region]["active"] += 1
+    # Also fetch waitlist demand per region
+    waitlist_cur = db.waitlist.find({}, {"region": 1, "_id": 0})
+    waitlist = await waitlist_cur.to_list(length=10000)
+    waitlist_counts = {}
+    for w in waitlist:
+        r = (w.get("region") or "").strip() or "Unspecified"
+        waitlist_counts[r] = waitlist_counts.get(r, 0) + 1
+    # Merge
+    all_regions = set(counts.keys()) | set(waitlist_counts.keys())
+    rows = []
+    for r in all_regions:
+        c = counts.get(r, {"region": r, "growers": 0, "active": 0})
+        rows.append({**c, "waitlist": waitlist_counts.get(r, 0)})
+    rows.sort(key=lambda x: (-x["active"], -x["growers"], -x["waitlist"], x["region"]))
+    return {"regions": rows, "total_growers": sum(c["growers"] for c in counts.values()), "total_waitlist": sum(waitlist_counts.values())}
+
+
+# ---------------------------------------------------------------------------
 # Public health
 # ---------------------------------------------------------------------------
 @api.get("/")
@@ -923,6 +1055,8 @@ async def on_startup():
     await db.applications.create_index("user_id", unique=True)
     await db.applications.create_index("id", unique=True)
     await db.applications.create_index("status")
+    await db.waitlist.create_index("email", unique=True)
+    await db.waitlist.create_index("created_at")
 
     existing = await db.users.find_one({"email": ADMIN_EMAIL.lower()})
     if not existing:

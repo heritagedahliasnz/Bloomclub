@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import PortalHeader from "@/components/PortalHeader";
 import AdminApplications from "@/components/AdminApplications";
+import AdminWaitlist from "@/components/AdminWaitlist";
 import api from "@/lib/api";
 import { Check, ChevronRight, ChevronLeft } from "lucide-react";
 
@@ -128,6 +129,9 @@ export default function AdminPage() {
 
         {/* ========== Stage 3 Applications ========== */}
         <AdminApplications />
+
+        {/* ========== Public Waitlist ========== */}
+        <AdminWaitlist />
       </div>
 
       {/* Detail drawer */}

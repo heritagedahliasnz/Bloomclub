@@ -1,0 +1,74 @@
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import api from "@/lib/api";
+import PublicHeader from "@/components/PublicHeader";
+import PublicFooter from "@/components/PublicFooter";
+import { MapPin } from "lucide-react";
+
+export default function TerritoriesPage() {
+  const [data, setData] = useState({ regions: [], total_growers: 0, total_waitlist: 0 });
+  useEffect(() => {
+    api.get("/public/territories").then(({ data }) => setData(data));
+  }, []);
+  return (
+    <div className="min-h-screen" data-testid="territories-page">
+      <PublicHeader />
+      <section className="max-w-7xl mx-auto px-6 md:px-12 pt-20 pb-12">
+        <div className="bloom-divider mb-6">✦ Chapter V · Territory ✦</div>
+        <h1 className="font-serif text-5xl md:text-7xl leading-[0.95] max-w-3xl">Where we <em>bloom</em>.</h1>
+        <p className="font-serif italic text-xl text-[var(--bloom-ink-soft)] mt-6 max-w-2xl">
+          A living map of our growing network across Aotearoa — one carefully chosen region at a time.
+        </p>
+        <div className="mt-10 flex flex-wrap items-end gap-x-10 gap-y-4">
+          <Stat n={data.total_growers} l="growers in network" />
+          <Stat n={data.regions.length} l="regions" />
+          <Stat n={data.total_waitlist} l="on the waitlist" />
+        </div>
+      </section>
+      <section className="max-w-7xl mx-auto px-6 md:px-12 pb-24">
+        {data.regions.length === 0 ? (
+          <div className="bloom-card p-14 text-center font-serif italic text-[var(--bloom-ink-soft)]">
+            No regions live yet — but the map will fill in as growers join.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="territory-grid">
+            {data.regions.map((r) => (
+              <div key={r.region} className="bloom-card p-6" data-testid={`region-${r.region}`}>
+                <div className="flex items-center gap-2 text-[10px] tracking-[0.25em] uppercase text-[var(--bloom-ink-muted)] mb-3">
+                  <MapPin size={11} /> Region
+                </div>
+                <h3 className="font-serif text-3xl mb-4">{r.region}</h3>
+                <div className="grid grid-cols-3 gap-3 text-sm">
+                  <Cell label="Growers" value={r.growers} accent={r.growers > 0} />
+                  <Cell label="Active" value={r.active} accent={r.active > 0} />
+                  <Cell label="Waitlist" value={r.waitlist} />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+        <div className="mt-14 text-center">
+          <Link to="/waitlist" className="bloom-btn bloom-btn-primary">Add your region to the map</Link>
+        </div>
+      </section>
+      <PublicFooter />
+    </div>
+  );
+}
+
+function Stat({ n, l }) {
+  return (
+    <div className="border-l-2 border-[var(--bloom-brand)] pl-4">
+      <div className="font-serif text-4xl">{n || "—"}</div>
+      <div className="text-[10px] tracking-[0.25em] uppercase text-[var(--bloom-ink-muted)] mt-1">{l}</div>
+    </div>
+  );
+}
+function Cell({ label, value, accent }) {
+  return (
+    <div className="border-t border-[var(--bloom-border)] pt-2">
+      <div className="text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)]">{label}</div>
+      <div className={`font-serif text-2xl ${accent ? "text-[var(--bloom-brand)]" : ""}`}>{value}</div>
+    </div>
+  );
+}

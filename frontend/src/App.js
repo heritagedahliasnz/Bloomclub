@@ -7,6 +7,13 @@ import RegisterPage from "@/pages/RegisterPage";
 import PortalPage from "@/pages/PortalPage";
 import ApplicationPage from "@/pages/ApplicationPage";
 import AdminPage from "@/pages/AdminPage";
+import HomePage from "@/pages/HomePage";
+import GrowersPage from "@/pages/GrowersPage";
+import TerritoriesPage from "@/pages/TerritoriesPage";
+import HowItWorksPage from "@/pages/HowItWorksPage";
+import BecomeAGrowerPage from "@/pages/BecomeAGrowerPage";
+import AboutPage from "@/pages/AboutPage";
+import WaitlistPage from "@/pages/WaitlistPage";
 
 function Protected({ children, adminOnly = false }) {
   const { user, bootstrapped } = useAuth();
@@ -35,13 +42,23 @@ function App() {
       <AuthProvider>
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<Navigate to="/portal" replace />} />
+            {/* Public Bloom Club site */}
+            <Route path="/" element={<HomePage />} />
+            <Route path="/growers" element={<GrowersPage />} />
+            <Route path="/territories" element={<TerritoriesPage />} />
+            <Route path="/how-it-works" element={<HowItWorksPage />} />
+            <Route path="/become-a-grower" element={<BecomeAGrowerPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/waitlist" element={<WaitlistPage />} />
+
+            {/* Grower-facing auth + portal */}
             <Route path="/login" element={<PublicOnly><LoginPage /></PublicOnly>} />
             <Route path="/register" element={<PublicOnly><RegisterPage /></PublicOnly>} />
             <Route path="/portal" element={<Protected><PortalPage /></Protected>} />
             <Route path="/application" element={<Protected><ApplicationPage /></Protected>} />
             <Route path="/admin" element={<Protected adminOnly><AdminPage /></Protected>} />
-            <Route path="*" element={<Navigate to="/portal" replace />} />
+
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </BrowserRouter>
       </AuthProvider>
