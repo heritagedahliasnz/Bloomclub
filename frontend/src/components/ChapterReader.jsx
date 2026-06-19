@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { X, Clock, BookOpen, Check } from "lucide-react";
 import api from "@/lib/api";
+import ChapterBlocks from "@/components/ChapterBlocks";
 
 export default function ChapterReader({ chapter, progress, onClose, onProgressUpdate }) {
   const [seconds, setSeconds] = useState(0);
@@ -76,11 +77,15 @@ export default function ChapterReader({ chapter, progress, onClose, onProgressUp
               {chapter.read_minutes} min read
             </div>
 
-            <div className="bloom-prose">
-              {chapter.body.split("\n\n").map((para, i) => (
-                <p key={i}>{para.trim()}</p>
-              ))}
-            </div>
+            {chapter.blocks && chapter.blocks.length > 0 ? (
+              <ChapterBlocks blocks={chapter.blocks} />
+            ) : (
+              <div className="bloom-prose">
+                {chapter.body.split("\n\n").map((para, i) => (
+                  <p key={i}>{para.trim()}</p>
+                ))}
+              </div>
+            )}
 
             <div className="bloom-divider my-12">✦ end of chapter ✦</div>
 

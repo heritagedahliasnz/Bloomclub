@@ -580,14 +580,139 @@ PROSPECTUS_CHAPTERS = [
         "id": "ch-09",
         "number": 9,
         "title": "Operations & Payment Structure",
-        "subtitle": "The boring bits that matter.",
-        "read_minutes": 4,
-        "body": (
-            "Growers confirm each fortnightly delivery in the portal by 6pm Sunday. "
-            "Heritage processes subscriber payments on Monday. Growers are paid Wednesday. "
-            "All invoicing, GST collection and remittance is handled through the portal. "
-            "If a delivery fails for any reason, a clear escalation and refund procedure protects both the grower and the subscriber."
-        ),
+        "subtitle": "How the business relationship works.",
+        "read_minutes": 6,
+        "body": "",  # rendered via blocks below
+        "blocks": [
+            {"type": "heading", "content": "✦ The Bloom Club Business Model ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "The Heritage Bloom Club has been designed around a simple principle. "
+                    "Growers remain independent business owners while benefiting from the marketing, technology, administration "
+                    "and customer acquisition systems provided by Heritage. "
+                    "The Bloom Club is not a franchise. The Bloom Club is not an employment model. "
+                    "The Bloom Club is a partnership network built around shared success."
+                ),
+            },
+            {"type": "tagline", "content": "Independent Growers. Shared Systems. Aligned Success."},
+
+            {"type": "heading", "content": "✦ The Independent Contractor Model ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Every participating grower operates as an independent business. "
+                    "Heritage Dahlias NZ Ltd does not employ growers, does not direct day-to-day farm operations and does not take ownership of any flowers grown. "
+                    "Instead, the Bloom Club contracts each grower as a supplier of Bloom Boxes within their region, on terms that are clear, fair and equally applied across the network. "
+                    "This structure preserves the grower's full commercial freedom while creating a professional business-to-business relationship between the farm and Heritage."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Who Does What? ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Grower Responsibilities",
+                    "items": [
+                        "Growing flowers",
+                        "Harvesting flowers",
+                        "Packing Bloom Boxes",
+                        "Managing local deliveries",
+                        "Maintaining quality standards",
+                        "Managing their own business operations",
+                    ],
+                },
+                "right": {
+                    "title": "Heritage Responsibilities",
+                    "items": [
+                        "Website management",
+                        "Subscriber acquisition",
+                        "Marketing campaigns",
+                        "Payment processing",
+                        "Subscriber support",
+                        "Growers Portal management",
+                        "Technology development",
+                        "Network growth",
+                    ],
+                },
+                "footer": "The grower focuses on flowers. Heritage focuses on systems.",
+            },
+
+            {"type": "heading", "content": "✦ Payment Flow ✦"},
+            {
+                "type": "flow",
+                "steps": [
+                    "Customer Purchases Subscription",
+                    "Subscriber Assigned To Grower",
+                    "Subscription Revenue Allocated",
+                    "Invoice Generated Automatically",
+                    "Fortnightly Payment Processed",
+                    "Grower Receives Funds",
+                ],
+                "footer": "The system has been designed to create predictable cashflow and reduce administrative workload.",
+            },
+
+            {"type": "heading", "content": "✦ Tax & GST ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Because each grower operates as an independent business, all tax and GST obligations remain the responsibility of the grower. "
+                    "Heritage does not deduct PAYE, KiwiSaver, ACC levies or income tax from payments. "
+                    "Growers registered for GST will charge GST on their invoices to Heritage; growers below the GST threshold simply invoice without GST. "
+                    "This structure keeps the relationship clean, transparent and consistent with standard contractor practice in New Zealand."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Independence Checklist ✦"},
+            {
+                "type": "checklist",
+                "rows": [
+                    {"label": "Farm Ownership", "value": "Yes"},
+                    {"label": "Business Name", "value": "Yes"},
+                    {"label": "Growing Methods", "value": "Yes"},
+                    {"label": "Crop Selection", "value": "Yes"},
+                    {"label": "Market Sales", "value": "Yes"},
+                    {"label": "Weddings & Events", "value": "Yes"},
+                    {"label": "Workshops", "value": "Yes"},
+                    {"label": "Farm Gate Sales", "value": "Yes"},
+                    {"label": "Tuber Sales", "value": "Yes"},
+                    {"label": "Seed Sales", "value": "Yes"},
+                    {"label": "Future Business Growth", "value": "Yes"},
+                ],
+                "footer": "Participation in the Bloom Club does not restrict growers from operating or expanding their own businesses.",
+            },
+
+            {"type": "heading", "content": "✦ Stronger Together ✦"},
+            {
+                "type": "callout",
+                "content": (
+                    "The Heritage Bloom Club has been designed to support flower farmers as business owners, not employees."
+                ),
+            },
+            {
+                "type": "text",
+                "content": (
+                    "Through recurring subscriptions, automated systems, predictable payments and complete business independence, "
+                    "growers gain access to professional infrastructure while retaining full control of their farms. "
+                    "The result is a model that combines the freedom of independent flower farming with the benefits of a professionally managed subscription network."
+                ),
+            },
+            {"type": "tagline", "content": "Independent Farms. Shared Systems. Stronger Businesses."},
+
+            {"type": "heading", "content": "✦ How The Bloom Club Works ✦"},
+            {
+                "type": "infographic",
+                "steps": [
+                    {"icon": "customer", "label": "Customer"},
+                    {"icon": "globe", "label": "Website"},
+                    {"icon": "card", "label": "Subscription"},
+                    {"icon": "cog", "label": "Heritage Systems"},
+                    {"icon": "sprout", "label": "Grower"},
+                    {"icon": "box", "label": "Bloom Box"},
+                    {"icon": "truck", "label": "Customer"},
+                ],
+            },
+        ],
     },
     {
         "id": "ch-10",

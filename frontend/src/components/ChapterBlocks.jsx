@@ -1,0 +1,186 @@
+import React from "react";
+import { Check, ArrowDown, ArrowRight, Sprout, Globe, CreditCard, Cog, Truck, Box, Heart } from "lucide-react";
+
+/* ---------------------------------------------------------------------------
+   ChapterBlocks — renders structured visual blocks within a chapter.
+   Block types:
+     - text        { type:'text', content }
+     - heading     { type:'heading', content }              section divider
+     - tagline     { type:'tagline', content }              centered hero line
+     - callout     { type:'callout', content }              indented quote
+     - two_column  { type:'two_column', left:{title,items}, right:{title,items}, footer? }
+     - flow        { type:'flow', steps:[string], footer? } vertical arrow flow
+     - checklist   { type:'checklist', title?, rows:[{label,value}], footer? }
+     - infographic { type:'infographic', title?, steps:[{icon,label}] }  horizontal
+   --------------------------------------------------------------------------- */
+
+const ICONS = {
+  customer: Heart,
+  globe: Globe,
+  card: CreditCard,
+  cog: Cog,
+  sprout: Sprout,
+  box: Box,
+  truck: Truck,
+};
+
+export default function ChapterBlocks({ blocks }) {
+  return (
+    <div className="space-y-2">
+      {blocks.map((b, i) => <Block key={i} block={b} />)}
+    </div>
+  );
+}
+
+function Block({ block }) {
+  switch (block.type) {
+    case "text":
+      return (
+        <div className="bloom-prose">
+          {block.content.split("\n\n").map((p, i) => <p key={i}>{p.trim()}</p>)}
+        </div>
+      );
+
+    case "heading":
+      return <div className="bloom-divider my-10">{block.content}</div>;
+
+    case "tagline":
+      return (
+        <p className="font-serif italic text-2xl md:text-3xl text-center text-[var(--bloom-brand)] my-10 leading-snug">
+          {block.content}
+        </p>
+      );
+
+    case "callout":
+      return (
+        <blockquote className="my-8 border-l-2 border-[var(--bloom-brand)] pl-6 py-2 font-serif italic text-xl text-[var(--bloom-ink-soft)] leading-relaxed">
+          {block.content}
+        </blockquote>
+      );
+
+    case "two_column":
+      return (
+        <div className="my-10 grid md:grid-cols-2 gap-px bg-[var(--bloom-border)] border border-[var(--bloom-border)]">
+          <ColumnPanel title={block.left.title} items={block.left.items} />
+          <ColumnPanel title={block.right.title} items={block.right.items} />
+          {block.footer && (
+            <p className="col-span-2 bg-[var(--bloom-bg)] p-6 text-center font-serif italic text-lg text-[var(--bloom-ink-soft)]">
+              {block.footer}
+            </p>
+          )}
+        </div>
+      );
+
+    case "flow":
+      return (
+        <div className="my-10">
+          <div className="space-y-3 max-w-md mx-auto">
+            {block.steps.map((step, i) => (
+              <React.Fragment key={i}>
+                <div className="border border-[var(--bloom-border)] bg-[var(--bloom-bg)] py-4 px-6 text-center">
+                  <span className="text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)] mr-3">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="font-serif text-lg">{step}</span>
+                </div>
+                {i < block.steps.length - 1 && (
+                  <div className="flex justify-center">
+                    <ArrowDown size={18} className="text-[var(--bloom-brand)]" strokeWidth={1.5} />
+                  </div>
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+          {block.footer && (
+            <p className="text-center font-serif italic text-base text-[var(--bloom-ink-soft)] mt-8 max-w-xl mx-auto">
+              {block.footer}
+            </p>
+          )}
+        </div>
+      );
+
+    case "checklist":
+      return (
+        <div className="my-10">
+          {block.title && (
+            <h4 className="font-serif text-2xl mb-6 text-center">{block.title}</h4>
+          )}
+          <div className="border border-[var(--bloom-border)] overflow-hidden max-w-2xl mx-auto">
+            <div className="grid grid-cols-[1fr_auto] bg-[var(--bloom-surface)] border-b border-[var(--bloom-border)] px-5 py-3 text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)]">
+              <span>Item</span>
+              <span>Grower Retains Control</span>
+            </div>
+            {block.rows.map((r, i) => (
+              <div
+                key={i}
+                className={`grid grid-cols-[1fr_auto] px-5 py-3 items-center ${i < block.rows.length - 1 ? "border-b border-[var(--bloom-border)]" : ""}`}
+              >
+                <span className="font-serif text-base">{r.label}</span>
+                <span className="flex items-center gap-2 text-[var(--bloom-brand)]">
+                  <Check size={16} strokeWidth={2} />
+                  <span className="text-sm">{r.value}</span>
+                </span>
+              </div>
+            ))}
+          </div>
+          {block.footer && (
+            <p className="text-center font-serif italic text-base text-[var(--bloom-ink-soft)] mt-6 max-w-xl mx-auto">
+              {block.footer}
+            </p>
+          )}
+        </div>
+      );
+
+    case "infographic":
+      return (
+        <div className="my-12 p-6 md:p-10 bg-[var(--bloom-surface)] border border-[var(--bloom-border)]">
+          {block.title && (
+            <h4 className="font-serif text-2xl text-center mb-8">{block.title}</h4>
+          )}
+          <div className="flex flex-col md:flex-row md:items-center justify-center gap-3 md:gap-1 flex-wrap">
+            {block.steps.map((s, i) => {
+              const Icon = ICONS[s.icon] || Sprout;
+              return (
+                <React.Fragment key={i}>
+                  <div className="flex md:flex-col items-center gap-3 md:gap-2 md:w-24 text-center">
+                    <div className="w-12 h-12 rounded-full border border-[var(--bloom-brand)] flex items-center justify-center text-[var(--bloom-brand)] shrink-0">
+                      <Icon size={20} strokeWidth={1.5} />
+                    </div>
+                    <span className="text-[10px] tracking-[0.15em] uppercase text-[var(--bloom-ink-soft)] leading-tight">
+                      {s.label}
+                    </span>
+                  </div>
+                  {i < block.steps.length - 1 && (
+                    <ArrowRight
+                      size={16}
+                      strokeWidth={1.5}
+                      className="text-[var(--bloom-ink-muted)] hidden md:block"
+                    />
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </div>
+        </div>
+      );
+
+    default:
+      return null;
+  }
+}
+
+function ColumnPanel({ title, items }) {
+  return (
+    <div className="bg-[var(--bloom-bg)] p-6 md:p-8">
+      <div className="bloom-label mb-5">{title}</div>
+      <ul className="space-y-3">
+        {items.map((it, i) => (
+          <li key={i} className="flex items-start gap-3 text-sm leading-relaxed">
+            <Sprout size={14} className="text-[var(--bloom-brand)] mt-1 shrink-0" strokeWidth={1.5} />
+            <span>{it}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
