@@ -1106,15 +1106,171 @@ PROSPECTUS_CHAPTERS = [
     {
         "id": "ch-12",
         "number": 12,
-        "title": "Brand Standards",
-        "subtitle": "What makes a box a Bloom Box.",
-        "read_minutes": 4,
-        "body": (
-            "Each Bloom Box carries the Heritage seal and follows a strict visual identity: kraft paper wrap, twine binding, "
-            "a hand-numbered card, and the grower's signature. "
-            "Photography on the Heritage Bloom Club Instagram must follow the Brand Photography Guide. "
-            "Subscriber experience is everything — the box is the brand."
-        ),
+        "title": "Brand Standards & Customer Experience",
+        "subtitle": "What customers receive — and why they stay.",
+        "read_minutes": 6,
+        "body": "",
+        "blocks": [
+            {
+                "type": "text",
+                "content": (
+                    "Brand standards are not about logos or templates. "
+                    "They are about the experience a subscriber has when a Bloom Box arrives on their doorstep — and the impression that experience leaves behind. "
+                    "Every grower in the network helps shape that impression. "
+                    "Consistent, professional standards are what turn a first-time subscriber into a loyal, returning member of the Bloom Club."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ The Bloom Club Customer Experience ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Every subscriber interaction contributes to the value of the Bloom Club. "
+                    "From the first website visit through to the final seasonal delivery, the customer experience should feel:"
+                ),
+            },
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Feels Like",
+                    "items": ["Professional", "Personal", "Consistent"],
+                },
+                "right": {
+                    "title": "Becomes",
+                    "items": ["Local", "Memorable", "Looked-forward-to"],
+                },
+                "footer": (
+                    "The objective is not simply to deliver flowers. "
+                    "The objective is to create an experience customers look forward to throughout the season."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Packaging & Presentation Standards ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Each Bloom Box is shipped within branded Heritage packaging, sealed with a Bloom Club label, "
+                    "and accompanied by a seasonal information card identifying the grower, the region and what is in the box that fortnight. "
+                    "Heritage supplies the packaging materials, inserts and brand collateral; growers supply the flowers, the pack and the care."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Bloom Box Presentation Standards ✦"},
+            {
+                "type": "checklist",
+                "headers": ["Standard", "Every Box"],
+                "rows": [
+                    {"label": "Fresh, seasonal flowers", "value": "Required"},
+                    {"label": "Clean and professional presentation", "value": "Required"},
+                    {"label": "Consistent packaging", "value": "Required"},
+                    {"label": "Clear grower identification", "value": "Required"},
+                    {"label": "Seasonal information card", "value": "Required"},
+                    {"label": "Safe transport and delivery", "value": "Required"},
+                    {"label": "A premium unboxing experience", "value": "Required"},
+                ],
+                "footer": "The flowers remain the hero. The packaging enhances the experience.",
+            },
+
+            {"type": "heading", "content": "✦ Grower Integration & Personal Connection ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "What sets the Bloom Club apart from any other flower subscription is that subscribers know who grew their flowers. "
+                    "Every box includes the grower's name, region and a short seasonal note. "
+                    "Growers may include a hand-signed card, a tied piece of twine, a sprig of garden herb — small, authentic touches that machines cannot replicate. "
+                    "These details turn a delivery into a story, and a customer into a fan of the farm."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Customer Experience Checklist ✦"},
+            {
+                "type": "checklist",
+                "headers": ["Standard", "Required"],
+                "rows": [
+                    {"label": "Fresh Flowers", "value": "Yes"},
+                    {"label": "Seasonal Content", "value": "Yes"},
+                    {"label": "Grower Profile", "value": "Yes"},
+                    {"label": "Bloom Box Branding", "value": "Yes"},
+                    {"label": "Delivery Communication", "value": "Yes"},
+                    {"label": "Professional Presentation", "value": "Yes"},
+                    {"label": "Subscriber Support", "value": "Yes"},
+                    {"label": "Quality Assurance", "value": "Yes"},
+                ],
+                "footer": (
+                    "These standards help create consistency across the Bloom Club network "
+                    "while still allowing each grower to showcase their unique identity."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Building Loyalty Through Experience ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "The economics of subscription businesses are built on retention. "
+                    "A subscriber who renews for a second season is worth twice as much as a subscriber who joins for one. "
+                    "A subscriber who renews for a third season has effectively become a word-of-mouth ambassador for both the grower and the brand. "
+                    "Every Bloom Box delivered is an opportunity to earn another season."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Why Subscribers Stay ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "The Bloom",
+                    "items": [
+                        "Beautiful flowers",
+                        "Reliable deliveries",
+                        "Seasonal experiences",
+                    ],
+                },
+                "right": {
+                    "title": "The Relationship",
+                    "items": [
+                        "Connection to growers",
+                        "Local community support",
+                        "Trust in the brand",
+                    ],
+                },
+                "footer": "The goal is not simply acquiring subscribers. The goal is renewing them year after year.",
+            },
+
+            {"type": "heading", "content": "✦ A National Brand With Local Hands ✦"},
+            {
+                "type": "callout",
+                "content": (
+                    "The Heritage Bloom Club combines the trust of a national brand "
+                    "with the authenticity of local flower farms."
+                ),
+            },
+            {
+                "type": "text",
+                "content": (
+                    "Through consistent presentation, thoughtful packaging, clear service standards and meaningful grower stories, "
+                    "the Bloom Club creates experiences that customers remember long after the flowers have faded. "
+                    "Every Bloom Box delivered strengthens the reputation of the grower, the network and the Bloom Club itself."
+                ),
+            },
+            {"type": "tagline", "content": "Great flowers create happy customers. Great experiences create loyal customers."},
+
+            {"type": "heading", "content": "✦ The Bloom Box Experience ✦"},
+            {
+                "type": "flow",
+                "steps": [
+                    "Website Discovery",
+                    "Subscription Purchase",
+                    "Grower Match",
+                    "Bloom Box Delivered",
+                    "Customer Arranges Flowers",
+                    "Shares Experience",
+                    "Renews Subscription",
+                ],
+                "footer": (
+                    "The end goal of the Bloom Club is not flowers. "
+                    "It is recurring customers — for the grower, and for the network."
+                ),
+            },
+        ],
     },
     {
         "id": "ch-13",
