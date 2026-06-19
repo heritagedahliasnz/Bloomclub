@@ -1,0 +1,254 @@
+import React, { useEffect, useMemo, useState } from "react";
+import { useAuth } from "@/context/AuthContext";
+import PortalHeader from "@/components/PortalHeader";
+import ChapterReader from "@/components/ChapterReader";
+import DocumentReader from "@/components/DocumentReader";
+import RevenueCalculator from "@/components/RevenueCalculator";
+import KnowledgeCheck from "@/components/KnowledgeCheck";
+import Acknowledgement from "@/components/Acknowledgement";
+import api from "@/lib/api";
+import { BookOpen, FileText, Check, Clock, Lock } from "lucide-react";
+
+export default function PortalPage() {
+  const { user, logout } = useAuth();
+  const [chapters, setChapters] = useState([]);
+  const [documents, setDocuments] = useState([]);
+  const [questions, setQuestions] = useState([]);
+  const [progress, setProgress] = useState(null);
+  const [summary, setSummary] = useState(null);
+  const [openChapter, setOpenChapter] = useState(null);
+  const [openDoc, setOpenDoc] = useState(null);
+
+  const loadProgress = async () => {
+    const { data } = await api.get("/me/progress");
+    setProgress(data.progress);
+    setSummary(data.summary);
+  };
+
+  useEffect(() => {
+    (async () => {
+      const [c, d, q] = await Promise.all([
+        api.get("/prospectus/chapters"),
+        api.get("/documents"),
+        api.get("/knowledge-check"),
+      ]);
+      setChapters(c.data.chapters);
+      setDocuments(d.data.documents);
+      setQuestions(q.data.questions);
+      await loadProgress();
+    })();
+  }, []);
+
+  const onProgressUpdate = (data) => {
+    setProgress(data.progress);
+    setSummary(data.summary);
+  };
+
+  const keyDocs = useMemo(() => documents.filter((d) => d.category === "key"), [documents]);
+  const finDocs = useMemo(() => documents.filter((d) => d.category === "financial"), [documents]);
+  const legDocs = useMemo(() => documents.filter((d) => d.category === "legal"), [documents]);
+
+  const allChaptersDone = summary && summary.chapters_completed === summary.chapters_total;
+  const kcPassed = !!summary?.knowledge_check_passed;
+  const ackDone = !!summary?.acknowledgement_completed;
+
+  return (
+    <div className="min-h-screen">
+      <PortalHeader user={user} onLogout={logout} />
+
+      {/* Hero */}
+      <section className="max-w-7xl mx-auto px-6 md:px-12 pt-12 md:pt-20 pb-12 relative" data-testid="portal-hero">
+        <div className="bloom-divider mb-6">✦ Welcome to Stage Two ✦</div>
+        <h1 className="font-serif text-5xl md:text-7xl leading-[0.95] max-w-3xl">
+          The Founding Grower <em>Prospectus</em>.
+        </h1>
+        <p className="font-serif italic text-xl text-[var(--bloom-ink-soft)] mt-6 max-w-2xl">
+          Sixteen chapters. Twenty-five documents. One quiet decision to make.
+          Take your time — this should not be rushed.
+        </p>
+
+        {/* Top-level progress */}
+        {summary && (
+          <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl" data-testid="portal-progress-summary">
+            <ProgressTile label="Chapters Read" value={`${summary.chapters_completed} / ${summary.chapters_total}`} testid="summary-chapters" />
+            <ProgressTile label="Documents Read" value={`${summary.documents_read} / ${summary.documents_total}`} testid="summary-documents" />
+            <ProgressTile label="Time Spent" value={formatMins(summary.time_seconds)} testid="summary-time" />
+            <ProgressTile
+              label="Status"
+              value={ackDone ? "Stage 3 Unlocked" : kcPassed ? "Final Step" : allChaptersDone ? "Knowledge Check" : "Reading"}
+              accent={ackDone}
+              testid="summary-status"
+            />
+          </div>
+        )}
+      </section>
+
+      {/* SECTION 1 — PROSPECTUS CHAPTERS */}
+      <Section id="prospectus" eyebrow="Section 01" title="Founding Grower Prospectus" intro="Each chapter opens into a quiet reader. Time and completion are recorded — but nothing is rushed.">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" data-testid="prospectus-grid">
+          {chapters.map((c, i) => {
+            const cp = progress?.chapters?.[c.id];
+            const done = cp?.completed;
+            return (
+              <button
+                key={c.id}
+                onClick={() => setOpenChapter(c)}
+                className="bloom-card text-left p-6 group relative"
+                style={{ animationDelay: `${i * 30}ms` }}
+                data-testid={`chapter-card-${c.number}`}
+              >
+                <div className="flex items-start justify-between mb-4">
+                  <div className="bloom-chapter-number">{String(c.number).padStart(2, "0")}</div>
+                  {done && <Check size={18} className="text-[var(--bloom-brand)] mt-2" />}
+                </div>
+                <h3 className="font-serif text-xl leading-tight mb-2">{c.title}</h3>
+                <p className="font-serif italic text-sm text-[var(--bloom-ink-soft)] mb-4">{c.subtitle}</p>
+                <div className="flex items-center gap-3 text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)]">
+                  <BookOpen size={11} /> {c.read_minutes} min
+                  {cp?.time_seconds > 0 && <><Clock size={11} /> {formatTime(cp.time_seconds)}</>}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </Section>
+
+      {/* SECTION 2 — KEY DOCUMENTS */}
+      <Section id="key-docs" eyebrow="Section 02" title="Key Documents" intro="The handbooks and standards that bring the Bloom Club to life on your farm.">
+        <DocumentGrid docs={keyDocs} progress={progress} onOpen={setOpenDoc} prefix="key" />
+      </Section>
+
+      {/* SECTION 3 — FINANCIAL */}
+      <Section id="financial" eyebrow="Section 03" title="Financial Information" intro="The numbers behind the promise. Read the documents, then model your own revenue.">
+        <DocumentGrid docs={finDocs} progress={progress} onOpen={setOpenDoc} prefix="fin" />
+        <div className="mt-12">
+          <RevenueCalculator />
+        </div>
+      </Section>
+
+      {/* SECTION 4 — LEGAL (read-only) */}
+      <Section id="legal" eyebrow="Section 04" title="Legal Documents" intro="Read-only in Stage 2. Actual signing occurs in Stage 3.">
+        <DocumentGrid docs={legDocs} progress={progress} onOpen={(d) => setOpenDoc({ ...d, readonly: true })} prefix="leg" />
+      </Section>
+
+      {/* SECTION 5 — KNOWLEDGE CHECK */}
+      <Section id="knowledge" eyebrow="Section 05" title="Knowledge Check" intro="Five short questions. 100% required to proceed.">
+        <KnowledgeCheck
+          questions={questions}
+          locked={!allChaptersDone}
+          lastResult={progress?.knowledge_check}
+          onSubmitted={loadProgress}
+        />
+      </Section>
+
+      {/* SECTION 6 — ACKNOWLEDGEMENT */}
+      <Section id="acknowledge" eyebrow="Section 06" title="Final Acknowledgement" intro="One signature. Stage 3 unlocks immediately.">
+        <Acknowledgement
+          locked={!kcPassed}
+          completed={ackDone}
+          onComplete={(d) => {
+            setProgress(d.progress);
+            setSummary(d.summary);
+          }}
+        />
+      </Section>
+
+      {/* Footer */}
+      <footer className="border-t border-[var(--bloom-border)] mt-20 py-12 text-center">
+        <div className="bloom-seal mx-auto mb-4">EST<br/>1932</div>
+        <div className="font-serif italic text-sm text-[var(--bloom-ink-soft)]">
+          Heritage Dahlias · Aotearoa New Zealand
+        </div>
+        <div className="text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)] mt-2">
+          Stage Two · Grower Prospectus Portal
+        </div>
+      </footer>
+
+      {openChapter && (
+        <ChapterReader
+          chapter={openChapter}
+          progress={progress}
+          onClose={() => setOpenChapter(null)}
+          onProgressUpdate={onProgressUpdate}
+        />
+      )}
+      {openDoc && (
+        <DocumentReader
+          document={openDoc}
+          progress={progress}
+          readonly={openDoc.readonly}
+          onClose={() => setOpenDoc(null)}
+          onProgressUpdate={onProgressUpdate}
+        />
+      )}
+    </div>
+  );
+}
+
+function Section({ id, eyebrow, title, intro, children }) {
+  return (
+    <section id={id} className="max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-24 border-t border-[var(--bloom-border)]" data-testid={`section-${id}`}>
+      <div className="mb-12 max-w-3xl">
+        <div className="text-[10px] tracking-[0.3em] uppercase text-[var(--bloom-ink-muted)] mb-4">✦ {eyebrow} ✦</div>
+        <h2 className="font-serif text-4xl md:text-5xl leading-tight mb-4">{title}</h2>
+        <p className="font-serif italic text-lg text-[var(--bloom-ink-soft)]">{intro}</p>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function ProgressTile({ label, value, accent, testid }) {
+  return (
+    <div className="border-l border-[var(--bloom-border)] pl-4" data-testid={testid}>
+      <div className="bloom-label mb-2">{label}</div>
+      <div className={`font-serif text-2xl md:text-3xl leading-tight ${accent ? "text-[var(--bloom-brand)]" : ""}`}>{value}</div>
+    </div>
+  );
+}
+
+function DocumentGrid({ docs, progress, onOpen, prefix }) {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" data-testid={`docs-grid-${prefix}`}>
+      {docs.map((d, i) => {
+        const isRead = !!progress?.documents?.[d.id]?.read;
+        return (
+          <button
+            key={d.id}
+            onClick={() => onOpen(d)}
+            className="bloom-card text-left p-6 flex flex-col group"
+            style={{ animationDelay: `${i * 30}ms` }}
+            data-testid={`doc-card-${d.id}`}
+          >
+            <div className="flex items-start justify-between mb-4">
+              <FileText className="text-[var(--bloom-ink-soft)]" strokeWidth={1.5} />
+              {isRead && <Check size={16} className="text-[var(--bloom-brand)]" />}
+            </div>
+            <h4 className="font-serif text-lg leading-tight mb-2">{d.title}</h4>
+            <p className="text-sm text-[var(--bloom-ink-soft)] line-clamp-2 mb-4">{d.description}</p>
+            <div className="mt-auto flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)]">
+              <span>{d.pages} pages</span>
+              <span className="text-[var(--bloom-brand)]">{isRead ? "Read ✓" : "View →"}</span>
+            </div>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function formatTime(s) {
+  if (!s) return "0s";
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  if (m === 0) return `${r}s`;
+  return `${m}m`;
+}
+
+function formatMins(s) {
+  if (!s) return "0 min";
+  const m = Math.floor(s / 60);
+  if (m < 60) return `${m} min`;
+  const h = Math.floor(m / 60);
+  return `${h}h ${m % 60}m`;
+}

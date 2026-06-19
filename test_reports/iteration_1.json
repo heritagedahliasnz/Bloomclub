@@ -1,0 +1,36 @@
+{
+  "summary": "First iteration full end-to-end testing of the Bloom Club Prospectus Portal (Stage 2). 26/26 backend pytest tests pass covering auth, content, progress, knowledge check, acknowledgement and admin endpoints. Full UI walkthrough confirmed: admin login → /admin redirect, grower register → /portal redirect, 16 chapter cards & 25 document cards render, ChapterReader and DocumentReader open and 'Mark Complete' / 'Mark As Read' persist progress, Revenue Calculator math is exactly correct (Year 1 @ 25 subs = $17,550 and Year 2+ @ 50 subs = $38,025), Knowledge Check is locked until all 16 chapters complete, Final Acknowledgement is locked until KC passes 100%, Legal documents display read-only badge, non-admin users get redirected away from /admin, logout works, and httpOnly cookies are set on register/login. No critical or functional bugs found.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "CORS middleware", "issue": "app.add_middleware(CORSMiddleware) is called AFTER app.include_router(api). Works in this preview because traffic is same-origin via ingress, but is non-standard and will break true cross-origin browser calls. Also CORS_ORIGINS defaults to '*' while allow_credentials=True — browsers reject this combination per the CORS spec. Suggest setting explicit origin(s) and moving add_middleware BEFORE include_router."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_bloom_portal.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "(Optional) Tighten CORS configuration: set CORS_ORIGINS to the actual frontend origin (REACT_APP_BACKEND_URL host) instead of '*', and ensure add_middleware is called before include_router. Required only if the app is ever served truly cross-origin."
+  ],
+  "critical_code_review_comments": [
+    "server.py: CORS middleware added after router include and uses wildcard '*' with allow_credentials=True — invalid per CORS spec for cross-origin browsers (works only because of same-origin ingress here).",
+    "server.py: @app.on_event('startup'/'shutdown') is deprecated in modern FastAPI — should migrate to lifespan context manager (non-blocking, just a maintenance note).",
+    "Backend stores per-chapter time_seconds as cumulative; no rate limiting / clamp on /api/progress/chapter — a malicious user could inflate Time Spent. Low priority for Stage 2."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_bloom_portal.py"
+  ],
+  "success_rate": {"backend": "100% (26/26)", "frontend": "100% of tested flows"},
+  "test_credentials": "Admin admin@heritagedahlias.co.nz / BloomAdmin2026!. Grower accounts dynamically created with TEST_ / calc.test+ / eleanor.test+ prefixes via /register.",
+  "seed_data_creation": "Several TEST_ prefixed grower users created in MongoDB by pytest runs and one calc.test+<ts>@example.com / eleanor.test+<ts>@example.com via UI flow. Admin dashboard now shows 8+ growers including 2 who reached 'Ready For Stage 3'. No production data was modified.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Stable build. Full backend coverage available in /app/backend/tests/test_bloom_portal.py — re-run with `pytest backend/tests/test_bloom_portal.py -v` for regression. Knowledge-check answers are q1=1, q2=2, q3=1, q4=2, q5=1. Revenue calc formula validated: subs × $45 × split × 26 fortnights. Note: data-testids that may trip up future tests — chapter reader modal uses `chapter-reader-modal` (NOT `chapter-reader`), close button is `chapter-close-btn`, calculator slider is `calc-sub-slider`. Front-end calls /api/auth/me and /api/me/progress on bootstrap → produces 2 expected 401 console errors when on /login while logged out.",
+  "rca of the issue": "N/A — no functional bugs found. Only stylistic/config improvement around CORS noted."
+}
