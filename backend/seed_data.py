@@ -50,20 +50,73 @@ PROSPECTUS_CHAPTERS = [
         "id": "ch-02",
         "number": 2,
         "title": "Executive Summary",
-        "subtitle": "The Bloom Club in a single page.",
-        "read_minutes": 3,
+        "subtitle": "A new model for local flower farming.",
+        "read_minutes": 7,
         "body": (
-            "The Heritage Bloom Club is a seasonal flower subscription delivered fortnightly to homes across New Zealand. "
-            "Founding Growers are independent contractors who supply blooms from their own farms in line with our quality, brand and delivery standards. "
-            "We handle subscriber acquisition, marketing, payments and the technology platform — you handle the growing, picking and packing. "
-            "Revenue is shared 60% to the grower, 40% to Heritage, with bonus structures for retention and quality. "
-            "Founding Grower spots are limited to 25 across Aotearoa."
+            "The Heritage Bloom Club is a subscription-based flower delivery platform designed to connect "
+            "customers with local flower farms throughout New Zealand. Through a network of independent growers, "
+            "customers receive seasonal Bloom Boxes delivered directly from farms within their own communities. "
+            "Each Bloom Box contains a curated selection of fresh flowers and foliage presented within premium packaging, "
+            "allowing subscribers to create their own arrangements at home while experiencing the changing rhythm of the growing season. "
+            "This approach creates a unique customer experience while allowing growers to remain focused on production rather than floristry.\n\n"
+            "The Bloom Club has been designed to address one of the greatest challenges facing flower farmers today: "
+            "creating consistent, predictable income within a highly seasonal industry. "
+            "By introducing a subscription-based model, growers begin the season with visibility, confidence and a known customer base already secured. "
+            "Rather than relying solely on markets, events and one-off sales, participating farms gain access to recurring revenue that "
+            "improves planning, reduces uncertainty and supports long-term growth.\n\n"
+            "— The Bloom Club Difference —\n\n"
+            "Unlike traditional flower delivery services, the Heritage Bloom Club operates through a local-first fulfilment model. "
+            "Flowers are grown locally, packed locally and delivered locally. "
+            "Rather than relying on large distribution centres or long-distance transportation networks, "
+            "subscribers are matched with growers within their own region wherever possible. "
+            "This approach creates a stronger connection between customer and grower while delivering fresher flowers "
+            "and supporting local agricultural communities.\n\n"
+            "For customers, the Bloom Club offers seasonal variety, reduced transport times, a direct connection to local growers "
+            "and a more creative, hands-on flower experience. "
+            "For growers, it provides predictable recurring income, customer acquisition support, subscription management systems "
+            "and access to a nationwide network designed specifically for independent flower farms.\n\n"
+            "— Four Core Objectives —\n\n"
+            "The Heritage Bloom Club has been built around four guiding objectives that influence every aspect of the platform.\n\n"
+            "The first is to create predictable income. "
+            "Traditional flower sales often rely on variables outside a grower's control. "
+            "Markets, roadside stalls, social media promotions and one-off orders can create inconsistent cashflow and make seasonal planning difficult. "
+            "The Bloom Club replaces uncertainty with recurring subscriptions, allowing growers to begin each season with a clearer understanding of expected demand and revenue.\n\n"
+            "The second objective is to keep flowers local. "
+            "Many flower delivery businesses rely upon flowers travelling significant distances before reaching customers. "
+            "The Bloom Club takes a different approach by matching subscribers with growers within their local region wherever possible. "
+            "The result is fresher flowers, stronger regional economies and a more sustainable delivery model that benefits both growers and customers.\n\n"
+            "The third objective is to support independent growers. "
+            "The Bloom Club has not been designed to replace existing flower farm brands. "
+            "Participating growers remain fully independent businesses, retaining ownership of their farms, brands, customer relationships and future growth opportunities. "
+            "Heritage provides the systems, infrastructure, technology and marketing support required to operate a successful subscription platform "
+            "while allowing growers to continue building their own businesses alongside it.\n\n"
+            "The fourth objective is to build a national network of trusted flower farms. "
+            "The long-term vision is to establish regional coverage throughout New Zealand, "
+            "with each area serviced by local growers who meet Bloom Club quality standards and share a commitment to exceptional customer experiences. "
+            "This creates a scalable national platform while preserving the local relationships that make flower farming special. "
+            "As the network grows, so too does the strength of every participating farm.\n\n"
+            "— The Opportunity —\n\n"
+            "Consumer demand for locally grown, seasonal products continues to increase throughout New Zealand. "
+            "Customers are increasingly seeking authenticity, sustainability and meaningful connections with the people who produce the goods they purchase. "
+            "Flowers are uniquely positioned to benefit from this shift.\n\n"
+            "The challenge has never been demand. The challenge has been creating systems capable of connecting that demand with independent growers "
+            "in a way that is efficient, scalable and financially sustainable. The Heritage Bloom Club provides that solution. "
+            "By combining local production with centralised technology, marketing, customer acquisition and subscription management, "
+            "the Bloom Club creates opportunities that would be difficult for many growers to achieve independently. "
+            "It allows small farms to benefit from systems typically reserved for much larger businesses while remaining proudly local and independent.\n\n"
+            "— In Summary —\n\n"
+            "The Heritage Bloom Club represents a new approach to flower farming. "
+            "It combines the strength of local production with the power of recurring subscriptions, modern technology and shared infrastructure. "
+            "Customers gain access to premium locally grown flowers delivered directly from nearby farms. "
+            "Growers gain recurring income, stronger cashflow and a clearer pathway to sustainable growth. "
+            "Most importantly, it creates a future where local flower farms can thrive while remaining independent, profitable and deeply connected to the communities they serve.\n\n"
+            "Local Flowers. Local Growers. Local Communities."
         ),
     },
     {
         "id": "ch-03",
         "number": 3,
-        "title": "The Challenge Facing Flower Farmers",
+        "title": "The Problem Facing Flower Farmers",
         "subtitle": "Why small growers are struggling.",
         "read_minutes": 5,
         "body": (
