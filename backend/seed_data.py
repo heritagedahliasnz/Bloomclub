@@ -396,107 +396,206 @@ PROSPECTUS_CHAPTERS = [
         "number": 7,
         "title": "Founding Grower Program & Benefits",
         "subtitle": "Building the foundation.",
-        "read_minutes": 11,
-        "body": (
-            "Every successful business, movement and community has a group of people who were there at the beginning. "
-            "The people who take the first step. The people who believe in the vision before everyone else can see it. "
-            "The people who help shape the systems, provide feedback and build momentum. "
-            "The Heritage Bloom Club is no different.\n\n"
-            "The Founding Grower Program has been created to recognise and reward the growers who help establish the Bloom Club during its launch phase. "
-            "These growers are not simply joining a platform; they are helping build it. "
-            "Their experience, local knowledge and feedback will directly influence the future direction of the Bloom Club and the opportunities available to future growers. "
-            "For that reason, Founding Growers receive benefits that may never again be available once the platform reaches maturity.\n\n"
-            "— What Is A Founding Grower? —\n\n"
-            "A Founding Grower is a flower farm accepted into the Heritage Bloom Club during the launch phase of the business. "
-            "These growers form the original network responsible for establishing the Bloom Club throughout New Zealand. "
-            "They help create regional presence, customer trust, operational systems, quality standards and community engagement while setting the benchmark for future participants. "
-            "Founding Growers are not simply customers of Heritage. They are partners in the development of the platform. "
-            "Their success directly contributes to the success of the Bloom Club as a whole.\n\n"
-            "— Why The Founding Grower Program Exists —\n\n"
-            "Most businesses reward early investors. Some reward early customers. The Heritage Bloom Club rewards early growers. "
-            "Without growers there is no Bloom Club. Without flowers there is no product. Without local farms there is no community. "
-            "The growers who help establish the network deserve to benefit from the value they help create. "
-            "The Founding Grower Program acknowledges this reality and ensures those who join early receive meaningful long-term advantages.\n\n"
-            "— The Founding Grower Revenue Advantage —\n\n"
-            "One of the most significant benefits available to Founding Growers is the enhanced revenue-sharing structure. "
-            "During Year One, subscription revenue is shared on a 60% grower and 40% Heritage basis. "
-            "This structure allows Heritage to invest heavily into technology, customer acquisition, marketing and platform development during the launch phase. "
-            "Beginning in Year Two, active Founding Growers move permanently to a 70% grower and 30% Heritage revenue share. "
-            "The flowers remain the same. The customers remain the same. The deliveries remain the same. "
-            "The grower simply earns more from every subscription sold. "
-            "For many growers, this benefit alone has the potential to generate thousands of dollars in additional annual income.\n\n"
-            "— The Founding Grower Success Bonus —\n\n"
-            "In addition to enhanced revenue sharing, Founding Growers gain access to the Bloom Club Success Bonus Program. "
-            "The program has been designed to reward growers who actively build strong local subscriber communities and deliver exceptional customer experiences.\n\n"
-            "25+ Active Subscribers · $1,500 bonus.\n"
-            "50+ Active Subscribers · $3,500 bonus.\n"
-            "75+ Active Subscribers · $6,000 bonus.\n"
-            "100+ Active Subscribers · $10,000 bonus.\n\n"
-            "These payments are made directly to qualifying growers at the conclusion of each season. "
-            "The objective is simple: reward participation, reward growth and reward customer retention.\n\n"
-            "— What Is An Active Subscriber? —\n\n"
-            "For the purposes of the Success Bonus Program, an Active Subscriber is defined as a paying Bloom Club member who remains enrolled through the final scheduled delivery period of the season. "
-            "This ensures the program rewards long-term customer retention rather than short-term sign-ups. "
-            "The focus is on building sustainable businesses rather than temporary spikes in subscriber numbers.\n\n"
-            "— The Power Of Small Numbers —\n\n"
-            "Many growers initially assume they need hundreds of customers to create meaningful income. "
-            "The Bloom Club demonstrates that this is not necessarily true. "
-            "A grower with twenty-five Medium Weekly Subscribers generates approximately $16,200 during Year One. "
-            "When the Success Bonus is included, total subscription income increases to approximately $17,700. "
-            "During Year Two, the same subscriber base generates approximately $18,900 before bonuses and approximately $20,400 after the Success Bonus is applied. "
-            "For many flower farms, this represents a substantial and predictable revenue stream before considering markets, weddings, workshops, events or any other business activity.\n\n"
-            "— Exclusive Founding Opportunities —\n\n"
-            "As the Bloom Club expands, additional opportunities may become available exclusively to Founding Growers. "
-            "Potential future benefits may include priority territory allocation, beta access to new technology, advanced marketing initiatives, "
-            "advisory panels, leadership opportunities, regional ambassador programs and access to new product launches. "
-            "While not every future initiative can be predicted, Heritage intends to continue recognising the growers who helped establish the platform during its earliest stages.\n\n"
-            "— Grower Profiles & Promotion —\n\n"
-            "Every Founding Grower receives a dedicated profile within the Bloom Club ecosystem. "
-            "These profiles allow customers to learn about the farm, the grower and the region from which their flowers originate. "
-            "Profiles may include grower biographies, farm stories, photographs, seasonal updates and local growing information. "
-            "Customers increasingly want to know where their flowers come from. "
-            "Rather than hiding growers behind a corporate brand, the Bloom Club places participating farms at the centre of the customer experience. "
-            "The grower remains the hero of the story.\n\n"
-            "— Regional Visibility & Marketing Support —\n\n"
-            "One of the most valuable benefits Heritage can provide is visibility. "
-            "Many exceptional flower farms struggle simply because potential customers do not know they exist. "
-            "Through the Bloom Club, growers gain exposure through national marketing campaigns, regional advertising, email marketing, social media promotion, website traffic and customer referral systems. "
-            "The objective is not only to build awareness for the Bloom Club, but also to build awareness for the growers themselves. "
-            "Success for growers creates success for Heritage. The relationship is designed to be mutually beneficial.\n\n"
-            "— The Founding Grower Kit —\n\n"
-            "Every Founding Grower receives access to a comprehensive onboarding package designed to simplify setup and create consistency throughout the network. "
-            "The Founding Grower Kit includes packaging materials, customer inserts, branded collateral, marketing assets, social media resources, "
-            "photography guidelines, operational manuals and training materials. "
-            "The objective is to reduce setup time and provide growers with the tools required to begin operating immediately.\n\n"
-            "— No Joining Fees —\n\n"
-            "The Heritage Bloom Club has intentionally removed traditional barriers to entry. "
-            "There are no franchise fees, joining fees, licensing fees or setup fees. "
-            "The objective is to create opportunity rather than obstacles. "
-            "Rather than charging growers to participate, Heritage earns revenue through the success of the subscription model itself. "
-            "This ensures incentives remain aligned and keeps the focus on building a sustainable long-term partnership.\n\n"
-            "— Grow At Your Own Pace —\n\n"
-            "One of the most important principles of the Bloom Club is flexibility. "
-            "Not every grower wants fifty subscribers. Not every grower wants weekly deliveries. Not every grower wants rapid expansion. "
-            "Through the Growers Portal, every participant determines their own subscriber limits, delivery radius, seasonal capacity and service availability. "
-            "Growth should be intentional, not overwhelming.\n\n"
-            "— Building Long-Term Security —\n\n"
-            "Perhaps the greatest benefit of the Founding Grower Program is certainty. "
-            "Traditional flower farming often relies on hope. Hope that customers arrive, hope that markets perform well and hope that sales materialise. "
-            "The Bloom Club replaces hope with planning. "
-            "Subscribers become committed customers. Income becomes more predictable. The season begins with visibility and confidence. "
-            "For many growers, that peace of mind may ultimately prove more valuable than any individual financial incentive.\n\n"
-            "— Why Join Now? —\n\n"
-            "Every successful network reaches a point where early opportunities disappear. "
-            "The Bloom Club is currently in its founding stage. "
-            "The growers who join today will help shape the future of the platform, influence its systems, establish its standards and help define its culture. "
-            "Most importantly, they will secure benefits that may never again be available to future participants. "
-            "The opportunity to become a Founding Grower exists only once.\n\n"
-            "— Chapter Summary —\n\n"
-            "The Founding Grower Program has been designed to reward the growers who help establish the Heritage Bloom Club from the ground up. "
-            "Through enhanced revenue sharing, performance bonuses, marketing support, operational systems and future growth opportunities, "
-            "Founding Growers gain access to advantages designed to support long-term business success. "
-            "The program is built around a simple principle: the growers who help build the platform should share in its success."
-        ),
+        "read_minutes": 6,
+        "body": "",
+        "blocks": [
+            {
+                "type": "text",
+                "content": (
+                    "Every successful business, movement and community has a group of people who were there at the beginning. "
+                    "The people who take the first step. The people who help shape the systems, provide feedback and build momentum. "
+                    "The Heritage Bloom Club is no different. "
+                    "The Founding Grower Program has been created to recognise and reward the growers who help establish the Bloom Club during its launch phase. "
+                    "These growers are not simply joining a platform. They are helping build it. "
+                    "Their experience, local knowledge and feedback will directly influence the future direction of the Bloom Club "
+                    "and the opportunities available to future growers."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ What Is A Founding Grower? ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "A Founding Grower is a flower farm accepted into the Heritage Bloom Club during the launch phase of the business. "
+                    "These growers form the original network responsible for establishing the Bloom Club throughout New Zealand "
+                    "and setting the standards for future participants. "
+                    "Founding Growers are not simply customers of Heritage. They are partners in the development of the platform."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Founding Grower Benefits At A Glance ✦"},
+            {
+                "type": "checklist",
+                "headers": ["Benefit", "Founding Grower"],
+                "show_checks": False,
+                "rows": [
+                    {"label": "Year One Revenue Share", "value": "60%"},
+                    {"label": "Year Two+ Revenue Share", "value": "70%"},
+                    {"label": "Success Bonus Programme", "value": "Included"},
+                    {"label": "Dedicated Grower Profile", "value": "Included"},
+                    {"label": "National Marketing Support", "value": "Included"},
+                    {"label": "Regional Promotion", "value": "Included"},
+                    {"label": "Growers Portal Access", "value": "Included"},
+                    {"label": "Founding Grower Recognition", "value": "Included"},
+                    {"label": "Future Pilot Program Access", "value": "Priority"},
+                    {"label": "Packaging & Launch Resources", "value": "Included"},
+                    {"label": "Joining Fee", "value": "None"},
+                    {"label": "Franchise Fee", "value": "None"},
+                    {"label": "Licensing Fee", "value": "None"},
+                ],
+            },
+
+            {"type": "heading", "content": "✦ The Founding Grower Revenue Advantage ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "One of the most significant benefits available to Founding Growers is the enhanced revenue-sharing structure. "
+                    "The flowers remain the same. The customers remain the same. The grower simply earns a larger share of every subscription sold."
+                ),
+            },
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Year One",
+                    "items": [
+                        "Grower · 60%",
+                        "Heritage · 40%",
+                    ],
+                },
+                "right": {
+                    "title": "Year Two & Beyond",
+                    "items": [
+                        "Grower · 70%",
+                        "Heritage · 30%",
+                    ],
+                },
+                "footer": (
+                    "For many growers, this benefit alone has the potential to generate thousands of dollars in additional annual income."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ The Founding Grower Success Bonus ✦"},
+            {
+                "type": "checklist",
+                "headers": ["Active Subscribers", "Bonus Payment"],
+                "show_checks": False,
+                "rows": [
+                    {"label": "25+ Subscribers", "value": "$1,500"},
+                    {"label": "50+ Subscribers", "value": "$3,500"},
+                    {"label": "75+ Subscribers", "value": "$6,000"},
+                    {"label": "100+ Subscribers", "value": "$10,000"},
+                ],
+                "footer": "The objective is simple. Reward participation. Reward growth. Reward customer retention.",
+            },
+
+            {"type": "heading", "content": "✦ What 25 Subscribers Can Look Like ✦"},
+            {
+                "type": "text",
+                "content": "Example only · 25 Medium Weekly Subscribers.",
+            },
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Year One Revenue",
+                    "items": [
+                        "Subscription Revenue · $16,200",
+                        "Founding Grower Bonus · $1,500",
+                        "Total Revenue · $17,700",
+                    ],
+                },
+                "right": {
+                    "title": "Year Two Revenue",
+                    "items": [
+                        "Subscription Revenue · $18,900",
+                        "Founding Grower Bonus · $1,500",
+                        "Total Revenue · $20,400",
+                    ],
+                },
+                "footer": (
+                    "This income is generated before considering additional revenue from markets, weddings, workshops, "
+                    "farm gate sales, events, private pickings or other flower sales."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Founding Grower Numbers ✦"},
+            {
+                "type": "callout",
+                "content": (
+                    "The Founding Grower phase is intentionally limited. "
+                    "Our objective is not rapid expansion — it is building a strong network of growers who align with the values, standards "
+                    "and long-term vision of the Bloom Club."
+                ),
+            },
+            {
+                "type": "text",
+                "content": "Every accepted grower becomes part of the foundation on which the network is built.",
+            },
+
+            {"type": "heading", "content": "✦ Grower Profiles & Marketing ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Every Founding Grower receives a dedicated profile within the Bloom Club ecosystem. "
+                    "Customers learn about the farm, the grower and the region from which their flowers originate. "
+                    "Rather than hiding growers behind a corporate brand, the Bloom Club places participating farms at the centre of the customer experience. "
+                    "The grower remains the hero of the story. "
+                    "Through the Bloom Club, growers gain access to national marketing campaigns, regional advertising, email marketing, "
+                    "social media promotion, website traffic and customer referral systems. "
+                    "Success for growers creates success for Heritage. The relationship is designed to be mutually beneficial."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ The Founding Grower Kit ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Brand & Marketing",
+                    "items": [
+                        "Packaging resources",
+                        "Customer inserts",
+                        "Marketing assets",
+                        "Photography guidelines",
+                    ],
+                },
+                "right": {
+                    "title": "Operating & Training",
+                    "items": [
+                        "Social media resources",
+                        "Operational manuals",
+                        "Training materials",
+                        "Onboarding walk-through",
+                    ],
+                },
+                "footer": "Designed to reduce setup time and provide growers with the tools required to begin operating immediately.",
+            },
+
+            {"type": "heading", "content": "✦ No Joining Fees · Grow At Your Own Pace ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "There are no franchise fees, joining fees, licensing fees or setup fees. "
+                    "Heritage earns revenue through the success of the subscription model itself, not by charging growers to participate. "
+                    "Through the Growers Portal, every participant determines their own subscriber limits, delivery radius, seasonal capacity and service availability. "
+                    "Growth should be intentional — not overwhelming."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Why Join Now? ✦"},
+            {
+                "type": "callout",
+                "content": "The opportunity to become a Founding Grower exists only once.",
+            },
+            {
+                "type": "text",
+                "content": (
+                    "The Bloom Club is currently in its founding stage. "
+                    "The growers who join today will help shape the future of the platform, influence its systems, "
+                    "establish its standards and help define its culture. "
+                    "Most importantly, they will secure benefits that may never again be available to future participants."
+                ),
+            },
+            {"type": "tagline", "content": "Local Flowers. Local Growers. Local Communities."},
+        ],
     },
     {
         "id": "ch-08",
@@ -1275,14 +1374,171 @@ PROSPECTUS_CHAPTERS = [
     {
         "id": "ch-13",
         "number": 13,
-        "title": "Quality Standards",
-        "subtitle": "What 'good enough' looks like.",
-        "read_minutes": 4,
-        "body": (
-            "Every stem must be: cut within 12 hours of pack, hydrated for at least 6 hours, free of pests, "
-            "of a vase life no less than 5 days, and matching the seasonal palette agreed each quarter. "
-            "Random quality audits are conducted on 1 in 20 boxes through subscriber feedback and grower-submitted photos."
-        ),
+        "title": "Quality Standards, Risk Management & Operational Excellence",
+        "subtitle": "What 'good' looks like in the Bloom Club network.",
+        "read_minutes": 7,
+        "body": "",
+        "blocks": [
+            {
+                "type": "text",
+                "content": (
+                    "The Bloom Club lives or dies by what is inside the box. "
+                    "This chapter defines the practical standards every grower is asked to meet — "
+                    "from how stems are cut and conditioned, through how Bloom Boxes are packed and delivered, "
+                    "to how the network responds when something goes wrong. "
+                    "These are not bureaucratic rules. They are the shared standards that keep subscribers renewing season after season."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Flower Standards ✦"},
+            {
+                "type": "checklist",
+                "headers": ["Standard", "Expectation"],
+                "show_checks": False,
+                "rows": [
+                    {"label": "Freshness", "value": "Cut within 24 hrs of pack"},
+                    {"label": "Stem Quality", "value": "Straight, blemish-free, on-grade"},
+                    {"label": "Pest / Disease", "value": "Zero tolerance in box"},
+                    {"label": "Conditioning", "value": "Hydrated min. 6 hrs pre-pack"},
+                    {"label": "Damage Tolerance", "value": "0 stems with petal damage"},
+                ],
+                "footer": "Quality begins in the field. Every other standard depends on this one.",
+            },
+
+            {"type": "heading", "content": "✦ Bloom Box Standards ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Contents",
+                    "items": [
+                        "Small: minimum 8 stems",
+                        "Medium: minimum 12 stems",
+                        "Large: minimum 18 stems",
+                        "Mix of feature blooms, fillers, foliage",
+                        "Seasonal palette agreed each quarter",
+                    ],
+                },
+                "right": {
+                    "title": "Presentation",
+                    "items": [
+                        "Heritage-branded packaging",
+                        "Kraft paper wrap & twine binding",
+                        "Grower-signed seasonal card",
+                        "Care instructions insert",
+                        "No visible debris or moisture",
+                    ],
+                },
+            },
+
+            {"type": "heading", "content": "✦ Delivery Standards ✦"},
+            {
+                "type": "checklist",
+                "headers": ["Standard", "Expectation"],
+                "show_checks": False,
+                "rows": [
+                    {"label": "Delivery Window", "value": "Within agreed regional schedule"},
+                    {"label": "Subscriber Notification", "value": "Same-day delivery message"},
+                    {"label": "Failed Delivery Procedure", "value": "Re-attempt within 24 hrs"},
+                    {"label": "Cool-Chain Maintenance", "value": "Boxes shaded, not refrigerated"},
+                    {"label": "Proof Of Delivery", "value": "Photo logged in Growers Portal"},
+                ],
+            },
+
+            {"type": "heading", "content": "✦ Customer Experience Standards ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Response Times",
+                    "items": [
+                        "Subscriber message: within 24 hrs",
+                        "Heritage support request: within 48 hrs",
+                        "Complaint acknowledgement: same business day",
+                    ],
+                },
+                "right": {
+                    "title": "Professional Conduct",
+                    "items": [
+                        "Polite, warm, accurate communication",
+                        "Respect for subscriber privacy",
+                        "Photos and stories shared with consent",
+                        "Complaints handled, never deflected",
+                    ],
+                },
+                "footer": "Every interaction is part of the brand. Every interaction is part of retention.",
+            },
+
+            {"type": "heading", "content": "✦ Crop Failure Protocol ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Flower farming is exposed to weather, biology and the unexpected. "
+                    "When a delivery period is at risk, the network protects the grower and the subscriber together. "
+                    "The protocol below applies to weather events, flood, frost, disease or any disruption likely to affect a fortnight's delivery."
+                ),
+            },
+            {
+                "type": "flow",
+                "steps": [
+                    "Grower notifies Heritage immediately",
+                    "Cause assessed (weather / flood / frost / disease / other)",
+                    "Network capacity checked in neighbouring region",
+                    "Subscribers notified honestly and early",
+                    "Substitute box arranged or delivery rescheduled",
+                    "Grower supported — no penalty for genuine events",
+                ],
+                "footer": "Risk is shared. The network exists, in part, for moments like these.",
+            },
+
+            {"type": "heading", "content": "✦ Quality Assurance System ✦"},
+            {
+                "type": "columns",
+                "columns": [
+                    {
+                        "title": "Self Assessment",
+                        "items": [
+                            "Pre-pack stem check",
+                            "Photo log per box",
+                            "Weekly self-audit",
+                        ],
+                    },
+                    {
+                        "title": "Customer Feedback",
+                        "items": [
+                            "Post-delivery rating",
+                            "Photo / comment sharing",
+                            "Renewal survey at season end",
+                        ],
+                    },
+                    {
+                        "title": "Heritage Monitoring",
+                        "items": [
+                            "Random box audits (1 in 20)",
+                            "Quarterly grower review",
+                            "Public quality score on profile",
+                        ],
+                    },
+                ],
+                "footer": "Three layers of quality assurance — light-touch, but consistent across the network.",
+            },
+
+            {"type": "heading", "content": "✦ Consistency, Not Perfection ✦"},
+            {
+                "type": "callout",
+                "content": (
+                    "The objective is not perfection. The objective is consistency."
+                ),
+            },
+            {
+                "type": "text",
+                "content": (
+                    "Every grower has a hard week. Every season has surprises. "
+                    "What the Bloom Club asks of its growers is not flawlessness — but reliability. "
+                    "A subscriber who can count on what arrives every fortnight is a subscriber who renews. "
+                    "That is the standard we are quietly building, together."
+                ),
+            },
+            {"type": "tagline", "content": "Beautiful. Reliable. Local."},
+        ],
     },
     {
         "id": "ch-14",
