@@ -204,9 +204,91 @@ function Block({ block }) {
         </div>
       );
 
+    case "nz_map":
+      return <NZNetworkMap block={block} />;
+
     default:
       return null;
   }
+}
+
+function NZNetworkMap({ block }) {
+  const phaseColors = {
+    1: "var(--bloom-brand)",
+    2: "var(--bloom-warning)",
+    3: "var(--bloom-ink-muted)",
+  };
+  return (
+    <div className="my-12 p-6 md:p-10 bg-[var(--bloom-surface)] border border-[var(--bloom-border)]">
+      {block.title && (
+        <h4 className="font-serif text-2xl text-center mb-2">{block.title}</h4>
+      )}
+      {block.subtitle && (
+        <p className="text-center font-serif italic text-base text-[var(--bloom-ink-soft)] mb-8">
+          {block.subtitle}
+        </p>
+      )}
+      <div className="flex flex-col md:flex-row gap-8 items-center justify-center">
+        <svg viewBox="0 0 220 440" className="w-44 md:w-56 h-auto" aria-label="Bloom Club regional network">
+          {/* North Island */}
+          <path
+            d="M 130 20 Q 170 28 178 70 Q 188 105 172 142 L 168 168 Q 178 180 160 198 Q 148 218 128 232 L 112 234 Q 96 218 92 192 Q 88 158 96 124 Q 108 80 118 48 Q 122 28 130 20 Z"
+            fill="var(--bloom-bg)"
+            stroke="var(--bloom-ink-muted)"
+            strokeWidth="1"
+          />
+          {/* South Island */}
+          <path
+            d="M 96 252 Q 134 246 148 274 Q 162 304 150 332 Q 138 366 110 384 L 84 388 Q 60 372 54 340 Q 50 308 64 282 Q 78 258 96 252 Z"
+            fill="var(--bloom-bg)"
+            stroke="var(--bloom-ink-muted)"
+            strokeWidth="1"
+          />
+          {/* Dots + labels */}
+          {block.regions.map((r, i) => (
+            <g key={i}>
+              <circle cx={r.x} cy={r.y} r="4.5" fill={phaseColors[r.phase] || phaseColors[1]} />
+              <circle cx={r.x} cy={r.y} r="9" fill={phaseColors[r.phase] || phaseColors[1]} opacity="0.18" />
+              <text
+                x={r.label_x ?? r.x + 9}
+                y={r.y + 3}
+                fontSize="9"
+                fontFamily="Work Sans, sans-serif"
+                fill="var(--bloom-ink)"
+                textAnchor={r.anchor || "start"}
+                style={{ letterSpacing: "0.04em" }}
+              >
+                {r.name.toUpperCase()}
+              </text>
+            </g>
+          ))}
+        </svg>
+
+        {/* Legend */}
+        <div className="space-y-4 max-w-xs">
+          {block.phases.map((p, i) => (
+            <div key={i} className="flex items-start gap-3">
+              <span
+                className="w-3 h-3 rounded-full mt-1.5 shrink-0"
+                style={{ background: phaseColors[p.phase] }}
+              />
+              <div>
+                <div className="text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)]">
+                  Phase {p.phase}
+                </div>
+                <div className="font-serif text-base">{p.regions.join(" · ")}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      {block.footer && (
+        <p className="text-center font-serif italic text-base text-[var(--bloom-ink-soft)] mt-8">
+          {block.footer}
+        </p>
+      )}
+    </div>
+  );
 }
 
 function ColumnPanel({ title, items }) {

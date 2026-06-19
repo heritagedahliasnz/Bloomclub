@@ -893,14 +893,215 @@ PROSPECTUS_CHAPTERS = [
     {
         "id": "ch-11",
         "number": 11,
-        "title": "Territory Management",
-        "subtitle": "One grower, one region.",
-        "read_minutes": 3,
-        "body": (
-            "Each Founding Grower is allocated an exclusive delivery territory based on their proximity to subscriber clusters. "
-            "Territories are reviewed annually. No two growers will compete for the same subscriber. "
-            "When demand exceeds a grower's capacity, additional growers may be added to the territory — but never to undercut the founding grower."
-        ),
+        "title": "Territory Management & National Network",
+        "subtitle": "How the Bloom Club scales without losing its local character.",
+        "read_minutes": 6,
+        "body": "",
+        "blocks": [
+            {
+                "type": "text",
+                "content": (
+                    "The Heritage Bloom Club is designed to operate as a single, recognisable national brand "
+                    "while remaining deeply rooted in the regions where its growers live and work. "
+                    "Subscribers anywhere in New Zealand can join the Bloom Club, but the flowers they receive "
+                    "always come from a grower within their own community. "
+                    "This is the principle that holds everything together: national reach, local delivery, never one without the other."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ A Nationwide Network Of Independent Growers ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Rather than building one large farm or a single regional operation, "
+                    "Heritage is building a connected network of independent flower farms spread across New Zealand. "
+                    "Each grower services their own delivery region. Each region forms a node in the larger Bloom Club. "
+                    "Together, those nodes create a national platform — one that no single farm could build alone, "
+                    "and one that gets stronger with every grower who joins."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ The Bloom Club Network ✦"},
+            {
+                "type": "flow",
+                "steps": [
+                    "National Brand",
+                    "Regional Growers",
+                    "Local Communities",
+                    "Bloom Box Subscribers",
+                    "Recurring Revenue",
+                ],
+                "footer": "The Bloom Club is designed to create national reach while preserving local relationships.",
+            },
+
+            {"type": "heading", "content": "✦ Territory Allocation & Subscriber Matching ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Subscribers are never asked to choose a grower. They simply enter their delivery address and the system does the rest. "
+                    "Behind the scenes, the Growers Portal evaluates the customer's location, the nearest available growers, "
+                    "their current capacity and their delivery radius — and assigns the subscription to whichever farm is best placed to service it. "
+                    "Growers do not compete for customers. Customers do not need to search. The match is automatic."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ How Subscriber Matching Works ✦"},
+            {
+                "type": "flow",
+                "steps": [
+                    "Customer Joins Bloom Club",
+                    "Enters Delivery Address",
+                    "System Identifies Region",
+                    "Checks Grower Availability",
+                    "Reviews Capacity Limits",
+                    "Assigns Local Grower",
+                    "Subscription Activated",
+                    "Bloom Box Deliveries Begin",
+                ],
+            },
+            {"type": "tagline", "content": "The right grower. The right customer. The shortest possible distance."},
+
+            {"type": "heading", "content": "✦ Grower Control Settings ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Every grower retains complete control over how their farm participates in the network. "
+                    "Through the Growers Portal, each of the following settings can be adjusted at any time:"
+                ),
+            },
+            {
+                "type": "checklist",
+                "headers": ["Grower Controls", "Adjustable"],
+                "rows": [
+                    {"label": "Subscriber Capacity", "value": "Yes"},
+                    {"label": "Delivery Radius", "value": "Yes"},
+                    {"label": "Delivery Fees", "value": "Yes"},
+                    {"label": "Seasonal Availability", "value": "Yes"},
+                    {"label": "Pause Periods", "value": "Yes"},
+                    {"label": "Service Areas", "value": "Yes"},
+                    {"label": "Growth Rate", "value": "Yes"},
+                ],
+                "footer": (
+                    "The Growers Portal allows every farm to grow at a pace that aligns with its goals, "
+                    "production capacity and lifestyle."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Collaboration, Regional Leadership & Future Expansion ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "As the Bloom Club expands, opportunities will emerge for experienced growers to play a wider role. "
+                    "Regional leadership positions, mentoring programmes and grower advisory roles will become available to those who help build the network. "
+                    "These positions are reserved for Founding Growers and selected by Heritage in collaboration with the existing network."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Regional Expansion Strategy ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "The Bloom Club will expand in deliberate stages, opening regions only when an exceptional local grower has been identified. "
+                    "Each phase below represents the next set of regions Heritage will activate as the network grows."
+                ),
+            },
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Phase One",
+                    "items": ["Wellington", "Wairarapa", "Manawatu", "Hawke's Bay"],
+                },
+                "right": {
+                    "title": "Phase Two",
+                    "items": ["Taranaki", "Waikato", "Auckland"],
+                },
+            },
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Phase Three",
+                    "items": ["Canterbury", "Otago", "Southland"],
+                },
+                "right": {
+                    "title": "Guiding Principle",
+                    "items": [
+                        "The objective is not rapid expansion.",
+                        "The objective is sustainable regional growth supported by exceptional growers.",
+                    ],
+                },
+            },
+
+            {"type": "heading", "content": "✦ Why Local Matters ✦"},
+            {
+                "type": "text",
+                "content": "Local flowers mean:",
+            },
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "For The Bloom",
+                    "items": [
+                        "Fresher blooms",
+                        "Shorter transport distances",
+                        "Lower environmental impact",
+                    ],
+                },
+                "right": {
+                    "title": "For The Community",
+                    "items": [
+                        "Stronger local economies",
+                        "Better customer relationships",
+                        "Greater community connection",
+                    ],
+                },
+                "footer": (
+                    "The Bloom Club is built on the belief that flowers are at their best "
+                    "when grown close to the people who enjoy them."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ A National Brand With Local Roots ✦"},
+            {
+                "type": "callout",
+                "content": (
+                    "The Heritage Bloom Club is designed to scale without losing what makes local flower farming special."
+                ),
+            },
+            {
+                "type": "text",
+                "content": (
+                    "Every new grower expands the network. "
+                    "Every new subscriber strengthens a local business. "
+                    "Every new region creates opportunities for flower farmers and communities alike. "
+                    "The future of the Bloom Club is national in reach, but local in character."
+                ),
+            },
+            {"type": "tagline", "content": "Local Flowers. Local Growers. Local Communities."},
+
+            {
+                "type": "nz_map",
+                "title": "New Zealand Network Map",
+                "subtitle": "Stylised. Phases indicate launch order, not exclusivity.",
+                "regions": [
+                    {"name": "Auckland", "x": 156, "y": 60, "phase": 2, "anchor": "start"},
+                    {"name": "Waikato", "x": 144, "y": 88, "phase": 2, "anchor": "start"},
+                    {"name": "Taranaki", "x": 116, "y": 122, "phase": 2, "label_x": 106, "anchor": "end"},
+                    {"name": "Hawke's Bay", "x": 168, "y": 144, "phase": 1, "anchor": "start"},
+                    {"name": "Manawatu", "x": 138, "y": 168, "phase": 1, "label_x": 128, "anchor": "end"},
+                    {"name": "Wairarapa", "x": 152, "y": 188, "phase": 1, "anchor": "start"},
+                    {"name": "Wellington", "x": 128, "y": 214, "phase": 1, "label_x": 118, "anchor": "end"},
+                    {"name": "Canterbury", "x": 112, "y": 292, "phase": 3, "anchor": "start"},
+                    {"name": "Otago", "x": 92, "y": 340, "phase": 3, "label_x": 82, "anchor": "end"},
+                    {"name": "Southland", "x": 76, "y": 372, "phase": 3, "label_x": 66, "anchor": "end"},
+                ],
+                "phases": [
+                    {"phase": 1, "regions": ["Wellington", "Wairarapa", "Manawatu", "Hawke's Bay"]},
+                    {"phase": 2, "regions": ["Taranaki", "Waikato", "Auckland"]},
+                    {"phase": 3, "regions": ["Canterbury", "Otago", "Southland"]},
+                ],
+                "footer": "One National Network. Hundreds of Local Relationships.",
+            },
+        ],
     },
     {
         "id": "ch-12",
