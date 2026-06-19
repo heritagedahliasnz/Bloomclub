@@ -58,13 +58,25 @@ export default function PortalPage() {
 
       {/* Hero */}
       <section className="max-w-7xl mx-auto px-6 md:px-12 pt-12 md:pt-20 pb-12 relative" data-testid="portal-hero">
-        <div className="bloom-divider mb-6">✦ Welcome to Stage Two ✦</div>
+        <div className="bloom-divider mb-6">✦ Founding Grower Information Memorandum ✦</div>
         <h1 className="font-serif text-5xl md:text-7xl leading-[0.95] max-w-3xl">
-          The Founding Grower <em>Prospectus</em>.
+          Growing <em>The Future</em> Of Local Flowers.
         </h1>
         <p className="font-serif italic text-xl text-[var(--bloom-ink-soft)] mt-6 max-w-2xl">
-          Sixteen chapters. Twenty-five documents. One quiet decision to make.
-          Take your time — this should not be rushed.
+          A national network connecting independent flower farms with local communities through
+          seasonal subscriptions, shared systems and sustainable growth.
+        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)]">
+          <span>Version 1.0</span>
+          <span>·</span>
+          <span>Founding Grower Release</span>
+          <span>·</span>
+          <span>2026 / 2027 Season</span>
+        </div>
+        <p className="mt-8 max-w-2xl text-sm text-[var(--bloom-ink-soft)] leading-relaxed border-l-2 border-[var(--bloom-brand)] pl-4 italic">
+          Confidential. Prepared for prospective Founding Growers considering participation in the
+          Heritage Bloom Club. Provided for discussion and evaluation purposes only and should not
+          be reproduced or distributed without written permission from Heritage Dahlias NZ Ltd.
         </p>
 
         {/* Top-level progress */}
@@ -155,12 +167,12 @@ export default function PortalPage() {
 
       {/* Footer */}
       <footer className="border-t border-[var(--bloom-border)] mt-20 py-12 text-center">
-        <div className="bloom-seal mx-auto mb-4">EST<br/>1932</div>
+        <div className="bloom-seal mx-auto mb-4">HBC<br/>2026</div>
         <div className="font-serif italic text-sm text-[var(--bloom-ink-soft)]">
-          Heritage Dahlias · Aotearoa New Zealand
+          Heritage Dahlias NZ Ltd · Aotearoa New Zealand
         </div>
         <div className="text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)] mt-2">
-          Stage Two · Grower Prospectus Portal
+          Founding Grower Information Memorandum · Confidential
         </div>
       </footer>
 

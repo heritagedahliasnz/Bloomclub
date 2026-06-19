@@ -25,7 +25,7 @@ export default function RegisterPage() {
     <div className="min-h-screen flex items-stretch" data-testid="register-page">
       <div className="hidden md:flex md:w-1/2 relative overflow-hidden bg-[var(--bloom-ink)] text-[var(--bloom-bg)] p-16 flex-col justify-between">
         <div className="relative z-10">
-          <div className="bloom-seal" style={{background: "var(--bloom-bg)", color: "var(--bloom-ink)"}}>EST<br/>1932</div>
+          <div className="bloom-seal" style={{background: "var(--bloom-bg)", color: "var(--bloom-ink)"}}>HBC<br/>2026</div>
           <div className="mt-12 max-w-md">
             <div className="text-[10px] tracking-[0.3em] uppercase opacity-60 mb-6">✦ Begin Stage Two ✦</div>
             <h1 className="font-serif text-5xl leading-[1.05]">

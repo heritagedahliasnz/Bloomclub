@@ -267,7 +267,7 @@ async def _get_progress(user_id: str) -> dict:
             "stage3_unlocked": False,
             "updated_at": utcnow_iso(),
         }
-        await db.progress.insert_one(p)
+        await db.progress.insert_one(dict(p))
     return p
 
 

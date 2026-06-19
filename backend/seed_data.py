@@ -6,15 +6,44 @@ PROSPECTUS_CHAPTERS = [
         "id": "ch-01",
         "number": 1,
         "title": "Letter From The Founder",
-        "subtitle": "Why we planted this seed.",
-        "read_minutes": 4,
+        "subtitle": "Building something worth growing.",
+        "read_minutes": 6,
         "body": (
-            "When my grandmother first put a dahlia tuber into Aotearoa soil in 1932, "
-            "she could not have imagined that a single bloom would carry forward almost a century of family. "
-            "This letter is an invitation — not just to grow flowers for the Bloom Club, "
-            "but to become part of a quiet movement returning craft, dignity and seasonal beauty to New Zealand homes. "
-            "We are looking for growers who love the land, respect their craft, and believe that flowers can mean more than decoration. "
-            "If that sounds like you, read on. The next sixteen chapters will tell you everything you need to know."
+            "Dear Grower,\n\n"
+            "Like many people in this industry, I started growing flowers because I love flowers. "
+            "I love the creativity, the seasonality and the connection they create between people and place. "
+            "What I quickly discovered, however, was that growing flowers is only one part of running a successful flower farm. "
+            "The reality is that many growers spend just as much time managing customers, administration, marketing and technology as they do growing the product itself.\n\n"
+            "Over the years, I have watched talented growers produce extraordinary flowers while facing the same challenges season after season. "
+            "Income can be unpredictable. Customer acquisition takes time. Marketing never seems to end. "
+            "Even when demand exists, many growers struggle to scale because the systems required to support growth become overwhelming. "
+            "The challenge is rarely growing more flowers. The challenge is managing everything that comes with selling them. "
+            "The Heritage Bloom Club was created to address that problem.\n\n"
+            "At its core, the Bloom Club is a subscription platform that connects customers with local flower farms through seasonal memberships. "
+            "Customers receive premium Bloom Boxes filled with flowers grown within their own communities, "
+            "while growers gain access to recurring revenue, customer acquisition support and systems that simplify the operational side of their businesses. "
+            "The goal is not to replace independent flower farms but to strengthen them.\n\n"
+            "One of the principles that guided the development of the Bloom Club from the beginning was that growers should remain independent. "
+            "We are not building a franchise, a cooperative or a centralised flower company. We are building a network. "
+            "Every participating grower remains independently owned and operated, continuing to grow, market and develop their own business "
+            "while benefiting from shared infrastructure, technology and marketing support. "
+            "More importantly, we are building something that keeps flowers local.\n\n"
+            "Customers increasingly want to know where their products come from and who produced them. "
+            "They want authenticity, connection and experiences that feel meaningful. "
+            "The Bloom Club has been designed around those values. "
+            "By connecting customers with growers within their own communities, we create stronger local economies, fresher flowers and a deeper appreciation for the people who grow them.\n\n"
+            "As a Founding Grower, you are joining the Bloom Club at the beginning of that journey. "
+            "The growers who participate during these early stages will help shape the future of the platform and the opportunities it creates. "
+            "In recognition of that contribution, Founding Growers receive enhanced revenue sharing, access to performance incentives "
+            "and a direct role in helping establish the standards and direction of the network.\n\n"
+            "This memorandum has been prepared to provide a detailed overview of the Heritage Bloom Club, how it operates and the opportunities available to participating growers. "
+            "My hope is that as you read through the following pages, you see not only a business opportunity, but a practical and sustainable model for the future of flower farming.\n\n"
+            "Thank you for taking the time to consider becoming part of what we are building.\n\n"
+            "Warm regards,\n\n"
+            "Kayla Roche\n"
+            "Founder & Managing Director\n"
+            "Heritage Dahlias\n\n"
+            "“The goal is not to build one giant flower farm. The goal is to build the strongest network of local flower farms in New Zealand.”"
         ),
     },
     {

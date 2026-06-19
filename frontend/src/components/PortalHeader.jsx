@@ -6,10 +6,10 @@ export default function PortalHeader({ user, onLogout }) {
     <header className="border-b border-[var(--bloom-border)] bg-[var(--bloom-bg)] sticky top-0 z-40" data-testid="portal-header">
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-5 flex items-center justify-between">
         <Link to="/portal" className="flex items-center gap-4" data-testid="portal-logo">
-          <div className="bloom-seal">EST<br/>1932</div>
+          <div className="bloom-seal">HBC<br/>2026</div>
           <div>
             <div className="font-serif text-xl leading-tight">Heritage Bloom Club</div>
-            <div className="text-[10px] tracking-[0.25em] uppercase text-[var(--bloom-ink-muted)]">Grower Prospectus · Stage Two</div>
+            <div className="text-[10px] tracking-[0.25em] uppercase text-[var(--bloom-ink-muted)]">Founding Grower Memorandum · Stage Two</div>
           </div>
         </Link>
         <div className="flex items-center gap-4">
