@@ -23,6 +23,7 @@ from seed_data import (
     all_documents,
     public_chapters,
     public_knowledge_check,
+    public_appendices,
 )
 
 # ---------------------------------------------------------------------------
@@ -245,6 +246,11 @@ async def get_chapters():
 @api.get("/documents")
 async def get_documents():
     return {"documents": all_documents()}
+
+
+@api.get("/appendices")
+async def get_appendices():
+    return {"appendices": public_appendices()}
 
 
 @api.get("/knowledge-check")

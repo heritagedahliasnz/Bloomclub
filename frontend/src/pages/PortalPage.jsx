@@ -3,6 +3,7 @@ import { useAuth } from "@/context/AuthContext";
 import PortalHeader from "@/components/PortalHeader";
 import ChapterReader from "@/components/ChapterReader";
 import DocumentReader from "@/components/DocumentReader";
+import AppendixReader from "@/components/AppendixReader";
 import RevenueCalculator from "@/components/RevenueCalculator";
 import KnowledgeCheck from "@/components/KnowledgeCheck";
 import Acknowledgement from "@/components/Acknowledgement";
@@ -13,11 +14,13 @@ export default function PortalPage() {
   const { user, logout } = useAuth();
   const [chapters, setChapters] = useState([]);
   const [documents, setDocuments] = useState([]);
+  const [appendices, setAppendices] = useState([]);
   const [questions, setQuestions] = useState([]);
   const [progress, setProgress] = useState(null);
   const [summary, setSummary] = useState(null);
   const [openChapter, setOpenChapter] = useState(null);
   const [openDoc, setOpenDoc] = useState(null);
+  const [openAppendix, setOpenAppendix] = useState(null);
 
   const loadProgress = async () => {
     const { data } = await api.get("/me/progress");
@@ -27,13 +30,15 @@ export default function PortalPage() {
 
   useEffect(() => {
     (async () => {
-      const [c, d, q] = await Promise.all([
+      const [c, d, a, q] = await Promise.all([
         api.get("/prospectus/chapters"),
         api.get("/documents"),
+        api.get("/appendices"),
         api.get("/knowledge-check"),
       ]);
       setChapters(c.data.chapters);
       setDocuments(d.data.documents);
+      setAppendices(a.data.appendices);
       setQuestions(q.data.questions);
       await loadProgress();
     })();
@@ -143,6 +148,31 @@ export default function PortalPage() {
         <DocumentGrid docs={legDocs} progress={progress} onOpen={(d) => setOpenDoc({ ...d, readonly: true })} prefix="leg" />
       </Section>
 
+      {/* SECTION 4b — APPENDICES (reference) */}
+      <Section id="appendices" eyebrow="Section 04 · Reference" title="Appendices" intro="Quick-reference material — financial scenarios, FAQs, readiness checklist and plain-English agreement summary.">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" data-testid="appendix-grid">
+          {appendices.map((a, i) => (
+            <button
+              key={a.id}
+              onClick={() => setOpenAppendix(a)}
+              className="bloom-card text-left p-6 flex flex-col group"
+              style={{ animationDelay: `${i * 30}ms` }}
+              data-testid={`appendix-card-${a.letter}`}
+            >
+              <div className="flex items-start justify-between mb-4">
+                <div className="bloom-chapter-number" style={{ fontSize: "2.5rem" }}>{a.letter}</div>
+                <FileText className="text-[var(--bloom-ink-soft)]" strokeWidth={1.5} size={18} />
+              </div>
+              <h4 className="font-serif text-lg leading-tight mb-2">{a.title}</h4>
+              <p className="text-sm text-[var(--bloom-ink-soft)] line-clamp-2 mb-4">{a.subtitle}</p>
+              <div className="mt-auto text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-brand)]">
+                Open Appendix →
+              </div>
+            </button>
+          ))}
+        </div>
+      </Section>
+
       {/* SECTION 5 — KNOWLEDGE CHECK */}
       <Section id="knowledge" eyebrow="Section 05" title="Knowledge Check" intro="Five short questions. 100% required to proceed.">
         <KnowledgeCheck
@@ -191,6 +221,12 @@ export default function PortalPage() {
           readonly={openDoc.readonly}
           onClose={() => setOpenDoc(null)}
           onProgressUpdate={onProgressUpdate}
+        />
+      )}
+      {openAppendix && (
+        <AppendixReader
+          appendix={openAppendix}
+          onClose={() => setOpenAppendix(null)}
         />
       )}
     </div>

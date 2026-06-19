@@ -279,6 +279,53 @@ function Block({ block }) {
         </div>
       );
 
+    case "table":
+      return (
+        <div className="my-8">
+          {block.title && (
+            <h4 className="font-serif text-2xl mb-4 text-center">{block.title}</h4>
+          )}
+          <div className="border border-[var(--bloom-border)] overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="bg-[var(--bloom-surface)] border-b border-[var(--bloom-border)]">
+                <tr>
+                  {block.headers.map((h, i) => (
+                    <th
+                      key={i}
+                      className={`px-5 py-3 text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)] font-medium ${i === 0 ? "text-left" : "text-right"}`}
+                    >
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {block.rows.map((row, i) => (
+                  <tr
+                    key={i}
+                    className={i < block.rows.length - 1 ? "border-b border-[var(--bloom-border)]" : ""}
+                  >
+                    {row.map((cell, j) => (
+                      <td
+                        key={j}
+                        className={`px-5 py-3 ${j === 0 ? "font-serif text-base" : "text-right font-serif text-base"}`}
+                      >
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {block.footer && (
+            <p className="text-center font-serif italic text-base text-[var(--bloom-ink-soft)] mt-4 max-w-xl mx-auto">
+              {block.footer}
+            </p>
+          )}
+        </div>
+      );
+
     default:
       return null;
   }

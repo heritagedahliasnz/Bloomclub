@@ -2109,6 +2109,461 @@ def public_chapters():
     ]
 
 
+APPENDICES = [
+    {
+        "id": "app-A",
+        "letter": "A",
+        "title": "Financial Examples & Revenue Scenarios",
+        "subtitle": "What the numbers can look like across box sizes, subscriber counts and years.",
+        "blocks": [
+            {
+                "type": "text",
+                "content": (
+                    "The following examples have been provided to demonstrate the earning potential of the Heritage Bloom Club subscription model. "
+                    "Actual results will vary depending on subscription mix, customer retention, delivery frequency and seasonal performance. "
+                    "These examples assume a 12-week Summer Bloom Season, weekly deliveries, the Founding Grower revenue share, "
+                    "and active subscriber retention throughout the season."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Small Bloom Box · $65 ✦"},
+            {
+                "type": "text",
+                "content": "Year One grower revenue per box: $39. Year Two+: $45.50.",
+            },
+            {
+                "type": "table",
+                "headers": ["Subscribers", "Year One", "Year Two"],
+                "rows": [
+                    ["10", "$4,680", "$5,460"],
+                    ["25", "$11,700", "$13,650"],
+                    ["50", "$23,400", "$27,300"],
+                    ["75", "$35,100", "$40,950"],
+                    ["100", "$46,800", "$54,600"],
+                ],
+            },
+
+            {"type": "heading", "content": "✦ Medium Bloom Box · $90 ✦"},
+            {
+                "type": "text",
+                "content": "Year One grower revenue per box: $54. Year Two+: $63.",
+            },
+            {
+                "type": "table",
+                "headers": ["Subscribers", "Year One", "Year Two"],
+                "rows": [
+                    ["10", "$6,480", "$7,560"],
+                    ["25", "$16,200", "$18,900"],
+                    ["50", "$32,400", "$37,800"],
+                    ["75", "$48,600", "$56,700"],
+                    ["100", "$64,800", "$75,600"],
+                ],
+            },
+
+            {"type": "heading", "content": "✦ Large Bloom Box · $120 ✦"},
+            {
+                "type": "text",
+                "content": "Year One grower revenue per box: $72. Year Two+: $84.",
+            },
+            {
+                "type": "table",
+                "headers": ["Subscribers", "Year One", "Year Two"],
+                "rows": [
+                    ["10", "$8,640", "$10,080"],
+                    ["25", "$21,600", "$25,200"],
+                    ["50", "$43,200", "$50,400"],
+                    ["75", "$64,800", "$75,600"],
+                    ["100", "$86,400", "$100,800"],
+                ],
+            },
+
+            {"type": "heading", "content": "✦ Founding Grower Bonus Programme ✦"},
+            {
+                "type": "table",
+                "headers": ["Active Subscribers", "Bonus"],
+                "rows": [
+                    ["25+", "$1,500"],
+                    ["50+", "$3,500"],
+                    ["75+", "$6,000"],
+                    ["100+", "$10,000"],
+                ],
+            },
+
+            {"type": "heading", "content": "✦ Worked Example · 25 Medium Weekly Subscribers ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Year One",
+                    "items": [
+                        "Subscription Revenue · $16,200",
+                        "Founding Grower Bonus · $1,500",
+                        "Total Revenue · $17,700",
+                    ],
+                },
+                "right": {
+                    "title": "Year Two",
+                    "items": [
+                        "Subscription Revenue · $18,900",
+                        "Founding Grower Bonus · $1,500",
+                        "Total Revenue · $20,400",
+                    ],
+                },
+            },
+
+            {"type": "heading", "content": "✦ Important ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "These examples reflect Bloom Club subscription income only. "
+                    "They do not include additional income generated through farmers markets, weddings, events, workshops, "
+                    "farm gate sales, tuber sales, seed sales, private pickings or other flower sales. "
+                    "The Bloom Club is designed to complement existing flower farm income streams "
+                    "while providing predictable recurring seasonal revenue."
+                ),
+            },
+            {"type": "tagline", "content": "One Subscriber. Multiple Deliveries. Recurring Income."},
+        ],
+    },
+
+    {
+        "id": "app-B",
+        "letter": "B",
+        "title": "Frequently Asked Questions",
+        "subtitle": "Quick answers to the questions growers ask most.",
+        "blocks": [
+            {
+                "type": "text",
+                "content": "These answers cover the most common questions growers ask before applying to the Bloom Club.",
+            },
+
+            {"type": "heading", "content": "✦ Do I need to be a commercial flower farm? ✦"},
+            {"type": "text", "content": "No. We welcome growers of varying sizes, provided they can meet quality and service expectations."},
+
+            {"type": "heading", "content": "✦ Can I continue selling flowers independently? ✦"},
+            {"type": "text", "content": "Yes. Growers remain fully independent and may continue attending markets, selling flowers, hosting workshops, selling tubers, seeds and operating their own businesses."},
+
+            {"type": "heading", "content": "✦ Do I need hundreds of subscribers? ✦"},
+            {"type": "text", "content": "No. Many growers will create meaningful income with 10–50 subscribers."},
+
+            {"type": "heading", "content": "✦ Who owns my farm and business? ✦"},
+            {"type": "text", "content": "You do. Participation does not transfer ownership of your farm, brand, growing methods or business assets."},
+
+            {"type": "heading", "content": "✦ How are payments made? ✦"},
+            {"type": "text", "content": "Growers receive fortnightly advance payments through the Growers Portal system."},
+
+            {"type": "heading", "content": "✦ What happens if I become fully booked? ✦"},
+            {"type": "text", "content": "Once capacity is reached, additional subscribers are allocated elsewhere within the network."},
+
+            {"type": "heading", "content": "✦ What happens if crop failure occurs? ✦"},
+            {"type": "text", "content": "Heritage will work with growers to explore alternative solutions and minimise customer disruption wherever possible."},
+
+            {"type": "heading", "content": "✦ Are there joining fees? ✦"},
+            {"type": "text", "content": "No. There are no franchise fees, licensing fees or setup fees for Founding Growers."},
+        ],
+    },
+
+    {
+        "id": "app-C",
+        "letter": "C",
+        "title": "Founding Grower Benefits Summary",
+        "subtitle": "The one-page version. Perfect for skimming.",
+        "blocks": [
+            {
+                "type": "callout",
+                "content": (
+                    "Become one of the founding flower farms helping build New Zealand's first "
+                    "nationwide local flower subscription network."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Founding Grower Benefits ✦"},
+            {
+                "type": "checklist",
+                "headers": ["Benefit", "Founding Grower"],
+                "rows": [
+                    {"label": "Revenue Share — Year One", "value": "60%"},
+                    {"label": "Revenue Share — Year Two+", "value": "70%"},
+                    {"label": "Success Bonus Programme", "value": "Included"},
+                    {"label": "Dedicated Grower Profile", "value": "Included"},
+                    {"label": "National Marketing Support", "value": "Included"},
+                    {"label": "Regional Promotion", "value": "Included"},
+                    {"label": "Growers Portal Access", "value": "Included"},
+                    {"label": "Subscriber Management Systems", "value": "Included"},
+                    {"label": "Automated Invoicing", "value": "Included"},
+                    {"label": "Fortnightly Advance Payments", "value": "Included"},
+                    {"label": "Packaging Resources", "value": "Included"},
+                    {"label": "Marketing Assets", "value": "Included"},
+                    {"label": "Training & Onboarding", "value": "Included"},
+                    {"label": "Priority Access To Future Opportunities", "value": "Included"},
+                ],
+                "show_checks": True,
+            },
+
+            {"type": "heading", "content": "✦ Success Bonus Programme ✦"},
+            {
+                "type": "table",
+                "headers": ["Active Subscribers", "Bonus"],
+                "rows": [
+                    ["25+", "$1,500"],
+                    ["50+", "$3,500"],
+                    ["75+", "$6,000"],
+                    ["100+", "$10,000"],
+                ],
+            },
+
+            {"type": "heading", "content": "✦ No Joining Fees ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "There Are No",
+                    "items": ["Franchise Fees", "Licensing Fees", "Setup Fees", "Hidden Charges"],
+                },
+                "right": {
+                    "title": "There Is",
+                    "items": ["A shared revenue model", "Aligned incentives", "Network support", "A path to grow"],
+                },
+            },
+
+            {"type": "heading", "content": "✦ Why Join? ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "For Your Business",
+                    "items": ["Predictable seasonal income", "Recurring subscribers", "Reduced marketing pressure"],
+                },
+                "right": {
+                    "title": "For Your Future",
+                    "items": ["Professional systems", "Stronger business planning", "Complete business independence"],
+                },
+                "footer": "The opportunity to become a Founding Grower exists only once.",
+            },
+
+            {"type": "tagline", "content": "Local Flowers. Local Growers. Local Communities."},
+        ],
+    },
+
+    {
+        "id": "app-D",
+        "letter": "D",
+        "title": "Grower Readiness Checklist",
+        "subtitle": "A self-qualification list. Be honest with yourself.",
+        "blocks": [
+            {"type": "text", "content": "Before applying, please review the following checklist. The more boxes you can confidently tick, the stronger your application is likely to be."},
+
+            {"type": "heading", "content": "✦ Business Readiness ✦"},
+            {
+                "type": "checklist",
+                "headers": ["Statement", "I Confirm"],
+                "rows": [
+                    {"label": "I operate, or intend to operate, a flower-growing business.", "value": "Yes"},
+                    {"label": "I can consistently grow quality flowers suitable for Bloom Box deliveries.", "value": "Yes"},
+                    {"label": "I have sufficient growing space for my intended subscriber capacity.", "value": "Yes"},
+                    {"label": "I have access to transport for local deliveries.", "value": "Yes"},
+                    {"label": "I can commit time to fulfilling seasonal subscriptions.", "value": "Yes"},
+                    {"label": "I have a business bank account available for payments.", "value": "Yes"},
+                    {"label": "I have reliable internet and email access.", "value": "Yes"},
+                    {"label": "I am willing to follow Bloom Club quality and service standards.", "value": "Yes"},
+                    {"label": "I understand that I remain an independent business owner.", "value": "Yes"},
+                ],
+            },
+
+            {"type": "heading", "content": "✦ Ideal Founding Growers ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Who Value",
+                    "items": ["Quality over volume", "Local communities", "Customer relationships"],
+                },
+                "right": {
+                    "title": "Who Want",
+                    "items": ["Predictable seasonal income", "To grow alongside a network", "A long-term home for their farm"],
+                },
+            },
+            {"type": "tagline", "content": "If you answered YES to the majority, you may be a strong fit."},
+        ],
+    },
+
+    {
+        "id": "app-E",
+        "letter": "E",
+        "title": "Founding Grower Agreement — Plain English Summary",
+        "subtitle": "An information-only summary. The full agreement is signed in Stage 3.",
+        "blocks": [
+            {
+                "type": "callout",
+                "content": (
+                    "This document is a plain-English summary of the Founding Grower Agreement, provided for information only. "
+                    "All growers should read the full Founding Grower Agreement before signing."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ The Relationship ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Founding Growers participate in the Heritage Bloom Club as independent contractors. "
+                    "Participation does not create employment, partnership, joint venture or franchise ownership. "
+                    "Growers remain independent business owners responsible for their own farm operations, taxation, "
+                    "insurance, compliance and business decisions."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Who Provides What ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Heritage Provides",
+                    "items": [
+                        "Customer acquisition",
+                        "Marketing campaigns",
+                        "Subscriber management",
+                        "Website infrastructure",
+                        "Growers Portal access",
+                        "Payment processing",
+                        "Subscriber support",
+                        "Packaging systems",
+                        "Network development",
+                        "Technology improvements",
+                    ],
+                },
+                "right": {
+                    "title": "Growers Provide",
+                    "items": [
+                        "Growing flowers",
+                        "Harvesting and conditioning",
+                        "Bloom Box preparation",
+                        "Local deliveries",
+                        "Quality standards",
+                        "Professional customer service",
+                        "Accurate portal information",
+                        "Operational communication",
+                    ],
+                },
+                "footer": "Heritage focuses on systems. Growers focus on flowers.",
+            },
+
+            {"type": "heading", "content": "✦ Revenue Share ✦"},
+            {
+                "type": "table",
+                "headers": ["Period", "Grower", "Heritage"],
+                "rows": [
+                    ["Year One", "60%", "40%"],
+                    ["Year Two & Beyond", "70%", "30%"],
+                ],
+                "footer": "Provided the grower remains an active participant in good standing.",
+            },
+
+            {"type": "heading", "content": "✦ Success Bonus Programme ✦"},
+            {
+                "type": "table",
+                "headers": ["Active Subscribers", "Bonus"],
+                "rows": [
+                    ["25+", "$1,500"],
+                    ["50+", "$3,500"],
+                    ["75+", "$6,000"],
+                    ["100+", "$10,000"],
+                ],
+                "footer": "Bonus programmes may be reviewed periodically to ensure long-term sustainability.",
+            },
+
+            {"type": "heading", "content": "✦ Ownership ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Growers Retain",
+                    "items": [
+                        "Farm business",
+                        "Farm name",
+                        "Business branding",
+                        "Growing methods",
+                        "Equipment",
+                        "Infrastructure",
+                        "Intellectual property",
+                    ],
+                },
+                "right": {
+                    "title": "Heritage Retains",
+                    "items": [
+                        "Heritage Bloom Club brand",
+                        "Logos",
+                        "Marketing systems",
+                        "Website infrastructure",
+                        "Growers Portal",
+                        "Packaging systems",
+                        "Technology platforms",
+                    ],
+                },
+            },
+
+            {"type": "heading", "content": "✦ Customer Data ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Growers may access customer information where necessary to fulfil subscriptions and provide customer service. "
+                    "Customer information must remain confidential, be protected appropriately and only be used for authorised Bloom Club purposes. "
+                    "Customer trust is a shared responsibility."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Quality Expectations ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Growers agree to maintain Bloom Club standards, supply quality flowers, fulfil allocated subscriptions, "
+                    "deliver a positive customer experience and protect the reputation of the network. "
+                    "The objective is consistency, professionalism and customer satisfaction."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Service Interruptions ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Flower farming involves risks beyond anyone's control — weather events, crop failure, illness, "
+                    "equipment breakdowns or family emergencies. Where issues arise, growers are expected to notify Heritage "
+                    "as soon as possible so support and alternative arrangements can be explored."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Termination ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Participation may be ended by either party with reasonable notice. "
+                    "Heritage may suspend or terminate participation where serious breaches occur — including repeated non-fulfilment, "
+                    "serious quality concerns, misuse of brand assets, dishonest conduct or behaviour damaging customer trust. "
+                    "The objective is always improvement and support before enforcement."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Key Principle ✦"},
+            {
+                "type": "callout",
+                "content": (
+                    "The Heritage Bloom Club has been designed to strengthen independent flower farms, not replace them."
+                ),
+            },
+            {
+                "type": "text",
+                "content": (
+                    "Growers remain independent business owners while benefiting from professional systems, "
+                    "customer acquisition, technology and recurring subscription revenue."
+                ),
+            },
+            {"type": "tagline", "content": "Independent Farms. Shared Systems. Shared Success."},
+            {
+                "type": "text",
+                "content": "For full details, please refer to the complete Founding Grower Agreement provided in Stage 3.",
+            },
+        ],
+    },
+]
+
+
+def public_appendices():
+    return [{k: v for k, v in a.items()} for a in APPENDICES]
+
+
 def public_knowledge_check():
     """Strip correct_index from public payload."""
     return [
