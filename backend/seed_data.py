@@ -2869,9 +2869,395 @@ KEY_DOCUMENTS = [
             {"type": "tagline", "content": "Local Flowers. Local Growers. Local Communities."},
         ],
     },
-    {"id": "doc-key-06", "title": "Customer Service Standards", "category": "key", "description": "How we treat subscribers — written, spoken and in person.", "pages": 8},
-    {"id": "doc-key-07", "title": "Delivery & Logistics Guide", "category": "key", "description": "Cool chain, timing, drop-points and contingency planning.", "pages": 14},
-    {"id": "doc-key-08", "title": "Grower Portal User Guide", "category": "key", "description": "How to use Heritage HQ for confirmations, invoices and photos.", "pages": 18},
+    {
+        "id": "doc-key-06",
+        "title": "Customer Service Standards",
+        "category": "key",
+        "description": "How we treat subscribers — written, spoken and in person.",
+        "pages": 8,
+        "blocks": [
+            {"type": "text", "content": "Heritage Bloom Club · Version 1.0 · Founding Grower Edition. Flowers create joy. Customer service protects that joy. The Heritage Bloom Club is built on relationships. While flowers are at the centre of the experience, the way customers are treated will often determine whether they renew their subscription, recommend the Bloom Club or continue supporting local growers."},
+            {"type": "tagline", "content": "Deliver great flowers. Create great experiences. Build lasting relationships."},
+            {"type": "heading", "content": "✦ Our Customer Service Philosophy ✦"},
+            {"type": "checklist", "headers": ["Every Interaction Should Leave Customers Feeling", "Always"], "rows": [
+                {"label": "Appreciated", "value": "Yes"},
+                {"label": "Respected", "value": "Yes"},
+                {"label": "Informed", "value": "Yes"},
+                {"label": "Supported", "value": "Yes"},
+                {"label": "Valued", "value": "Yes"},
+            ], "footer": "Customers are not interruptions. Customers are the reason the Bloom Club exists."},
+            {"type": "heading", "content": "✦ Communication Standards ✦"},
+            {"type": "two_column",
+             "left": {"title": "Should Be", "items": ["Friendly", "Professional", "Helpful", "Clear", "Respectful"]},
+             "right": {"title": "Should Never Be", "items": ["Defensive", "Dismissive", "Argumentative", "Rude", "Confrontational"]},
+             "footer": "We communicate as people. Not corporations."},
+            {"type": "heading", "content": "✦ Response Time Expectations ✦"},
+            {"type": "checklist", "headers": ["Enquiry Type", "Response Within"], "show_checks": False, "rows": [
+                {"label": "General Enquiries", "value": "48 hours"},
+                {"label": "Delivery Questions", "value": "24 hours"},
+                {"label": "Urgent Delivery Issues", "value": "ASAP"},
+            ], "footer": "Where immediate answers are unavailable, customers should still receive acknowledgement. Good communication builds trust."},
+            {"type": "heading", "content": "✦ Customer Expectations ✦"},
+            {"type": "text", "content": "Subscribers should understand that flowers are seasonal, Bloom Boxes change throughout the season, contents may vary, deliveries are locally produced and Bloom Boxes arrive unarranged. Clear expectations reduce misunderstandings and improve customer satisfaction."},
+            {"type": "heading", "content": "✦ Handling Complaints ✦"},
+            {"type": "flow", "steps": [
+                "Listen — allow the customer to explain the concern",
+                "Acknowledge — thank them for bringing it forward",
+                "Investigate — review the facts objectively",
+                "Resolve — provide a fair and reasonable solution",
+                "Learn — identify opportunities for improvement",
+            ], "footer": "The objective is resolution. Not blame."},
+            {"type": "heading", "content": "✦ Common Customer Issues ✦"},
+            {"type": "two_column",
+             "left": {"title": "Delivery-Related", "items": ["Delivery concerns", "Damaged flowers", "Missing items"]},
+             "right": {"title": "Service-Related", "items": ["Quality concerns", "Subscription questions", "Communication misunderstandings"]},
+             "footer": "Most concerns can be resolved quickly through professional communication."},
+            {"type": "heading", "content": "✦ When Things Go Wrong ✦"},
+            {"type": "text", "content": "Occasionally problems will occur. Weather. Traffic. Equipment failure. Human error. Agriculture is not perfect. Customers generally understand this when communication is honest and proactive."},
+            {"type": "tagline", "content": "Silence creates frustration. Communication creates trust."},
+            {"type": "heading", "content": "✦ Building Customer Loyalty ✦"},
+            {"type": "callout", "content": "The most valuable subscriber is not the first-year subscriber. The most valuable subscriber is the subscriber who returns every year."},
+            {"type": "two_column",
+             "left": {"title": "Built Through", "items": ["Consistency", "Reliability", "Quality flowers"]},
+             "right": {"title": "Reinforced By", "items": ["Good communication", "Personal connection", "Authenticity"]},
+             "footer": "Every positive interaction increases the likelihood of renewal."},
+            {"type": "heading", "content": "✦ Grower Stories Matter ✦"},
+            {"type": "text", "content": "One of the greatest strengths of the Bloom Club is the connection between growers and customers. Customers enjoy learning who grows their flowers, where flowers come from, what's happening on the farm and what is blooming each season. Authenticity creates stronger customer relationships."},
+            {"type": "heading", "content": "✦ Social Media Interactions ✦"},
+            {"type": "text", "content": "When interacting publicly, remain professional, respectful, helpful and represent the Bloom Club positively. Avoid public arguments or negative exchanges. If an issue becomes complex, move the conversation into private communication."},
+            {"type": "heading", "content": "✦ The Customer Experience Test ✦"},
+            {"type": "callout", "content": "Would I feel respected receiving this message? Would this build trust? Would this strengthen the relationship?"},
+            {"type": "text", "content": "If the answer is yes, proceed."},
+            {"type": "heading", "content": "✦ Our Standard ✦"},
+            {"type": "tagline", "content": "Kindness. Professionalism. Reliability."},
+            {"type": "text", "content": "The Bloom Club is not simply delivering flowers. We are creating experiences that customers look forward to season after season."},
+            {"type": "tagline", "content": "Great flowers create happy customers. Great service creates loyal customers."},
+            {"type": "tagline", "content": "Local Flowers. Local Growers. Local Communities."},
+        ],
+    },
+    # ^ Customer Service Standards placeholder replaced below
+    {
+        "id": "doc-key-07",
+        "title": "Delivery & Logistics Guide",
+        "category": "key",
+        "description": "Cool chain, timing, drop-points and contingency planning.",
+        "pages": 14,
+        "blocks": [
+            {
+                "type": "text",
+                "content": (
+                    "Heritage Bloom Club · Version 1.0 · Founding Grower Edition. "
+                    "The delivery experience is where all of the work comes together. "
+                    "Months of planning, growing, harvesting and preparation culminate in a single moment: "
+                    "the customer opening their Bloom Box. "
+                    "This guide establishes the delivery and logistics standards designed to protect flower quality, "
+                    "create consistent customer experiences and support grower profitability."
+                ),
+            },
+            {"type": "tagline", "content": "Fresh flowers. Reliable delivery. Happy subscribers."},
+
+            {"type": "heading", "content": "✦ Our Delivery Philosophy ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "The Heritage Bloom Club operates on a local-first delivery model. "
+                    "Where possible, flowers are grown locally, packed locally and delivered locally. "
+                    "The shorter the journey between farm and vase, the better the customer experience. "
+                    "Freshness is one of our greatest advantages."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ The Five-Stage Delivery Process ✦"},
+            {
+                "type": "flow",
+                "steps": [
+                    "Harvest",
+                    "Conditioning",
+                    "Packing",
+                    "Delivery",
+                    "Customer Experience",
+                ],
+                "footer": "Every stage contributes to flower quality. Skipping steps creates problems. Consistency creates trust.",
+            },
+
+            {"type": "heading", "content": "✦ Stage 1 · Harvesting ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Always",
+                    "items": [
+                        "Appropriate maturity stage",
+                        "Suitable weather conditions",
+                        "Clean equipment",
+                        "Care to minimise damage",
+                    ],
+                },
+                "right": {
+                    "title": "Where Possible",
+                    "items": [
+                        "Harvest during cooler periods",
+                        "Avoid extreme heat",
+                        "Protect from direct sunlight",
+                    ],
+                },
+            },
+
+            {"type": "heading", "content": "✦ Stage 2 · Conditioning ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Conditioning Steps",
+                    "items": ["Hydration", "Cleaning", "Appropriate storage", "Preparation for transport"],
+                },
+                "right": {
+                    "title": "Conditioning Improves",
+                    "items": ["Vase life", "Appearance", "Customer satisfaction"],
+                },
+                "footer": "Good deliveries begin with good conditioning.",
+            },
+
+            {"type": "heading", "content": "✦ Stage 3 · Packing ✦"},
+            {
+                "type": "checklist",
+                "headers": ["Every Bloom Box Should", "Required"],
+                "rows": [
+                    {"label": "Protect flowers", "value": "Yes"},
+                    {"label": "Prevent movement", "value": "Yes"},
+                    {"label": "Minimise damage", "value": "Yes"},
+                    {"label": "Present beautifully", "value": "Yes"},
+                    {"label": "Be easy to unpack", "value": "Yes"},
+                ],
+                "footer": "Before sealing: complete the Quality Checklist, review stem counts, confirm presentation standards.",
+            },
+
+            {"type": "heading", "content": "✦ Stage 4 · Delivery ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Deliveries Should Be",
+                    "items": ["Reliable", "Professional", "Timely", "Consistent"],
+                },
+                "right": {
+                    "title": "Subscribers Value",
+                    "items": ["Predictability", "Communication", "Care", "Confidence their box will arrive"],
+                },
+            },
+
+            {"type": "heading", "content": "✦ Delivery Windows ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Growers may establish delivery schedules that suit their business — Tuesday, Wednesday, Thursday or Friday deliveries. "
+                    "Consistency is more important than speed. Subscribers value reliability."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Local Delivery Areas & Rural Deliveries ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Growers Determine",
+                    "items": [
+                        "Delivery radius",
+                        "Delivery days",
+                        "Service areas",
+                        "Delivery capacity",
+                    ],
+                },
+                "right": {
+                    "title": "Rural Considerations",
+                    "items": [
+                        "Travel time",
+                        "Fuel costs",
+                        "Road conditions",
+                        "Delivery efficiency",
+                        "Optional rural delivery fees",
+                    ],
+                },
+                "footer": "The goal is sustainability. Not overextension. Delivery should remain profitable.",
+            },
+
+            {"type": "heading", "content": "✦ Safe Drop Locations ✦"},
+            {
+                "type": "two_column",
+                "left": {
+                    "title": "Good Drop Points",
+                    "items": [
+                        "Safe and secure",
+                        "Sheltered from weather",
+                        "Covered porch",
+                        "Front entrance / designated drop",
+                    ],
+                },
+                "right": {
+                    "title": "Avoid",
+                    "items": [
+                        "Direct sun",
+                        "Heavy rain",
+                        "Strong wind",
+                        "Livestock or pets",
+                    ],
+                },
+            },
+
+            {"type": "heading", "content": "✦ Delivery Confirmation ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Where practical, growers are encouraged to photograph deliveries, mark deliveries complete and update portal records. "
+                    "This provides accountability, delivery verification and customer confidence."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ Missed Deliveries ✦"},
+            {
+                "type": "flow",
+                "steps": [
+                    "Attempt contact",
+                    "Document the issue",
+                    "Notify Heritage if required",
+                    "Arrange a practical solution",
+                ],
+                "footer": "The objective is resolution. Not blame.",
+            },
+
+            {"type": "heading", "content": "✦ Weather Events & Emergencies ✦"},
+            {
+                "type": "text",
+                "content": (
+                    "Flower farming is weather dependent. Extreme weather may occasionally impact harvesting, flower quality, "
+                    "road access or deliveries. Other examples: vehicle breakdowns, illness, crop loss, family emergencies. "
+                    "Where disruptions occur, communicate early, honestly and clearly. "
+                    "Notify Heritage as soon as possible so support and alternative arrangements can be explored."
+                ),
+            },
+            {"type": "tagline", "content": "Customers are generally understanding when informed promptly."},
+
+            {"type": "heading", "content": "✦ The Subscriber Experience ✦"},
+            {
+                "type": "callout",
+                "content": "A Bloom Box should never feel like a parcel. It should feel like an experience.",
+            },
+            {
+                "type": "text",
+                "content": (
+                    "The customer should feel excited, valued, connected. "
+                    "Every delivery should reinforce the value of their membership."
+                ),
+            },
+
+            {"type": "heading", "content": "✦ The Delivery Test ✦"},
+            {
+                "type": "callout",
+                "content": (
+                    "Would I be happy to receive this? "
+                    "Will these flowers arrive in excellent condition? "
+                    "Does this delivery represent my farm professionally?"
+                ),
+            },
+            {"type": "text", "content": "If the answer is yes, proceed."},
+
+            {"type": "heading", "content": "✦ Our Standard ✦"},
+            {"type": "tagline", "content": "Fresh Flowers. Professional Deliveries. Exceptional Experiences."},
+            {
+                "type": "text",
+                "content": (
+                    "Every Bloom Box represents the grower, the Bloom Club and the future of local flower farming. "
+                    "From field to front door, quality matters."
+                ),
+            },
+            {"type": "tagline", "content": "Local Flowers. Local Growers. Local Communities."},
+        ],
+    },
+    {
+        "id": "doc-key-08",
+        "title": "Grower Portal User Guide",
+        "category": "key",
+        "description": "How to use Heritage HQ for confirmations, invoices and photos.",
+        "pages": 18,
+        "blocks": [
+            {"type": "text", "content": "Heritage Bloom Club · Version 1.0 · Founding Grower Edition. The Grower Portal is the operational hub of the Heritage Bloom Club. It has been designed to simplify administration, improve visibility, automate repetitive tasks and provide growers with complete control over their Bloom Club operations. This guide explains the core functions available within the Grower Portal."},
+            {"type": "tagline", "content": "Less administration. Better information. More flowers."},
+
+            {"type": "heading", "content": "✦ Portal Overview ✦"},
+            {"type": "two_column",
+             "left": {"title": "Daily Tools", "items": ["Dashboard", "Subscriber Management", "Delivery Management", "Messages"]},
+             "right": {"title": "Business Tools", "items": ["Capacity Settings", "Service Areas", "Revenue & Payments", "Reports", "Profile", "Support Centre"]},
+             "footer": "All key Bloom Club activities are managed from a single location."},
+
+            {"type": "heading", "content": "✦ Dashboard ✦"},
+            {"type": "text", "content": "The Dashboard provides a live overview of your Bloom Club operation. Widgets include: Active Subscribers, Bloom Boxes Scheduled, Upcoming Deliveries, Revenue Forecast, Current Capacity, Subscriber Growth, Notifications and Recent Activity. The Dashboard should be your starting point each time you log in."},
+
+            {"type": "heading", "content": "✦ Subscriber Management ✦"},
+            {"type": "two_column",
+             "left": {"title": "Each Subscriber Record", "items": ["Name", "Address", "Subscription Type", "Delivery Frequency", "Contact Details", "Notes"]},
+             "right": {"title": "Possible Statuses", "items": ["Active", "Paused", "Pending", "Cancelled", "Completed Season"]},
+             "footer": "Subscriber information updates automatically as customers make changes."},
+
+            {"type": "heading", "content": "✦ Delivery Manager ✦"},
+            {"type": "two_column",
+             "left": {"title": "Features", "items": ["Delivery Calendar", "Delivery Routes", "Subscriber Lists", "Delivery Notes"]},
+             "right": {"title": "Delivery Statuses", "items": ["Scheduled", "Packed", "Out For Delivery", "Delivered", "Delivery Issue"]},
+             "footer": "This area becomes your primary delivery workspace during the season."},
+
+            {"type": "heading", "content": "✦ Capacity & Service Area Settings ✦"},
+            {"type": "two_column",
+             "left": {"title": "Capacity Manager", "items": ["Set subscriber limits", "Adjust seasonal capacity", "Pause intake", "Open additional spaces", "Manage waiting lists"]},
+             "right": {"title": "Service Areas", "items": ["Delivery radius", "Delivery zones", "Rural delivery areas", "Local delivery areas", "Delivery fees"]},
+             "footer": "When capacity is reached, new subscribers are automatically redirected elsewhere within the network."},
+
+            {"type": "heading", "content": "✦ Revenue, Payments & Automated Invoicing ✦"},
+            {"type": "text", "content": "The Payments Dashboard provides complete financial visibility — revenue forecast, upcoming payments, historical payments, active subscriber revenue, seasonal summary and bonus tracking. The portal automatically generates invoices from your business to Heritage Bloom Club, including subscription revenue, payment period, subscriber allocation summary and revenue share breakdown. This removes the need for manual invoicing."},
+
+            {"type": "heading", "content": "✦ Founding Grower Bonus Tracker ✦"},
+            {"type": "table", "headers": ["Active Subscribers", "Bonus"], "rows": [
+                ["25+", "$1,500"],
+                ["50+", "$3,500"],
+                ["75+", "$6,000"],
+                ["100+", "$10,000"],
+            ], "footer": "Growers can monitor progress toward seasonal bonuses throughout the season."},
+
+            {"type": "heading", "content": "✦ Reporting Centre ✦"},
+            {"type": "two_column",
+             "left": {"title": "Operational", "items": ["Subscriber Growth", "Delivery Volumes", "Retention Rates"]},
+             "right": {"title": "Financial", "items": ["Revenue Trends", "Seasonal Performance", "Historical Comparisons"]},
+             "footer": "These reports support better planning and decision making."},
+
+            {"type": "heading", "content": "✦ Profile Management ✦"},
+            {"type": "text", "content": "Each grower receives a public Bloom Club profile. Editable information includes farm story, grower biography, farm photos, growing philosophy, contact information, delivery areas and seasonal updates. Customers increasingly want to know who grows their flowers. Your profile helps build that connection."},
+
+            {"type": "heading", "content": "✦ Messages, Support & Document Library ✦"},
+            {"type": "two_column",
+             "left": {"title": "Message Centre", "items": ["System Notifications", "Delivery Updates", "Subscriber Alerts", "Operational Updates"]},
+             "right": {"title": "Support Centre", "items": ["Technical Support", "Operational Support", "Billing Support", "Training Resources", "FAQ Database"]},
+             "footer": "Support requests can be submitted directly through the portal."},
+            {"type": "text", "content": "The Document Library contains the Founding Grower Charter, Grower Handbook, Brand Standards Guide, Bloom Box Standards, Quality Assurance Guide, Delivery Guide, Customer Service Standards and all agreements and policies — your central resource hub."},
+
+            {"type": "heading", "content": "✦ Seasonal Notifications & Mobile Access ✦"},
+            {"type": "two_column",
+             "left": {"title": "Automated Alerts For", "items": ["Upcoming deliveries", "Payment dates", "Capacity changes", "Subscriber updates", "Renewal periods"]},
+             "right": {"title": "Works On", "items": ["Phones", "Tablets", "Desktop computers"]},
+             "footer": "The platform should travel with the grower. Not the other way around."},
+
+            {"type": "heading", "content": "✦ Best Practice ✦"},
+            {"type": "checklist", "headers": ["Habit", "Frequency"], "show_checks": False, "rows": [
+                {"label": "Check the dashboard", "value": "Daily"},
+                {"label": "Review deliveries", "value": "Weekly"},
+                {"label": "Update capacity", "value": "Regularly"},
+                {"label": "Monitor payments", "value": "Each cycle"},
+                {"label": "Keep profile current", "value": "Seasonally"},
+                {"label": "Respond to notifications", "value": "Promptly"},
+            ], "footer": "Small habits create smoother seasons."},
+
+            {"type": "heading", "content": "✦ The Purpose Of The Portal ✦"},
+            {"type": "callout", "content": "The Grower Portal exists for one reason: to give growers better tools. It is not designed to replace the grower. It is designed to support the grower."},
+            {"type": "tagline", "content": "Less Administration. More Visibility. Better Businesses."},
+
+            {"type": "heading", "content": "✦ Guiding Principle ✦"},
+            {"type": "text", "content": "Technology should support flower farmers. Not overwhelm them. The Grower Portal exists to make running a flower farm easier, more profitable and more predictable."},
+            {"type": "tagline", "content": "Local Flowers. Local Growers. Local Communities."},
+        ],
+    },
     {"id": "doc-key-09", "title": "Frequently Asked Questions", "category": "key", "description": "The questions every grower asks before signing on.", "pages": 6},
 ]
 
@@ -2885,7 +3271,99 @@ FINANCIAL_DOCUMENTS = [
 ]
 
 LEGAL_DOCUMENTS = [
-    {"id": "doc-leg-01", "title": "Independent Contractor Agreement", "category": "legal", "description": "Read-only. To be signed in Stage 3.", "pages": 12},
+    {
+        "id": "doc-leg-01",
+        "title": "Founding Grower Agreement",
+        "category": "legal",
+        "description": "The master independent contractor agreement. Read-only. Signed in Stage 3.",
+        "pages": 12,
+        "blocks": [
+            {"type": "text", "content": "Heritage Bloom Club · Version 1.0 · 2026 / 2027 Founding Grower Intake."},
+            {"type": "callout", "content": "This Founding Grower Agreement outlines the relationship between Heritage Dahlias NZ Limited trading as Heritage Bloom Club (\"Heritage\") and the participating flower grower (\"Grower\"). The purpose of this agreement is to establish a clear framework for participation within the Heritage Bloom Club network while preserving the independence of each grower's business."},
+            {"type": "text", "content": "This document should be read in conjunction with the Information Memorandum, Founding Grower Charter, Grower Handbook, Operational Standards and Brand Standards Guide."},
+
+            {"type": "heading", "content": "✦ 1. Parties ✦"},
+            {"type": "text", "content": "This Agreement is entered into between Heritage Dahlias NZ Limited (\"Heritage\") and the Approved Founding Grower (\"Grower\") upon acceptance into the Heritage Bloom Club."},
+
+            {"type": "heading", "content": "✦ 2. Purpose ✦"},
+            {"type": "text", "content": "The purpose of this Agreement is to define participation within the Bloom Club, establish responsibilities, outline payment arrangements, protect both parties, maintain quality standards and support long-term growth. The Bloom Club exists to connect local flower growers with local subscribers through seasonal flower memberships."},
+
+            {"type": "heading", "content": "✦ 3. Independent Contractor Status ✦"},
+            {"type": "text", "content": "The Grower participates as an independent contractor. Nothing within this Agreement creates employment, partnership, joint venture, franchise ownership or agency relationship."},
+            {"type": "two_column",
+             "left": {"title": "Grower Retains Responsibility For", "items": ["Tax obligations", "GST obligations", "ACC obligations", "Insurance"]},
+             "right": {"title": "And Also For", "items": ["Regulatory compliance", "Business operations", "All farm-level decisions"]}},
+
+            {"type": "heading", "content": "✦ 4 & 5. Responsibilities ✦"},
+            {"type": "two_column",
+             "left": {"title": "Grower Agrees To", "items": ["Supply quality flowers", "Fulfil allocated subscriptions", "Maintain Bloom Club standards", "Operate professionally", "Protect customer information", "Communicate operational issues promptly", "Maintain accurate profile information", "Deliver Bloom Boxes as agreed"]},
+             "right": {"title": "Heritage Will Provide", "items": ["Subscriber acquisition", "Website management", "Grower Portal access", "Customer support systems", "Subscription management", "Payment processing", "Marketing support", "Network development", "Platform improvements"]}},
+
+            {"type": "heading", "content": "✦ 6. Founding Grower Status ✦"},
+            {"type": "text", "content": "The Grower is accepted as a Founding Grower during the launch phase of the Heritage Bloom Club. Founding Grower status may provide access to enhanced revenue share, bonus programmes, priority opportunities, future incentives and recognition within the network. Founding Grower benefits remain subject to ongoing participation and compliance with Bloom Club standards."},
+
+            {"type": "heading", "content": "✦ 7. Revenue Share ✦"},
+            {"type": "table", "headers": ["Period", "Grower", "Heritage"], "rows": [
+                ["Year One", "60%", "40%"],
+                ["Year Two and Beyond", "70%", "30%"],
+            ], "footer": "Applicable to active Founding Growers in good standing. Revenue share calculations are based on subscription revenue received by Heritage."},
+
+            {"type": "heading", "content": "✦ 8. Payment Terms ✦"},
+            {"type": "text", "content": "Payments are processed fortnightly in advance, based on active subscriber allocations, upcoming fulfilment periods and the revenue share structure. Invoices are generated automatically through the Grower Portal. Payments will be made to the bank account nominated by the Grower."},
+
+            {"type": "heading", "content": "✦ 9. Success Bonus Programme ✦"},
+            {"type": "table", "headers": ["Active Subscribers", "Bonus"], "rows": [
+                ["25+", "$1,500"],
+                ["50+", "$3,500"],
+                ["75+", "$6,000"],
+                ["100+", "$10,000"],
+            ], "footer": "Heritage reserves the right to review future bonus structures as the network evolves."},
+
+            {"type": "heading", "content": "✦ 10. Customer Data ✦"},
+            {"type": "text", "content": "Customer information remains confidential. The Grower agrees to protect customer information, use it only for authorised purposes, comply with applicable privacy requirements and avoid unauthorised sharing of subscriber information. Customer trust is fundamental to the Bloom Club model."},
+
+            {"type": "heading", "content": "✦ 11. Brand Use ✦"},
+            {"type": "text", "content": "The Grower may use approved Bloom Club branding while actively participating in the network. Brand assets remain the property of Heritage. The Grower agrees to follow Brand Standards, use approved materials, avoid unauthorised modifications and protect the reputation of the Bloom Club."},
+
+            {"type": "heading", "content": "✦ 12. Quality Standards ✦"},
+            {"type": "text", "content": "The Grower agrees to comply with Bloom Box Standards, Quality Assurance Standards, Customer Service Standards and Delivery Standards. Failure to maintain standards may result in corrective action. The objective is improvement and consistency."},
+
+            {"type": "heading", "content": "✦ 13. Service Interruptions ✦"},
+            {"type": "text", "content": "The Grower acknowledges that flower farming involves circumstances beyond reasonable control — weather events, crop failures, illness, vehicle breakdowns, family emergencies. Where practical, Heritage should be notified as soon as possible. Both parties will work cooperatively to minimise subscriber disruption."},
+
+            {"type": "heading", "content": "✦ 14. Intellectual Property ✦"},
+            {"type": "two_column",
+             "left": {"title": "Grower Retains", "items": ["Farm name", "Farm brand", "Production methods", "Business assets", "Existing intellectual property"]},
+             "right": {"title": "Heritage Retains", "items": ["Heritage Bloom Club branding", "Website systems", "Portal technology", "Marketing assets", "Operational resources"]}},
+
+            {"type": "heading", "content": "✦ 15 & 16. Term & Termination ✦"},
+            {"type": "text", "content": "This Agreement remains active while the Grower participates in the Bloom Club and both parties continue operating under the agreement. The agreement may be reviewed periodically as the network develops. Either party may terminate participation with reasonable notice. Heritage may suspend or terminate participation where serious concerns arise — repeated non-fulfilment, serious quality issues, misuse of brand assets, fraudulent conduct or actions causing reputational harm. Where practical, concerns will be addressed through discussion and corrective action before termination is considered."},
+
+            {"type": "heading", "content": "✦ 17. Continuous Improvement ✦"},
+            {"type": "text", "content": "The Heritage Bloom Club is intended to evolve. The Grower acknowledges that systems may improve, processes may change, technology may develop and new opportunities may emerge. Heritage will endeavour to communicate significant changes appropriately."},
+
+            {"type": "heading", "content": "✦ 18. Guiding Principles ✦"},
+            {"type": "values", "items": [
+                {"name": "Respect", "description": "For growers, customers and communities."},
+                {"name": "Quality", "description": "Flowers people genuinely love."},
+                {"name": "Transparency", "description": "Honest, clear communication."},
+                {"name": "Collaboration", "description": "Supporting one another."},
+                {"name": "Sustainability", "description": "Built to thrive long term."},
+                {"name": "Community", "description": "The foundation of the network."},
+            ]},
+
+            {"type": "heading", "content": "✦ 19. Acceptance ✦"},
+            {"type": "text", "content": "By signing this Agreement (in Stage 3), the Grower confirms that they have read this Agreement, understand the Bloom Club model, accept the participation requirements, agree to operate in accordance with Bloom Club standards and wish to participate as a Founding Grower."},
+
+            {"type": "heading", "content": "✦ Signature Block ✦"},
+            {"type": "two_column",
+             "left": {"title": "Grower", "items": ["Name", "Business Name", "Signature", "Date"]},
+             "right": {"title": "Heritage Bloom Club", "items": ["Kayla Roche", "Founder & Managing Director", "Heritage Dahlias NZ Limited", "Signature & Date"]},
+             "footer": "Signature block displayed for reference only. Digital signing occurs in Stage 3 of the onboarding portal."},
+
+            {"type": "tagline", "content": "Local Flowers. Local Growers. Local Communities."},
+        ],
+    },
     {"id": "doc-leg-02", "title": "Terms & Conditions", "category": "legal", "description": "Read-only. To be signed in Stage 3.", "pages": 9},
     {"id": "doc-leg-03", "title": "Privacy Policy", "category": "legal", "description": "How Heritage handles subscriber and grower data.", "pages": 6},
     {"id": "doc-leg-04", "title": "Data Collection Policy", "category": "legal", "description": "What data we collect through Heritage HQ.", "pages": 5},
