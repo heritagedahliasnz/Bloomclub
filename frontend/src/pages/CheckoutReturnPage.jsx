@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import api, { formatApiError } from "@/lib/api";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
+import { StatusIcon } from "@/components/StatusIcon";
 import { Check, AlertCircle, Loader2, Flower2 } from "lucide-react";
 
 const POLL_INTERVAL_MS = 2200;
@@ -143,10 +144,16 @@ function PaidView({ state, sessionId, navigate }) {
   };
 
   const sub = state.subscription || {};
+  const tierIconKey = sub.plan_size ? `subscription.${sub.plan_size}` : null;
   return (
     <div data-testid="checkout-paid">
       <div className="text-center mb-10">
-        <Check className="mx-auto mb-4 text-[var(--bloom-brand)]" strokeWidth={1.5} size={42} />
+        <StatusIcon
+          name="badge.founding_member"
+          size={96}
+          className="mx-auto mb-4"
+          fallback={<Check className="mx-auto mb-4 text-[var(--bloom-brand)]" strokeWidth={1.5} size={42} />}
+        />
         <h1 className="font-serif text-5xl mb-3">Welcome to The Bloom Club.</h1>
         <p className="font-serif italic text-xl text-[var(--bloom-ink-soft)]">
           Payment confirmed. We've sent a receipt to <strong className="not-italic">{state.accountEmail}</strong>.
@@ -161,7 +168,11 @@ function PaidView({ state, sessionId, navigate }) {
             <div className="font-serif italic text-[var(--bloom-ink-soft)]">{sub.duration_label} · {sub.delivery_count} {sub.delivery_count === 1 ? "delivery" : "deliveries"}</div>
             <div className="font-serif italic text-sm text-[var(--bloom-ink-muted)] mt-2">Season: {sub.season_name}</div>
           </div>
-          <Flower2 className="text-[var(--bloom-accent)]" strokeWidth={1.2} size={48} />
+          {tierIconKey ? (
+            <StatusIcon name={tierIconKey} size={64} fallback={<Flower2 className="text-[var(--bloom-accent)]" strokeWidth={1.2} size={48} />} />
+          ) : (
+            <Flower2 className="text-[var(--bloom-accent)]" strokeWidth={1.2} size={48} />
+          )}
         </div>
         {sub.balance_due > 0 && (
           <div className="mt-4 pt-4 border-t border-[var(--bloom-border)] font-serif italic text-sm text-[var(--bloom-ink-soft)]">

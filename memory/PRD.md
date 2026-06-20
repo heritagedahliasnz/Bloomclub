@@ -80,6 +80,13 @@ HomePage, How It Works, Subscribe, Meet the Growers, Territory Map, Become a Gro
 
 ## Code-quality housekeeping (21 Jun 2026)
 - 🔴 Security: hardcoded admin credentials in 6 test files moved to env vars (`TEST_ADMIN_EMAIL`, `TEST_ADMIN_PASSWORD`, `TEST_CLUB_ADMIN_EMAIL`, `TEST_CLUB_ADMIN_PASSWORD`). Helpers in `/app/backend/tests/_helpers.py`. Dev defaults kept for local convenience.
+
+## Bloom Club Icon Library imported (21 Jun 2026)
+- 33 stained-glass icons imported into Media Library from 5 Cropasaurus ZIPs
+- Categorised: 5 subscriber_rewards (tier + payment badges), 3 status_lifecycle (delivery), 5 portal_badges (recognition), 11 portal_navigation (subscriber/account), 9 utility_core (library)
+- WebP conversion + 192px resize = 5.67MB -> 0.44MB total payload (7x reduction)
+- Wired into `/subscribe` wizard (Size + Payment steps), CheckoutReturn welcome, SubscriberPage sidebar + dashboard hero + sticker grid + deliveries table + welcome toast
+- StatusIcon component falls back to Lucide icons cleanly if registry hasn't loaded yet
 - 🟡 Empty catch blocks (AuthContext.jsx, ChapterReader.jsx, ApplicationWizard.jsx) now log to console.warn with context.
 - 🟡 Array index keys replaced with stable composites in dynamic lists (SubscriberPage, GrowersPage, ConsoleGrowers, KnowledgeCheck).
 - 🟡 Nested ternaries replaced with status->colour lookup maps in SubscriberPage SubStatusPill and ConsoleSubscriptions StatusPill.

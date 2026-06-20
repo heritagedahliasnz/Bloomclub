@@ -4,18 +4,19 @@ import api, { formatApiError } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
+import { StatusIcon } from "@/components/StatusIcon";
 import {
   Flower2, Truck, User, Receipt, Settings, LogOut, ChevronRight,
   Pause, Play, X, AlertCircle, Check, Loader2, CreditCard, Sprout,
 } from "lucide-react";
 
 const SECTIONS = [
-  { id: "dashboard", label: "Dashboard", icon: Flower2, sticker: "subscriber.dashboard" },
-  { id: "subscription", label: "My Subscription", icon: Sprout, sticker: "subscriber.subscription" },
-  { id: "deliveries", label: "My Deliveries", icon: Truck, sticker: "subscriber.deliveries" },
-  { id: "grower", label: "My Grower", icon: User, sticker: "subscriber.grower" },
-  { id: "billing", label: "Billing & Payments", icon: Receipt, sticker: "subscriber.billing" },
-  { id: "account", label: "My Account", icon: Settings, sticker: "subscriber.account" },
+  { id: "dashboard", label: "Dashboard", icon: Flower2, iconKey: "account.subscriptions" },
+  { id: "subscription", label: "My Subscription", icon: Sprout, iconKey: "account.subscriptions" },
+  { id: "deliveries", label: "My Deliveries", icon: Truck, iconKey: "delivery.scheduled" },
+  { id: "grower", label: "My Grower", icon: User, iconKey: "account.profile" },
+  { id: "billing", label: "Billing & Payments", icon: Receipt, iconKey: "account.payment" },
+  { id: "account", label: "My Account", icon: Settings, iconKey: "account.preferences" },
 ];
 
 export default function SubscriberPage() {
@@ -84,7 +85,11 @@ export default function SubscriberPage() {
                   data-testid={`subscriber-tab-${s.id}`}
                 >
                   <span className="flex items-center gap-3">
-                    <Icon size={16} strokeWidth={1.5} />
+                    <StatusIcon
+                      name={s.iconKey}
+                      size={20}
+                      fallback={<Icon size={16} strokeWidth={1.5} />}
+                    />
                     <span className="font-serif text-base">{s.label}</span>
                   </span>
                   {isActive && <ChevronRight size={14} />}
@@ -155,7 +160,11 @@ export default function SubscriberPage() {
       {showWelcome && (
         <div className="fixed top-24 right-6 z-50 bloom-card p-4 max-w-sm shadow-xl animate-in fade-in slide-in-from-right" data-testid="welcome-toast">
           <div className="flex items-start gap-3">
-            <Flower2 className="text-[var(--bloom-brand)] flex-shrink-0" strokeWidth={1.5} size={20} />
+            <StatusIcon
+              name="badge.founding_member"
+              size={48}
+              fallback={<Flower2 className="text-[var(--bloom-brand)] flex-shrink-0" strokeWidth={1.5} size={20} />}
+            />
             <div>
               <div className="font-serif text-base">Welcome to the club!</div>
               <div className="font-serif italic text-sm text-[var(--bloom-ink-soft)]">We're so glad you're here.</div>
@@ -186,13 +195,21 @@ function DashboardPanel({ dashboard, setActive }) {
       {/* Hero card */}
       <div className="bloom-card p-6 md:p-8 mb-6">
         <div className="flex items-start justify-between gap-4 flex-wrap">
-          <div>
-            <div className="text-[10px] tracking-[0.25em] uppercase text-[var(--bloom-ink-muted)] mb-1">Your subscription</div>
-            <div className="font-serif text-3xl capitalize">{sub.plan_name}</div>
-            <div className="font-serif italic text-[var(--bloom-ink-soft)] mt-1">
-              {sub.duration_label} · {sub.delivery_count} {sub.delivery_count === 1 ? "delivery" : "deliveries"}
+          <div className="flex items-start gap-5">
+            <StatusIcon
+              name={`subscription.${sub.plan_size}`}
+              size={88}
+              fallback={null}
+              className="flex-shrink-0"
+            />
+            <div>
+              <div className="text-[10px] tracking-[0.25em] uppercase text-[var(--bloom-ink-muted)] mb-1">Your subscription</div>
+              <div className="font-serif text-3xl capitalize">{sub.plan_name}</div>
+              <div className="font-serif italic text-[var(--bloom-ink-soft)] mt-1">
+                {sub.duration_label} · {sub.delivery_count} {sub.delivery_count === 1 ? "delivery" : "deliveries"}
+              </div>
+              <div className="font-serif italic text-sm text-[var(--bloom-ink-muted)] mt-2">{sub.season_name}</div>
             </div>
-            <div className="font-serif italic text-sm text-[var(--bloom-ink-muted)] mt-2">{sub.season_name}</div>
           </div>
           <SubStatusPill status={sub.status} />
         </div>
@@ -222,7 +239,12 @@ function DashboardPanel({ dashboard, setActive }) {
               style={{ borderRadius: 8 }}
               data-testid={`sticker-${s.id}`}
             >
-              <Icon size={28} strokeWidth={1.2} className="text-[var(--bloom-accent)] mb-3" />
+              <StatusIcon
+                name={s.iconKey}
+                size={56}
+                className="mb-3"
+                fallback={<Icon size={28} strokeWidth={1.2} className="text-[var(--bloom-accent)] mb-3" />}
+              />
               <div className="font-serif text-xl">{s.label}</div>
               <div className="font-serif italic text-xs text-[var(--bloom-ink-muted)] mt-1">
                 {s.id === "subscription" && "Plan, pause, cancel"}
@@ -344,18 +366,24 @@ function DeliveriesPanel({ dashboard }) {
             {deliveries.length === 0 && (
               <tr><td colSpan={4} className="px-4 py-10 text-center font-serif italic text-[var(--bloom-ink-muted)]">No deliveries scheduled yet.</td></tr>
             )}
-            {deliveries.map((d, i) => (
-              <tr key={`${d.date}-${i}`} className="border-b border-[var(--bloom-border)]/40">
-                <td className="px-4 py-3 font-serif">{i + 1}</td>
-                <td className="px-4 py-3 font-serif">{d.date}</td>
-                <td className="px-4 py-3">
-                  <span className="inline-flex px-2.5 py-1 text-[9px] tracking-[0.2em] uppercase bg-[var(--bloom-surface)] text-[var(--bloom-ink-soft)]" style={{ borderRadius: 999 }}>
-                    {d.status}
-                  </span>
-                </td>
-                <td className="px-4 py-3 font-serif italic text-[var(--bloom-ink-soft)] text-sm">{d.notes}</td>
-              </tr>
-            ))}
+            {deliveries.map((d, i) => {
+              const iconKey = i === 0 ? "delivery.scheduled" : "delivery.scheduled";
+              return (
+                <tr key={`${d.date}-${i}`} className="border-b border-[var(--bloom-border)]/40">
+                  <td className="px-4 py-3 font-serif">{i + 1}</td>
+                  <td className="px-4 py-3 font-serif">{d.date}</td>
+                  <td className="px-4 py-3">
+                    <span className="inline-flex items-center gap-2">
+                      <StatusIcon name={iconKey} size={20} fallback={null} />
+                      <span className="inline-flex px-2.5 py-1 text-[9px] tracking-[0.2em] uppercase bg-[var(--bloom-surface)] text-[var(--bloom-ink-soft)]" style={{ borderRadius: 999 }}>
+                        {d.status}
+                      </span>
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 font-serif italic text-[var(--bloom-ink-soft)] text-sm">{d.notes}</td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

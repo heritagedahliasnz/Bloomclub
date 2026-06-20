@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import api, { formatApiError } from "@/lib/api";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
+import { StatusIcon } from "@/components/StatusIcon";
 import { Check, AlertCircle, ArrowLeft, ArrowRight, Flower2, Calendar, CreditCard } from "lucide-react";
 
 const SIZE_DESCRIPTIONS = {
@@ -313,9 +314,9 @@ function StepSize({ size, setSize }) {
       <p className="font-serif italic text-[var(--bloom-ink-soft)] mb-8">Three bouquet sizes to suit your home.</p>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {[
-          { key: "small", title: "Small", price: 65 },
-          { key: "medium", title: "Medium", price: 90 },
-          { key: "large", title: "Large", price: 120 },
+          { key: "small", title: "Small", price: 65, iconKey: "subscription.small" },
+          { key: "medium", title: "Medium", price: 90, iconKey: "subscription.medium" },
+          { key: "large", title: "Large", price: 120, iconKey: "subscription.large" },
         ].map((s) => {
           const active = size === s.key;
           return (
@@ -332,7 +333,7 @@ function StepSize({ size, setSize }) {
               data-testid={`size-${s.key}`}
             >
               <div className="flex items-center justify-between mb-3">
-                <Flower2 size={22} strokeWidth={1.5} />
+                <StatusIcon name={s.iconKey} size={64} fallback={<Flower2 size={22} strokeWidth={1.5} />} />
                 {active && <Check size={16} />}
               </div>
               <div className="font-serif text-2xl mb-1">{s.title}</div>
@@ -460,6 +461,7 @@ function StepPayment({ paymentMode, setPaymentMode, pricing, isSingle }) {
           title="Pay in full"
           amount={`$${pricing.total_value.toFixed(2)}`}
           sub="One-off charge now. Done and dusted."
+          iconKey="subscription.paid_full"
           tid="pay-full"
         />
         <PaymentCard
@@ -468,6 +470,7 @@ function StepPayment({ paymentMode, setPaymentMode, pricing, isSingle }) {
           title="25% deposit"
           amount={`$${pricing.deposit_amount.toFixed(2)} now`}
           sub={`Balance of $${(pricing.total_value - pricing.deposit_amount).toFixed(2)} closer to your first delivery.`}
+          iconKey="subscription.deposit"
           tid="pay-deposit"
         />
       </div>
@@ -475,7 +478,7 @@ function StepPayment({ paymentMode, setPaymentMode, pricing, isSingle }) {
   );
 }
 
-function PaymentCard({ active, onClick, title, amount, sub, tid }) {
+function PaymentCard({ active, onClick, title, amount, sub, iconKey, tid }) {
   return (
     <button
       type="button"
@@ -488,9 +491,9 @@ function PaymentCard({ active, onClick, title, amount, sub, tid }) {
       style={{ borderRadius: 6 }}
       data-testid={tid}
     >
-      <div className="flex items-center justify-between mb-2">
+      <div className="flex items-center justify-between mb-3">
         <div className="font-serif text-2xl">{title}</div>
-        {active && <Check size={18} />}
+        {iconKey && <StatusIcon name={iconKey} size={56} fallback={active ? <Check size={18} /> : null} />}
       </div>
       <div className="font-serif text-xl mb-1">{amount}</div>
       <div className="font-serif italic text-sm opacity-85">{sub}</div>
