@@ -730,7 +730,7 @@ async def admin_overview(admin: dict = Depends(require_admin)):
             "id": a["id"],
             "status": a["status"],
             "submitted_at": a.get("submitted_at"),
-            "applicant_name": (u or {}).get("name", "—"),
+            "applicant_name": (u or {}).get("name", "·"),
             "applicant_email": (u or {}).get("email", ""),
             "farm_name": (a.get("data") or {}).get("farm_name", ""),
             "region": (a.get("data") or {}).get("region", ""),
@@ -880,7 +880,7 @@ async def admin_delete_application(app_id: str, admin: dict = Depends(require_ad
 
 
 # ---------------------------------------------------------------------------
-# Media Library — Phase 1 (single-file upload, PNG transparency preserved)
+# Media Library, Phase 1 (single-file upload, PNG transparency preserved)
 # ---------------------------------------------------------------------------
 MEDIA_CATEGORIES = [
     "status_lifecycle",
@@ -909,10 +909,10 @@ class MediaAssetIn(BaseModel):
     name: str = Field(min_length=1, max_length=200)
     category: str
     subcategory: Optional[str] = ""
-    status_key: Optional[str] = ""  # e.g. "grower.active", "delivery.packed"
+    status_key: Optional[str] = "" # e.g. "grower.active", "delivery.packed"
     tags: List[str] = []
     description: Optional[str] = ""
-    data_url: str  # data:image/png;base64,... — frontend handles base64 encode
+    data_url: str # data:image/png;base64,..., frontend handles base64 encode
     file_name: Optional[str] = ""
 
 
@@ -1117,7 +1117,7 @@ async def public_media_by_category(category: str):
 
 
 class ZipImportIn(BaseModel):
-    data_url: str  # data:application/zip;base64,...
+    data_url: str # data:application/zip;base64,...
     default_category: str = "other"
 
 
@@ -1126,9 +1126,9 @@ async def admin_zip_import(payload: ZipImportIn, admin: dict = Depends(require_a
     """Drop a ZIP of PNGs. Each file becomes a media_asset.
 
     Filename convention (any of):
-      category__statuskey__display name.png       (e.g. status_lifecycle__grower.active__Active Grower.png)
-      category__display name.png                  (no status_key)
-      display name.png                            (uses default_category)
+      category__statuskey__display name.png (e.g. status_lifecycle__grower.active__Active Grower.png)
+      category__display name.png (no status_key)
+      display name.png (uses default_category)
 
     Subfolders inside the zip are treated as category overrides.
     """
@@ -1242,7 +1242,7 @@ async def admin_waitlist_delete(entry_id: str, admin: dict = Depends(require_adm
 
 
 # ---------------------------------------------------------------------------
-# Stage 3 — Grower Application
+# Stage 3, Grower Application
 # ---------------------------------------------------------------------------
 def _default_app(user_id: str) -> dict:
     return {
@@ -1288,13 +1288,13 @@ def _public_application(a: dict) -> dict:
 
 # ---- Legal documents that require signing -------------------------------
 SIGNATURE_REQUIRED_DOCS = [
-    "doc-leg-01",  # Founding Grower Agreement (master)
-    "doc-leg-02",  # Terms & Conditions
-    "doc-leg-03",  # Privacy Policy
-    "doc-leg-05",  # Confidentiality Agreement
-    "doc-leg-06",  # Intellectual Property Agreement
-    "doc-leg-07",  # Code Of Conduct
-    "doc-leg-10",  # Health & Safety Acknowledgement
+    "doc-leg-01", # Founding Grower Agreement (master)
+    "doc-leg-02", # Terms & Conditions
+    "doc-leg-03", # Privacy Policy
+    "doc-leg-05", # Confidentiality Agreement
+    "doc-leg-06", # Intellectual Property Agreement
+    "doc-leg-07", # Code Of Conduct
+    "doc-leg-10", # Health & Safety Acknowledgement
 ]
 SIGNATURE_PRIMARY_DOC = "doc-leg-01"
 
@@ -1667,7 +1667,7 @@ async def on_startup():
     await db.media_assets.create_index("status_key")
     await db.media_assets.create_index("created_at")
 
-    # Phase B — Subscription engine collections
+    # Phase B, Subscription engine collections
     await db.seasons.create_index("id", unique=True)
     await db.subscription_plans.create_index("id", unique=True)
     await db.subscription_plans.create_index([("season_id", 1), ("size", 1), ("frequency", 1)])

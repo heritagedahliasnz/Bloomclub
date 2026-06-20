@@ -1,4 +1,4 @@
-# Phase B — Subscription Engine · Build Plan
+# Phase B, Subscription Engine · Build Plan
 
 ## Stripe integration (per integration_playbook_expert_v2)
 - Library: `from emergentintegrations.payments.stripe.checkout import StripeCheckout, CheckoutSessionResponse, CheckoutStatusResponse, CheckoutSessionRequest`
@@ -7,17 +7,17 @@
 - Security: amounts are SERVER-CONFIGURED only. Frontend sends `plan_id` + `origin_url`.
 
 ## Data model (MongoDB collections to add)
-1. **seasons** — `{id, name, starts_on, ends_on, is_current, created_at}`
-2. **subscription_plans** — `{id, size: small|medium|large, frequency: weekly|fortnightly|monthly, length_weeks: 4|6|8|10|"season", price_nzd, deposit_pct: 0.25, season_id, active, sort_order}`
-3. **subscriptions** — `{id, subscriber_user_id, plan_id, season_id, start_date, end_date, frequency, length_weeks, total_value, status: pending|active|paused|completed|cancelled, payment_mode: full|plan, deposit_paid_at, balance_paid_at, schedule[], grower_id (filled by allocation engine later), created_at}`
-4. **payment_transactions** — per Stripe playbook: `{id, session_id, user_id, subscription_id, amount, currency, type: deposit|balance|full, status: initiated|paid|failed|expired, metadata, created_at, updated_at}`
+1. **seasons**, `{id, name, starts_on, ends_on, is_current, created_at}`
+2. **subscription_plans**, `{id, size: small|medium|large, frequency: weekly|fortnightly|monthly, length_weeks: 4|6|8|10|"season", price_nzd, deposit_pct: 0.25, season_id, active, sort_order}`
+3. **subscriptions**, `{id, subscriber_user_id, plan_id, season_id, start_date, end_date, frequency, length_weeks, total_value, status: pending|active|paused|completed|cancelled, payment_mode: full|plan, deposit_paid_at, balance_paid_at, schedule[], grower_id (filled by allocation engine later), created_at}`
+4. **payment_transactions**, per Stripe playbook: `{id, session_id, user_id, subscription_id, amount, currency, type: deposit|balance|full, status: initiated|paid|failed|expired, metadata, created_at, updated_at}`
 5. Add `role: "subscriber"` to existing users collection (auto-created on first checkout success)
 
 ## Backend endpoints to add
-- `GET  /api/public/seasons/current` — current season + active plans
-- `POST /api/checkout/subscription` — body `{plan_id, payment_mode: 'full'|'plan', start_date, origin_url, recipient_email, recipient_name, gift?}` → creates `payment_transactions` row, returns Stripe session URL
-- `GET  /api/checkout/status/{session_id}` — polls Stripe, idempotently activates subscription on first success
-- `POST /api/webhook/stripe` — server-to-server confirmation
+- `GET /api/public/seasons/current`, current season + active plans
+- `POST /api/checkout/subscription`, body `{plan_id, payment_mode: 'full'|'plan', start_date, origin_url, recipient_email, recipient_name, gift?}` → creates `payment_transactions` row, returns Stripe session URL
+- `GET /api/checkout/status/{session_id}`, polls Stripe, idempotently activates subscription on first success
+- `POST /api/webhook/stripe`, server-to-server confirmation
 - Admin: `GET/POST/PATCH /api/admin/seasons`, `GET/POST/PATCH /api/admin/subscription-plans`
 - Admin: `GET /api/admin/subscriptions` (lifecycle table)
 - Subscriber: `GET /api/me/subscription`, `POST /api/me/subscription/pause|resume|cancel`

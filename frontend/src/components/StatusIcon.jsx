@@ -30,11 +30,11 @@ export function useStatusIcons() {
 }
 
 /**
- * StatusIcon — renders a stained-glass PNG from the Media Library by status_key.
+ * StatusIcon, renders a stained-glass PNG from the Media Library by status_key.
  * Falls back gracefully (small text label) if the icon hasn't been uploaded yet.
  *
- *   <StatusIcon name="grower.active" size={24} />
- *   <StatusIcon name="delivery.packed" size={32} fallback={<Clock />} />
+ * <StatusIcon name="grower.active" size={24} />
+ * <StatusIcon name="delivery.packed" size={32} fallback={<Clock />} />
  */
 export function StatusIcon({ name, size = 20, className = "", title, fallback = null, alt }) {
   const { icons, loaded } = useStatusIcons();
@@ -60,9 +60,9 @@ export function StatusIcon({ name, size = 20, className = "", title, fallback = 
 }
 
 /**
- * StickerGrid — pulls non-archived media from a category and renders a clickable PNG grid.
+ * StickerGrid, pulls non-archived media from a category and renders a clickable PNG grid.
  *
- *   <StickerGrid category="portal_navigation" onSelect={(a) => ...} />
+ * <StickerGrid category="portal_navigation" onSelect={(a) => ...} />
  */
 export function StickerGrid({ category, onSelect, columns = 4, badge }) {
   const [items, setItems] = useState([]);

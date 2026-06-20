@@ -69,9 +69,9 @@ export default function ApplicationStatus({ application, signatureStatus, onSign
         <p className="font-serif italic text-lg text-[var(--bloom-ink-soft)] max-w-xl mx-auto mb-6">{meta.blurb}</p>
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-xl mx-auto mt-8 text-left">
-          <Tile label="Submitted" value={application.submitted_at ? new Date(application.submitted_at).toLocaleDateString() : "—"} />
+          <Tile label="Submitted" value={application.submitted_at ? new Date(application.submitted_at).toLocaleDateString() : "·"} />
           <Tile label="Status" value={application.status.replace(/_/g, " ")} />
-          <Tile label="Score" value={s ? `${s.score}/100 · ${s.tier}` : "—"} accent={s && s.score >= 75} />
+          <Tile label="Score" value={s ? `${s.score}/100 · ${s.tier}` : "·"} accent={s && s.score >= 75} />
         </div>
 
         {application.status === "more_info_requested" && (

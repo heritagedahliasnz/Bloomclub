@@ -30,7 +30,7 @@ export function generateAcceptanceLetter({ name, farmName, region, score, decide
   doc.setTextColor(138, 148, 122);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(7);
-  doc.text("✦  H E R I T A G E   B L O O M   C L U B  ✦", W / 2, 138, { align: "center", charSpace: 3 });
+  doc.text("✦ H E R I T A G E B L O O M C L U B ✦", W / 2, 138, { align: "center", charSpace: 3 });
 
   // Title
   doc.setTextColor(45, 55, 32);
@@ -66,7 +66,7 @@ export function generateAcceptanceLetter({ name, farmName, region, score, decide
 
   const para = [
     `It is with great delight that we welcome you into the Heritage Bloom Club as a Founding Grower for the 2026 / 2027 season. Your application was considered with care, and we believe ${farmName || "your farm"} embodies the craft, place and intention that make this cohort special.`,
-    `Your candidacy received an eligibility score of ${score?.score ?? "—"} / 100 (${score?.tier || "strong"}). Your story, your land${region ? ` in ${region}` : ""}, and the way you spoke of your subscribers all gave us confidence that you will grow something genuinely lovely.`,
+    `Your candidacy received an eligibility score of ${score?.score ?? "·"} / 100 (${score?.tier || "strong"}). Your story, your land${region ? ` in ${region}` : ""}, and the way you spoke of your subscribers all gave us confidence that you will grow something genuinely lovely.`,
     notes ? `From our review team: "${notes}"` : null,
     "Over the coming days, you will be invited to sign the Founding Grower Agreement and supporting documents directly through your portal. Once complete, your Onboarding Centre will open with your four-week roadmap, training resources and payment setup.",
     "We are honoured to plant this season alongside you.",
@@ -106,7 +106,7 @@ export function generateAcceptanceLetter({ name, farmName, region, score, decide
   doc.setFont("times", "italic");
   doc.setFontSize(22);
   doc.setTextColor(45, 55, 32);
-  doc.text(signatureName || name || "—", RX, ry, { align: "right" });
+  doc.text(signatureName || name || "·", RX, ry, { align: "right" });
   ry += 14;
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
@@ -119,7 +119,7 @@ export function generateAcceptanceLetter({ name, farmName, region, score, decide
   doc.setFont("helvetica", "normal");
   doc.setFontSize(7);
   doc.setTextColor(138, 148, 122);
-  doc.text("HERITAGE  DAHLIAS  NZ  LTD  ·  CONFIDENTIAL  ·  FOUNDING  GROWER  COHORT  2026", W / 2, H - 56, { align: "center", charSpace: 2 });
+  doc.text("HERITAGE DAHLIAS NZ LTD · CONFIDENTIAL · FOUNDING GROWER COHORT 2026", W / 2, H - 56, { align: "center", charSpace: 2 });
 
   return doc;
 }

@@ -100,7 +100,7 @@ export default function PortalPage() {
         )}
       </section>
 
-      {/* SECTION 1 — PROSPECTUS CHAPTERS */}
+      {/* SECTION 1, PROSPECTUS CHAPTERS */}
       <Section id="prospectus" eyebrow="Section 01" title="Founding Grower Prospectus" intro="Each chapter opens into a quiet reader. Time and completion are recorded. Nothing is rushed.">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" data-testid="prospectus-grid">
           {chapters.map((c, i) => {
@@ -130,12 +130,12 @@ export default function PortalPage() {
         </div>
       </Section>
 
-      {/* SECTION 2 — KEY DOCUMENTS */}
+      {/* SECTION 2, KEY DOCUMENTS */}
       <Section id="key-docs" eyebrow="Section 02" title="Key Documents" intro="The handbooks and standards that bring the Bloom Club to life on your farm.">
         <DocumentGrid docs={keyDocs} progress={progress} onOpen={setOpenDoc} prefix="key" />
       </Section>
 
-      {/* SECTION 3 — FINANCIAL */}
+      {/* SECTION 3, FINANCIAL */}
       <Section id="financial" eyebrow="Section 03" title="Financial Information" intro="The numbers behind the promise. Read the documents, then model your own revenue.">
         <DocumentGrid docs={finDocs} progress={progress} onOpen={setOpenDoc} prefix="fin" />
         <div className="mt-12">
@@ -143,12 +143,12 @@ export default function PortalPage() {
         </div>
       </Section>
 
-      {/* SECTION 4 — LEGAL (read-only) */}
+      {/* SECTION 4, LEGAL (read-only) */}
       <Section id="legal" eyebrow="Section 04" title="Legal Documents" intro="Read-only in Stage 2. Actual signing occurs in Stage 3.">
         <DocumentGrid docs={legDocs} progress={progress} onOpen={(d) => setOpenDoc({ ...d, readonly: true })} prefix="leg" />
       </Section>
 
-      {/* SECTION 4b — APPENDICES (reference) */}
+      {/* SECTION 4b, APPENDICES (reference) */}
       <Section id="appendices" eyebrow="Section 04 · Reference" title="Appendices" intro="Quick reference material. Financial scenarios, FAQs, readiness checklist and plain English agreement summary.">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" data-testid="appendix-grid">
           {appendices.map((a, i) => (
@@ -173,7 +173,7 @@ export default function PortalPage() {
         </div>
       </Section>
 
-      {/* SECTION 5 — KNOWLEDGE CHECK */}
+      {/* SECTION 5, KNOWLEDGE CHECK */}
       <Section id="knowledge" eyebrow="Section 05" title="Knowledge Check" intro="Five short questions. 100% required to proceed.">
         <KnowledgeCheck
           questions={questions}
@@ -183,7 +183,7 @@ export default function PortalPage() {
         />
       </Section>
 
-      {/* SECTION 6 — ACKNOWLEDGEMENT */}
+      {/* SECTION 6, ACKNOWLEDGEMENT */}
       <Section id="acknowledge" eyebrow="Section 06" title="Final Acknowledgement" intro="One signature. Stage 3 unlocks immediately.">
         <Acknowledgement
           locked={!kcPassed}

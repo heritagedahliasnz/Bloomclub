@@ -1,4 +1,4 @@
-"""Tests for The Club Console — admin overview, growers, waitlist endpoints."""
+"""Tests for The Club Console, admin overview, growers, waitlist endpoints."""
 import os
 import time
 import pytest

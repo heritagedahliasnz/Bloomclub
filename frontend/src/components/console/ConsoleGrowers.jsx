@@ -127,7 +127,7 @@ export default function ConsoleGrowers() {
                     </Td>
                     <Td><span className="font-serif text-base">{chapters}</span><span className="text-xs text-[var(--bloom-ink-muted)] ml-1">ch</span></Td>
                     <Td>{g.application_status ? <span className="text-xs tracking-[0.1em] uppercase">{g.application_status.replace(/_/g, " ")}{g.score ? ` · ${g.score}` : ""}</span> : <em className="text-xs text-[var(--bloom-ink-muted)]"></em>}</Td>
-                    <Td><span className="text-xs">{g.updated_at ? new Date(g.updated_at).toLocaleDateString() : "—"}</span></Td>
+                    <Td><span className="text-xs">{g.updated_at ? new Date(g.updated_at).toLocaleDateString() : "·"}</span></Td>
                   </tr>
                 );
               })}
@@ -240,7 +240,7 @@ function GrowerDrawer({ data, onClose, onDeleted }) {
           {/* Stage 2 progress */}
           <Section title="Stage 2 · Prospectus">
             <Row k="Knowledge check" v={summary.knowledge_check_passed ? `Passed (${summary.knowledge_check_score}%)` : (summary.knowledge_check_score != null ? `Attempted (${summary.knowledge_check_score}%)` : "Not attempted")} />
-            <Row k="Acknowledgement" v={summary.acknowledgement_completed ? "Signed" : "—"} />
+            <Row k="Acknowledgement" v={summary.acknowledgement_completed ? "Signed" : "·"} />
             <Row k="Stage 3 unlocked" v={summary.stage3_unlocked ? "Yes" : "No"} />
           </Section>
 
@@ -249,9 +249,9 @@ function GrowerDrawer({ data, onClose, onDeleted }) {
             {application ? (
               <>
                 <Row k="Status" v={application.status.replace(/_/g, " ")} />
-                <Row k="Submitted" v={application.submitted_at ? new Date(application.submitted_at).toLocaleString() : "—"} />
-                <Row k="Score" v={application.score ? `${application.score.score}/100 · ${application.score.tier}` : "—"} />
-                <Row k="Activated" v={application.activated_at ? new Date(application.activated_at).toLocaleString() : "—"} />
+                <Row k="Submitted" v={application.submitted_at ? new Date(application.submitted_at).toLocaleString() : "·"} />
+                <Row k="Score" v={application.score ? `${application.score.score}/100 · ${application.score.tier}` : "·"} />
+                <Row k="Activated" v={application.activated_at ? new Date(application.activated_at).toLocaleString() : "·"} />
                 {application.review_notes && <div className="mt-3 italic font-serif text-sm text-[var(--bloom-ink-soft)]">&ldquo;{application.review_notes}&rdquo;</div>}
               </>
             ) : (

@@ -6,9 +6,9 @@ import PublicFooter from "@/components/PublicFooter";
 import { Check, AlertCircle, ArrowLeft, ArrowRight, Flower2, Calendar, CreditCard } from "lucide-react";
 
 const SIZE_DESCRIPTIONS = {
-  small: "Small bouquet — ~10 stems. Lovely for small households, casual flower lovers, or a thoughtful gift.",
-  medium: "Medium bouquet — ~15 stems. Made for regular flower enthusiasts, family homes, or small businesses.",
-  large: "Large bouquet — ~25 stems. For serious flower lovers, offices, and hospitality venues.",
+  small: "Small bouquet, ~10 stems. Lovely for small households, casual flower lovers, or a thoughtful gift.",
+  medium: "Medium bouquet, ~15 stems. Made for regular flower enthusiasts, family homes, or small businesses.",
+  large: "Large bouquet, ~25 stems. For serious flower lovers, offices, and hospitality venues.",
 };
 
 const FREQUENCY_LABEL = { weekly: "every week", fortnightly: "every two weeks", monthly: "once a month" };
@@ -424,7 +424,7 @@ function StepDuration({ durationMode, setDurationMode, plan, isSingle }) {
       </div>
       {isSingle && (
         <p className="font-serif italic text-sm text-[var(--bloom-ink-muted)] mt-6">
-          A single delivery is a one-off — no ongoing subscription, no commitment.
+          A single delivery is a one-off, no ongoing subscription, no commitment.
         </p>
       )}
     </div>

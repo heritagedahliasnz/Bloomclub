@@ -1,5 +1,5 @@
 {
-  "summary": "Tested The Club Console (admin) — both backend Console endpoints and frontend shell + 5 sections. 13/13 backend pytest cases pass. All 5 console tabs render and behave correctly (Overview, Growers, Applications, Subscribers, Territory). Added one missing data-testid (subscribers-tile-all). No functional bugs found.",
+  "summary": "Tested The Club Console (admin), both backend Console endpoints and frontend shell + 5 sections. 13/13 backend pytest cases pass. All 5 console tabs render and behave correctly (Overview, Growers, Applications, Subscribers, Territory). Added one missing data-testid (subscribers-tile-all). No functional bugs found.",
   "backend_issues": {
     "critical": [],
     "minor": []
@@ -14,14 +14,14 @@
     "/app/test_reports/pytest/club_console_results.xml"
   ],
   "action_items": [
-    "All console flows verified end-to-end — no further action required from main agent.",
+    "All console flows verified end-to-end, no further action required from main agent.",
     "Minor: only added testid for the 'All' tile in ConsoleSubscribers.jsx (subscribers-tile-all)."
   ],
   "critical_code_review_comments": [
-    "/app/backend/server.py is now 1200 lines — approaching the 700-line guideline limit. Consider splitting into modules (admin.py, applications.py, waitlist.py, public.py) for maintainability.",
-    "Console subscribers status change does not have an optimistic UI rollback if the POST /admin/waitlist/{id}/status fails — relies on next refetch. Non-blocking but worth noting.",
+    "/app/backend/server.py is now 1200 lines, approaching the 700-line guideline limit. Consider splitting into modules (admin.py, applications.py, waitlist.py, public.py) for maintainability.",
+    "Console subscribers status change does not have an optimistic UI rollback if the POST /admin/waitlist/{id}/status fails, relies on next refetch. Non-blocking but worth noting.",
     "/admin/growers fetches application + progress per grower in a loop (N+1 query pattern). Fine for current scale (~21 growers) but should be batched if growers grow beyond a few hundred.",
-    "Overview's recent_applications also issues one extra users.find_one per recent app (max 5) — acceptable.",
+    "Overview's recent_applications also issues one extra users.find_one per recent app (max 5), acceptable.",
     "ConsoleGrowers stage filter is applied both server-side (via ?status=) and client-side counts; the stage-tile counts always reflect the currently loaded set, which means tile counts shift when a filter is active. Intended? Worth confirming UX with PM."
   ],
   "updated_files": [
@@ -32,7 +32,7 @@
     "backend": "100% (13/13 tests passed)",
     "frontend": "100% (5/5 sections render and interact correctly)"
   },
-  "test_credentials": "Admin: admin@heritagedahlias.co.nz / BloomAdmin2026! — verified working.",
+  "test_credentials": "Admin: admin@heritagedahlias.co.nz / BloomAdmin2026!, verified working.",
   "seed_data_creation": "Created one TEST_ prefixed waitlist entry during fixture run; entry was deleted by test_delete_entry. Multiple TEST_ waitlist entries from earlier iterations still exist (5 total) and were used for filtering tests.",
   "retest_needed": false,
   "main_agent_can_self_test": true,

@@ -47,7 +47,7 @@ export default function ConsoleOverview() {
               {data.recent_applications.map((a) => (
                 <li key={a.id} className="flex items-center justify-between gap-3 border-b border-[var(--bloom-border)] pb-3 last:border-0">
                   <div className="min-w-0">
-                    <div className="font-serif text-base truncate">{a.applicant_name} <span className="text-[var(--bloom-ink-muted)] text-sm">· {a.farm_name || "—"}</span></div>
+                    <div className="font-serif text-base truncate">{a.applicant_name} <span className="text-[var(--bloom-ink-muted)] text-sm">· {a.farm_name || "·"}</span></div>
                     <div className="text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)]">{a.region} · {new Date(a.submitted_at).toLocaleDateString()}</div>
                   </div>
                   <div className="text-right flex-shrink-0">
@@ -71,7 +71,7 @@ export default function ConsoleOverview() {
                     <div className="text-xs text-[var(--bloom-ink-muted)]">{w.email}</div>
                   </div>
                   <div className="text-right text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)] flex-shrink-0">
-                    {w.region || "—"}
+                    {w.region || "·"}
                     <div className="mt-1">{new Date(w.created_at).toLocaleDateString()}</div>
                   </div>
                 </li>

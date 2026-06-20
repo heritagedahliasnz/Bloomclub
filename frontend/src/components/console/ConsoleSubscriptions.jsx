@@ -160,7 +160,7 @@ function PlansPanel() {
                 </div>
                 <div>
                   <div className="text-[10px] tracking-[0.18em] uppercase text-[var(--bloom-ink-muted)]">Season</div>
-                  <div className="truncate">{season?.name || "—"}</div>
+                  <div className="truncate">{season?.name || "·"}</div>
                 </div>
               </div>
               <div className="flex items-center gap-2 mt-4">
@@ -491,7 +491,7 @@ function SubscriptionsPanel() {
             {subs.map((s) => (
               <tr key={s.id} className="border-b border-[var(--bloom-border)]/40" data-testid={`sub-${s.id}`}>
                 <td className="px-4 py-3">
-                  <div>{s.subscriber_name || "—"}</div>
+                  <div>{s.subscriber_name || "·"}</div>
                   <div className="text-[11px] text-[var(--bloom-ink-muted)] italic">{s.subscriber_email}</div>
                 </td>
                 <td className="px-4 py-3">{s.plan_name}</td>

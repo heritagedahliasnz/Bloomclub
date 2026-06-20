@@ -23,7 +23,7 @@ from emergentintegrations.payments.stripe.checkout import (
 
 logger = logging.getLogger("bloom-subscriptions")
 
-# Tier defaults (NZD) — placed centrally so admin Plan Editor can seed/reset
+# Tier defaults (NZD), placed centrally so admin Plan Editor can seed/reset
 TIER_DEFAULTS = {
     "small": {"price_nzd": 65.0, "label": "Small"},
     "medium": {"price_nzd": 90.0, "label": "Medium"},
@@ -34,19 +34,19 @@ TIER_DEFAULTS = {
 # Whole season = Jan + Feb + Mar (~13 weekly, 6 fortnightly, 3 monthly)
 # Single month windows are roughly 4 weekly / 2 fortnightly / 1 monthly deliveries each.
 DELIVERY_MATRIX = {
-    "single":      {"weekly": 1,  "fortnightly": 1, "monthly": 1, "label": "Single delivery"},
-    "january":     {"weekly": 4,  "fortnightly": 2, "monthly": 1, "label": "January only"},
-    "february":    {"weekly": 4,  "fortnightly": 2, "monthly": 1, "label": "February only"},
-    "march":       {"weekly": 5,  "fortnightly": 2, "monthly": 1, "label": "March only"},
+    "single": {"weekly": 1, "fortnightly": 1, "monthly": 1, "label": "Single delivery"},
+    "january": {"weekly": 4, "fortnightly": 2, "monthly": 1, "label": "January only"},
+    "february": {"weekly": 4, "fortnightly": 2, "monthly": 1, "label": "February only"},
+    "march": {"weekly": 5, "fortnightly": 2, "monthly": 1, "label": "March only"},
     "full_season": {"weekly": 13, "fortnightly": 6, "monthly": 3, "label": "Whole season (Jan to Mar)"},
 }
 
 DURATION_DATE_RANGES = {
     # Reference start/end dates for the seeded 2027 season; admin can override by editing the season
-    "single":      ("2027-01-01", "2027-01-01"),
-    "january":     ("2027-01-01", "2027-01-31"),
-    "february":    ("2027-02-01", "2027-02-28"),
-    "march":       ("2027-03-01", "2027-03-31"),
+    "single": ("2027-01-01", "2027-01-01"),
+    "january": ("2027-01-01", "2027-01-31"),
+    "february": ("2027-02-01", "2027-02-28"),
+    "march": ("2027-03-01", "2027-03-31"),
     "full_season": ("2027-01-01", "2027-03-31"),
 }
 
@@ -85,7 +85,7 @@ StatusT = Literal["active", "paused", "full", "waitlist_only", "closed"]
 
 class SeasonIn(BaseModel):
     name: str = Field(min_length=2, max_length=120)
-    starts_on: str  # YYYY-MM-DD
+    starts_on: str # YYYY-MM-DD
     ends_on: str
     is_current: bool = False
     notes: Optional[str] = ""
@@ -149,7 +149,7 @@ class CheckoutIn(BaseModel):
     delivery_notes: Optional[str] = ""
     gift_message: Optional[str] = ""
     is_gift: Optional[bool] = False
-    preferred_start_date: Optional[str] = ""  # YYYY-MM-DD
+    preferred_start_date: Optional[str] = "" # YYYY-MM-DD
 
 
 class SetPasswordIn(BaseModel):
@@ -244,7 +244,7 @@ def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, ha
 
         total_value = round(plan["price_nzd"] * _delivery_count(plan["frequency"], payload.duration_mode), 2)
         delivery_count = _delivery_count(plan["frequency"], payload.duration_mode)
-        # Single deliveries can only be paid in full (no deposit option for $65–$120 single charge)
+        # Single deliveries can only be paid in full (no deposit option for $65 to $120 single charge)
         effective_payment_mode = payload.payment_mode
         if payload.duration_mode == "single" and effective_payment_mode == "deposit":
             effective_payment_mode = "full"
@@ -296,7 +296,7 @@ def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, ha
         tx = {
             "id": str(uuid.uuid4()),
             "session_id": session.session_id,
-            "subscription_id": None,  # filled on success
+            "subscription_id": None, # filled on success
             "plan_id": plan["id"],
             "season_id": season["id"],
             "duration_mode": payload.duration_mode,
@@ -377,7 +377,7 @@ def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, ha
         # Poll Stripe
         stripe = _stripe(host_url)
         try:
-            status: CheckoutStatusResponse = await stripe.get_checkout_status(session_id)  # noqa: F821
+            status: CheckoutStatusResponse = await stripe.get_checkout_status(session_id) # noqa: F821
         except Exception as e:
             logger.exception("Stripe get_checkout_status failed")
             raise HTTPException(status_code=502, detail=f"Stripe error: {e}")
@@ -407,7 +407,7 @@ def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, ha
                 "newly_created": False,
             }
 
-        # PAID — activate / create the subscription idempotently
+        # PAID, activate / create the subscription idempotently
         meta = tx.get("metadata") or {}
         plan = await db.subscription_plans.find_one({"id": tx["plan_id"]}, {"_id": 0})
         season = await db.seasons.find_one({"id": tx["season_id"]}, {"_id": 0})
@@ -723,7 +723,7 @@ def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, ha
 
 
 async def seed_default_season_and_plans(db):
-    """Seed Jan–Mar Bloom Box season and 9 default plans if collections are empty."""
+    """Seed Jan to Mar Bloom Box season and 9 default plans if collections are empty."""
     if await db.seasons.count_documents({}) > 0:
         return
     season = {
@@ -732,7 +732,7 @@ async def seed_default_season_and_plans(db):
         "starts_on": "2027-01-01",
         "ends_on": "2027-03-31",
         "is_current": True,
-        "notes": "January through March - the Bloom Box season.",
+        "notes": "January through March, the Bloom Box season.",
         "created_at": _utcnow_iso(),
     }
     await db.seasons.insert_one(dict(season))

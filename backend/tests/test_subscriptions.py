@@ -1,5 +1,5 @@
 """
-Phase B — Subscription Engine tests.
+Phase B, Subscription Engine tests.
 Covers: public season/plans, admin Seasons CRUD, admin Plans CRUD + duplicate,
 checkout endpoints, status polling, webhook signature, admin subscriptions listing/report,
 subscriber self-service auth gates.
@@ -171,7 +171,7 @@ class TestAdminPlans:
         assert clone["id"] != plan_id
         assert "(Copy)" in clone["name"]
 
-        # Delete (no active subs) — both
+        # Delete (no active subs), both
         for pid in (plan_id, clone["id"]):
             r = admin_client.delete(f"{API}/admin/subscription-plans/{pid}")
             assert r.status_code == 200
@@ -218,14 +218,14 @@ class TestCheckout:
         payload = {
             "plan_id": plan["id"],
             "duration_mode": "single",
-            "payment_mode": "deposit",  # should be coerced to full
+            "payment_mode": "deposit", # should be coerced to full
             "origin_url": BASE_URL,
             "recipient_name": "Test Single",
             "recipient_email": "test_single@example.com",
         }
         r = anon_client.post(f"{API}/checkout/subscription", json=payload)
         assert r.status_code == 200, r.text
-        # We verify behavior via session status — amount should be full single value (65)
+        # We verify behavior via session status, amount should be full single value (65)
         # We don't expose tx via API as anon, but checkout_url should exist
         assert "checkout.stripe.com" in r.json()["checkout_url"]
 
@@ -291,7 +291,7 @@ class TestCheckout:
             "frequency": "weekly",
             "price_nzd": 65.0,
             "season_id": season_id,
-            "max_subscribers": 0,  # zero capacity to force "full"
+            "max_subscribers": 0, # zero capacity to force "full"
         })
         plan_id = r.json()["id"]
         try:

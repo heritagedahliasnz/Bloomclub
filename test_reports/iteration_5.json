@@ -1,5 +1,5 @@
 {
-  "summary": "Phase B Subscription Engine — full backend + frontend testing. 24/25 pytest cases pass (1 xfail documenting a minor max_subscribers=0 edge case). End-to-end Subscribe wizard (6 steps) works, including correct single→full-only payment logic, full_season→deposit/full options, Stripe checkout redirect (https://checkout.stripe.com), checkout-return polling UI, and admin console Subscriptions tab with Plans/Seasons/Reports sub-tabs.",
+  "summary": "Phase B Subscription Engine, full backend + frontend testing. 24/25 pytest cases pass (1 xfail documenting a minor max_subscribers=0 edge case). End-to-end Subscribe wizard (6 steps) works, including correct single→full-only payment logic, full_season→deposit/full options, Stripe checkout redirect (https://checkout.stripe.com), checkout-return polling UI, and admin console Subscriptions tab with Plans/Seasons/Reports sub-tabs.",
   "backend_issues": {
     "critical": [],
     "minor": [
@@ -25,11 +25,11 @@
     "(Optional) Replace native date input on Step 5 'Preferred start' with the shadcn calendar component for design consistency."
   ],
   "critical_code_review_comments": [
-    "subscriptions.py is 765 lines — well-organised but approaches the 700-line guideline. Could split helpers/models/routers as the engine grows (webhooks, reconciliation, dispatch scheduling).",
-    "_activate_from_session references `CheckoutStatusResponse` only inside a type annotation that is not imported at module top — line 380 uses `# noqa: F821`. Works because Python evaluates the annotation lazily, but better to import the symbol or remove the annotation to avoid surprise at refactor time.",
+    "subscriptions.py is 765 lines, well-organised but approaches the 700-line guideline. Could split helpers/models/routers as the engine grows (webhooks, reconciliation, dispatch scheduling).",
+    "_activate_from_session references `CheckoutStatusResponse` only inside a type annotation that is not imported at module top, line 380 uses `# noqa: F821`. Works because Python evaluates the annotation lazily, but better to import the symbol or remove the annotation to avoid surprise at refactor time.",
     "duplicate_plan copies created_at to the clone but the new clone still has the cloned doc's `current_subscribers`/computed fields if MongoDB ever stores them. Currently fine because we don't persist those, but worth a code comment.",
-    "Webhook returns 400 on bad signature (verified) — good. However, the webhook silently swallows HTTPException from _activate_from_session (line 490 `except HTTPException: pass`). Consider logging the exception so production failures aren't invisible.",
-    "Single delivery is hardcoded to 1 across all frequencies in DELIVERY_MATRIX — clear, but make sure the admin UI surfaces this so 'Weekly single' vs 'Monthly single' doesn't confuse customers."
+    "Webhook returns 400 on bad signature (verified), good. However, the webhook silently swallows HTTPException from _activate_from_session (line 490 `except HTTPException: pass`). Consider logging the exception so production failures aren't invisible.",
+    "Single delivery is hardcoded to 1 across all frequencies in DELIVERY_MATRIX, clear, but make sure the admin UI surfaces this so 'Weekly single' vs 'Monthly single' doesn't confuse customers."
   ],
   "updated_files": [
     "/app/backend/tests/test_subscriptions.py (new)"
@@ -39,9 +39,9 @@
     "frontend": "100% (Subscribe wizard E2E, Pay→Stripe redirect, polling UI, admin Plans+Seasons+Reports tabs all verified)"
   },
   "test_credentials": "Admin heritagebloomclub@gmail.com / BloomAdmin2026! verified working.",
-  "seed_data_creation": "Tests created several TEST_-prefixed plans/seasons; all cleaned up via DELETE in same test class. Also created two payment_transactions rows (status=initiated) during checkout E2E tests — these are harmless and required to verify polling idempotency.",
+  "seed_data_creation": "Tests created several TEST_-prefixed plans/seasons; all cleaned up via DELETE in same test class. Also created two payment_transactions rows (status=initiated) during checkout E2E tests, these are harmless and required to verify polling idempotency.",
   "retest_needed": false,
   "main_agent_can_self_test": true,
-  "context_for_next_testing_agent": "Phase B Subscription Engine is fully operational. Backend test file at /app/backend/tests/test_subscriptions.py covers public season/plans, admin Seasons/Plans CRUD + duplicate, checkout (full_season+deposit, single→full coercion, closed/waitlist_only rejection), webhook signature, admin subscriptions list + report + status updates, and subscriber self-service auth gates. Frontend Subscribe wizard testids confirmed: subscribe-stepper, step-{1..6}, step-{size,frequency,duration,payment,details,review}, size-{small,medium,large}, frequency-{weekly,fortnightly,monthly}, duration-{single,january,february,march,full_season}, pay-{full,deposit}, details-{name,email,address,suburb,city,postcode,start,notes,gift}, subscribe-{back,next,pay}. Admin console testids: console-tab-subscriptions, subs-tab-{plans,seasons,reports} (subs-tab-subscribers MISSING — tab itself works visually). Stripe key sk_test_emergent returns real checkout.stripe.com URLs. Payment was NOT completed (no real card) — only polling-while-unpaid path verified.",
-  "rca_of_the_issue": "No blocking bugs found. The single minor backend bug (max_subscribers=0 treated as unlimited) is a Python truthiness pitfall in /app/backend/subscriptions.py around line 238 — replace `if plan.get('max_subscribers'):` with `if plan.get('max_subscribers') is not None:`."
+  "context_for_next_testing_agent": "Phase B Subscription Engine is fully operational. Backend test file at /app/backend/tests/test_subscriptions.py covers public season/plans, admin Seasons/Plans CRUD + duplicate, checkout (full_season+deposit, single→full coercion, closed/waitlist_only rejection), webhook signature, admin subscriptions list + report + status updates, and subscriber self-service auth gates. Frontend Subscribe wizard testids confirmed: subscribe-stepper, step-{1..6}, step-{size,frequency,duration,payment,details,review}, size-{small,medium,large}, frequency-{weekly,fortnightly,monthly}, duration-{single,january,february,march,full_season}, pay-{full,deposit}, details-{name,email,address,suburb,city,postcode,start,notes,gift}, subscribe-{back,next,pay}. Admin console testids: console-tab-subscriptions, subs-tab-{plans,seasons,reports} (subs-tab-subscribers MISSING, tab itself works visually). Stripe key sk_test_emergent returns real checkout.stripe.com URLs. Payment was NOT completed (no real card), only polling-while-unpaid path verified.",
+  "rca_of_the_issue": "No blocking bugs found. The single minor backend bug (max_subscribers=0 treated as unlimited) is a Python truthiness pitfall in /app/backend/subscriptions.py around line 238, replace `if plan.get('max_subscribers'):` with `if plan.get('max_subscribers') is not None:`."
 }

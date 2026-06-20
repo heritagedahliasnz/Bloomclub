@@ -1,4 +1,4 @@
-"""Seed content for the Bloom Club Prospectus Portal — placeholder content
+"""Seed content for the Bloom Club Prospectus Portal, placeholder content
 that can be replaced one-by-one via the admin panel later."""
 
 PROSPECTUS_CHAPTERS = [
@@ -64,7 +64,7 @@ PROSPECTUS_CHAPTERS = [
             "By introducing a subscription-based model, growers begin the season with visibility, confidence and a known customer base already secured. "
             "Rather than relying solely on markets, events and one-off sales, participating farms gain access to recurring revenue that "
             "improves planning, reduces uncertainty and supports long-term growth.\n\n"
-            "— The Bloom Club Difference —\n\n"
+            " The Bloom Club Difference \n\n"
             "Unlike traditional flower delivery services, the Heritage Bloom Club operates through a local-first fulfilment model. "
             "Flowers are grown locally, packed locally and delivered locally. "
             "Rather than relying on large distribution centres or long-distance transportation networks, "
@@ -75,7 +75,7 @@ PROSPECTUS_CHAPTERS = [
             "and a more creative, hands-on flower experience. "
             "For growers, it provides predictable recurring income, customer acquisition support, subscription management systems "
             "and access to a nationwide network designed specifically for independent flower farms.\n\n"
-            "— Four Core Objectives —\n\n"
+            " Four Core Objectives \n\n"
             "The Heritage Bloom Club has been built around four guiding objectives that influence every aspect of the platform.\n\n"
             "The first is to create predictable income. "
             "Traditional flower sales often rely on variables outside a grower's control. "
@@ -95,7 +95,7 @@ PROSPECTUS_CHAPTERS = [
             "with each area serviced by local growers who meet Bloom Club quality standards and share a commitment to exceptional customer experiences. "
             "This creates a scalable national platform while preserving the local relationships that make flower farming special. "
             "As the network grows, so too does the strength of every participating farm.\n\n"
-            "— The Opportunity —\n\n"
+            " The Opportunity \n\n"
             "Consumer demand for locally grown, seasonal products continues to increase throughout New Zealand. "
             "Customers are increasingly seeking authenticity, sustainability and meaningful connections with the people who produce the goods they purchase. "
             "Flowers are uniquely positioned to benefit from this shift.\n\n"
@@ -104,7 +104,7 @@ PROSPECTUS_CHAPTERS = [
             "By combining local production with centralised technology, marketing, customer acquisition and subscription management, "
             "the Bloom Club creates opportunities that would be difficult for many growers to achieve independently. "
             "It allows small farms to benefit from systems typically reserved for much larger businesses while remaining proudly local and independent.\n\n"
-            "— In Summary —\n\n"
+            " In Summary \n\n"
             "The Heritage Bloom Club represents a new approach to flower farming. "
             "It combines the strength of local production with the power of recurring subscriptions, modern technology and shared infrastructure. "
             "Customers gain access to premium locally grown flowers delivered directly from nearby farms. "
@@ -132,7 +132,7 @@ PROSPECTUS_CHAPTERS = [
             "Today's grower is often expected to become a marketer, photographer, website manager, graphic designer, bookkeeper, customer service representative and logistics coordinator all at the same time. "
             "As a result, many growers spend as much time running a business as they do growing flowers. "
             "For some, the result is frustration. For many, the result is burnout.\n\n"
-            "— The Market Problem —\n\n"
+            " The Market Problem \n\n"
             "Most flower farms operate within highly fragmented sales channels. "
             "Customers are typically acquired through farmers markets, roadside stalls, social media, farm gate sales, seasonal events, word of mouth and one-off orders. "
             "Each of these channels can be effective. However, they all share one common characteristic: they are unpredictable.\n\n"
@@ -144,7 +144,7 @@ PROSPECTUS_CHAPTERS = [
             "The answer is often unknown.\n\n"
             "This uncertainty makes it difficult to invest in infrastructure, hire staff, expand operations, manage cashflow and make long-term business decisions. "
             "Most importantly, it creates stress within an industry that already carries significant seasonal risk.\n\n"
-            "— The Customer Acquisition Problem —\n\n"
+            " The Customer Acquisition Problem \n\n"
             "For many growers, customer acquisition becomes a second full-time job. "
             "Not because it is financially expensive. Because it is time intensive. "
             "Every week, flower farmers invest hours creating social media content, updating websites, responding to enquiries, managing bookings, processing payments and producing marketing materials. "
@@ -153,7 +153,7 @@ PROSPECTUS_CHAPTERS = [
             "They did not become growers because they wanted to spend evenings answering messages and troubleshooting websites. "
             "Yet for many businesses, that has become reality.\n\n"
             "The Heritage Bloom Club was built on a simple belief: growers should spend more time growing and less time chasing customers.\n\n"
-            "— The Subscription Gap —\n\n"
+            " The Subscription Gap \n\n"
             "Many industries have successfully adopted subscription-based business models. "
             "Produce boxes, wine clubs, coffee subscriptions, meal kit services and membership programs have all demonstrated the power of recurring revenue. "
             "The benefits are obvious. Subscription businesses enjoy stronger cashflow, improved planning, higher customer retention and greater confidence when making long-term decisions.\n\n"
@@ -161,7 +161,7 @@ PROSPECTUS_CHAPTERS = [
             "Where subscriptions do exist, they are often florist-focused, nationally distributed, dependent on freight networks and disconnected from the grower. "
             "In many cases, the grower receives only a small percentage of the final retail value. "
             "The Heritage Bloom Club was designed to close this gap by creating a subscription model that places local growers at the centre of the customer relationship.\n\n"
-            "— The Local Flower Problem —\n\n"
+            " The Local Flower Problem \n\n"
             "Consumer demand for local products continues to increase throughout New Zealand. "
             "People increasingly want to know who produced their food, who made their wine and where their products come from. Flowers are no exception. "
             "Yet despite this demand, many flower buyers have little visibility into where their flowers originate. "
@@ -170,7 +170,7 @@ PROSPECTUS_CHAPTERS = [
             "At the same time, many local flower farms struggle to reach customers beyond their immediate networks. "
             "This creates a disconnect. Customers want local flowers. Growers need local customers. "
             "Yet there is often no system connecting the two. The Bloom Club was created to become that connection.\n\n"
-            "— The Scale Problem —\n\n"
+            " The Scale Problem \n\n"
             "Many flower farms eventually reach a point where growth becomes difficult. "
             "Production capacity exists. Land is available. Demand is present. Yet expansion stalls. "
             "The reason is rarely growing capacity. The reason is operational capacity. "
@@ -178,7 +178,7 @@ PROSPECTUS_CHAPTERS = [
             "Without proper systems, growth can quickly become overwhelming. "
             "Many growers intentionally limit their businesses not because they cannot grow more flowers, but because they cannot manage additional complexity. "
             "The Heritage Bloom Club has been designed to provide those systems.\n\n"
-            "— The Seasonal Income Problem —\n\n"
+            " The Seasonal Income Problem \n\n"
             "Flower farming income is highly seasonal. "
             "Many growers experience strong summer revenue through markets, weddings, events, farm gate sales and roadside stalls. "
             "Yet winter often brings reduced demand, fewer sales opportunities and lower cashflow. "
@@ -186,14 +186,14 @@ PROSPECTUS_CHAPTERS = [
             "Recurring subscriptions help address this challenge by turning customers into commitments rather than possibilities. "
             "Instead of hoping for sales, growers enter the season with visibility, confidence and a clearer understanding of future revenue. "
             "This creates stronger forecasting, improved production planning and greater financial stability.\n\n"
-            "— The Opportunity —\n\n"
+            " The Opportunity \n\n"
             "Despite these challenges, the opportunity for flower farming has never been greater. "
             "Consumer demand for local products, seasonal experiences, sustainable businesses and direct-from-grower purchasing continues to grow. "
             "Customers are actively seeking meaningful connections with producers and are increasingly willing to support businesses that align with those values. "
             "Flower farms are uniquely positioned to benefit from this shift. "
             "The challenge is not demand. The challenge is creating a system capable of connecting growers and customers efficiently. "
             "That is precisely why the Heritage Bloom Club exists.\n\n"
-            "— A New Model For Flower Farming —\n\n"
+            " A New Model For Flower Farming \n\n"
             "The Heritage Bloom Club was not created because growers need more flowers. "
             "It was created because growers need better systems. "
             "The future of flower farming is not simply growing more. "
@@ -220,14 +220,14 @@ PROSPECTUS_CHAPTERS = [
             "the Bloom Club centralises those functions under a single platform. "
             "This allows growers to focus on what they do best: producing exceptional flowers while benefiting from professional systems operating behind the scenes. "
             "The result is a business model that combines the authenticity of local flower farming with the efficiency of a modern subscription business.\n\n"
-            "— A Network, Not A Franchise —\n\n"
+            " A Network, Not A Franchise \n\n"
             "One of the most important principles behind the Heritage Bloom Club is independence. "
             "The Bloom Club is not a franchise, an employment model, a wholesale marketplace or a corporate flower network. "
             "Instead, it functions as a support platform designed to strengthen existing flower farms while allowing growers to remain fully independent. "
             "Participating growers continue to decide what they grow, how they grow it, how much they produce, which customers they service and the direction of their own businesses. "
             "Heritage provides the infrastructure, technology and customer acquisition systems that connect growers with subscribers while removing many of the operational barriers that often limit growth.\n\n"
             "This distinction is important. We are not building one giant flower farm. We are building a network of exceptional flower farms.\n\n"
-            "— Keeping Flowers Local —\n\n"
+            " Keeping Flowers Local \n\n"
             "At the heart of the Bloom Club is a commitment to locality. "
             "We believe flowers are at their best when they travel the shortest possible distance between the field and the vase. "
             "Every participating grower services their own community, with customers matched according to location, delivery area, availability and capacity. "
@@ -235,14 +235,14 @@ PROSPECTUS_CHAPTERS = [
             "A customer in Wellington receives flowers from a Wellington grower. A customer in Taranaki receives flowers from a Taranaki grower. "
             "A customer in Hawke's Bay receives flowers from a Hawke's Bay grower. "
             "The result is a stronger relationship between customer and grower, greater support for regional agriculture and a flower experience that feels personal rather than transactional.\n\n"
-            "— The Subscription Advantage —\n\n"
+            " The Subscription Advantage \n\n"
             "Traditional flower sales rely on repeated purchasing decisions. "
             "Every week, growers must convince customers to visit a market, place an order or return for another purchase. The Bloom Club changes that dynamic. "
             "Instead of constantly searching for new customers, growers build a base of committed seasonal subscribers. "
             "Once a customer joins, they become part of the Bloom Club for the season, transforming flower sales from one-off transactions into ongoing relationships. "
             "Subscribers know when flowers are arriving. Growers know who they are growing for. "
             "This creates stronger forecasting, improved production planning and a more stable business model built around recurring revenue rather than unpredictable sales.\n\n"
-            "— The Bloom Box Experience —\n\n"
+            " The Bloom Box Experience \n\n"
             "One of the most distinctive aspects of the Bloom Club is the product itself. "
             "The Bloom Club does not sell bouquets and it does not compete with florists. "
             "Instead, subscribers receive Bloom Boxes containing a carefully curated collection of seasonal flowers, dahlias, fillers, textural elements and foliage presented flat within premium packaging. "
@@ -251,45 +251,45 @@ PROSPECTUS_CHAPTERS = [
             "Customers become part of the creative process, learning about seasonality, experimenting with design and creating arrangements that reflect their own style. "
             "Florists create finished works of art. Flower farmers provide the ingredients. "
             "The Bloom Club celebrates the grower's role within that relationship while creating a unique offering that sits comfortably alongside traditional floristry.\n\n"
-            "— Predictable Income For Growers —\n\n"
+            " Predictable Income For Growers \n\n"
             "Predictability is one of the most valuable assets any business can possess. "
             "Many flower farms begin the season without knowing how many flowers they will sell, what revenue they will generate or whether their marketing efforts will succeed. "
             "The Bloom Club changes that by securing subscribers before the season begins. "
             "Growers know how many Bloom Boxes are required, when deliveries are scheduled and what income can reasonably be expected. "
             "This allows for better production planning, improved resource allocation, more confident hiring decisions and stronger long-term investment. "
             "For many growers, that certainty may be more valuable than the revenue itself.\n\n"
-            "— Reducing Administrative Burden —\n\n"
+            " Reducing Administrative Burden \n\n"
             "Administration is one of the most overlooked costs in flower farming. "
             "Every enquiry, payment, customer update, delivery adjustment and subscription change consumes valuable time. "
             "While these tasks are necessary, they often prevent growers from focusing on the work that actually generates value. "
             "The Bloom Club has been designed to automate as much of this workload as possible. "
             "Through the Growers Portal, subscribers are managed, orders are allocated, invoices are generated and customer information is organised through a centralised system. "
             "The result is simple: more time spent growing and less time spent managing spreadsheets.\n\n"
-            "— The Growers Portal —\n\n"
+            " The Growers Portal \n\n"
             "The Growers Portal serves as the operational hub of the Heritage Bloom Club. "
             "Every participating grower receives access to a platform that provides complete control over subscriber capacity, delivery radius, delivery fees, seasonal availability and business reporting. "
             "Growers can monitor subscriber numbers, revenue forecasts and seasonal performance while maintaining full control over how their businesses operate. "
             "The platform does not replace the grower. It simply provides better tools, clearer visibility and a more efficient way to manage seasonal subscriptions.\n\n"
-            "— Fortnightly Advance Payments —\n\n"
+            " Fortnightly Advance Payments \n\n"
             "Cashflow is critical for every small business. "
             "Waiting weeks or months for payment creates unnecessary pressure, particularly during peak production periods when labour and growing costs are at their highest. "
             "For this reason, the Bloom Club has been designed around fortnightly advance payments. "
             "Growers are paid based on active subscriptions allocated for the upcoming delivery period, creating predictable cashflow and reducing financial stress. "
             "The Growers Portal automatically generates invoices from the grower's business to Heritage, creating a clean and professional business-to-business relationship while simplifying administration.\n\n"
-            "— Founding Grower Benefits —\n\n"
+            " Founding Grower Benefits \n\n"
             "Every successful business relies on early supporters, and the Heritage Bloom Club is no different. "
             "Growers who join during the launch phase become Founding Growers and receive exclusive long-term benefits in recognition of the role they play in establishing the platform. "
             "During Year One, revenue is shared on a 60% grower and 40% Heritage basis. "
             "From Year Two onwards, Founding Growers move permanently to a 70% grower and 30% Heritage structure while they remain active participants within the network. "
             "This enhanced revenue share recognises the contribution of growers who help establish the Bloom Club during its formative years and provides a meaningful long-term financial advantage.\n\n"
-            "— Performance Bonus Program —\n\n"
+            " Performance Bonus Program \n\n"
             "The Bloom Club has also been designed to reward growers who actively build strong local subscriber communities. "
             "Founding Growers who complete the season with 25 active subscribers receive a $1,500 cash bonus. "
             "Growers reaching 50 subscribers receive a $3,500 bonus, while those achieving 75 subscribers receive $6,000. "
             "The highest-performing growers, reaching 100 active subscribers, receive a $10,000 cash bonus. "
             "The objective is simple: reward commitment, reward growth and reward community building. "
             "As the network expands, additional incentive programs may be introduced to recognise exceptional performance and leadership.\n\n"
-            "— Building Something Bigger Together —\n\n"
+            " Building Something Bigger Together \n\n"
             "The Heritage Bloom Club is more than a subscription platform. "
             "It is a new operating model for flower farming. "
             "A model where customers receive fresher flowers, growers receive more predictable income, communities support local farms and technology serves agriculture rather than complicating it. "
@@ -318,42 +318,42 @@ PROSPECTUS_CHAPTERS = [
             "No two weeks are identical and no two seasons are identical. "
             "By embracing seasonality rather than fighting against it, the Bloom Club creates a more authentic and meaningful experience for customers "
             "while allowing growers to work with nature rather than against it.\n\n"
-            "— Why Subscription Models Work —\n\n"
+            " Why Subscription Models Work \n\n"
             "Subscription businesses have become one of the most successful business models in the modern economy. "
             "Consumers subscribe to produce boxes, wine clubs, coffee subscriptions, meal kits and membership communities because subscriptions remove decision fatigue. "
             "For growers, subscriptions provide something even more valuable: predictability. "
             "Every subscriber represents future income. Every subscription represents flowers that have effectively been sold before they bloom. "
             "Instead of asking \"who will buy my flowers?\" growers begin asking \"how many flowers do I need to grow?\" "
             "That shift creates stronger planning, greater confidence and a more sustainable foundation for growth.\n\n"
-            "— The Bloom Box Experience —\n\n"
+            " The Bloom Box Experience \n\n"
             "At the centre of the Heritage Bloom Club is the Bloom Box. "
             "Each Bloom Box contains a carefully curated collection of seasonal flowers, dahlias, fillers, textural elements and foliage presented flat within premium packaging. "
             "The flowers are intentionally left unarranged. "
             "Subscribers select the vase, design the arrangement and create something uniquely their own. "
             "Florists create finished works of art. Flower farmers provide the ingredients. "
             "The Bloom Club celebrates the grower's role within that relationship.\n\n"
-            "— Bloom Box Options —\n\n"
+            " Bloom Box Options \n\n"
             "Small Bloom Box · $65 · Gifting, kitchen benches and smaller spaces.\n"
             "Medium Bloom Box · $90 · Family homes and everyday flower lovers.\n"
             "Large Bloom Box · $120 · Flower enthusiasts and maximum abundance.\n\n"
             "Each Bloom Box reflects the season and may vary throughout the year depending on availability and regional growing conditions.\n\n"
-            "— Example Seasonal Value (12 weeks) —\n\n"
+            " Example Seasonal Value (12 weeks) \n\n"
             "Small Bloom Box · $780 per season.\n"
             "Medium Bloom Box · $1,080 per season.\n"
             "Large Bloom Box · $1,440 per season.\n\n"
-            "— Subscription Frequency —\n\n"
+            " Subscription Frequency \n\n"
             "Subscribers may choose between weekly, fortnightly or monthly deliveries. "
             "This flexibility allows customers to choose a membership that suits their lifestyle, budget and flower consumption habits.\n\n"
-            "— The Seasonal Membership Model —\n\n"
+            " The Seasonal Membership Model \n\n"
             "Unlike many subscription businesses, the Heritage Bloom Club is intentionally seasonal. "
             "Its primary focus is the twelve-week Summer Bloom Season, aligning with peak flower production, peak dahlia season and the highest levels of customer demand. "
             "Rather than forcing growers to provide flowers outside their natural production cycle, the Bloom Club follows the rhythm of the growing season. "
             "This improves quality, reduces pressure on growers and creates anticipation among subscribers.\n\n"
-            "— Prepaid Seasonal Memberships —\n\n"
+            " Prepaid Seasonal Memberships \n\n"
             "The long-term objective is simple: secure seasonal revenue before the first flower is harvested. "
             "Subscribers reserve their place before the season begins, providing growers with visibility over production requirements, delivery schedules and expected revenue. "
             "This creates stronger planning, improved forecasting and greater financial confidence throughout the season.\n\n"
-            "— The Customer Journey —\n\n"
+            " The Customer Journey \n\n"
             "1. Join the Bloom Club website.\n"
             "2. Enter a delivery address.\n"
             "3. Confirm local grower availability.\n"
@@ -363,13 +363,13 @@ PROSPECTUS_CHAPTERS = [
             "7. Receive Bloom Boxes throughout the season.\n"
             "8. Renew for the following season.\n\n"
             "Simple for customers. Predictable for growers. Scalable for Heritage.\n\n"
-            "— More Than Flowers —\n\n"
+            " More Than Flowers \n\n"
             "The Heritage Bloom Club is not simply selling flowers. "
             "It is selling connection, creativity, seasonality, community and a meaningful relationship with local agriculture. "
             "Customers gain access to premium locally grown flowers. "
             "Growers gain recurring income and predictable demand. "
             "Communities gain stronger support for local agriculture.\n\n"
-            "— Chapter Summary —\n\n"
+            " Chapter Summary \n\n"
             "The Bloom Club combines local flower production, seasonal memberships and recurring revenue into a simple, scalable model. "
             "Customers receive premium locally grown flowers. "
             "Growers gain predictable demand and stronger cashflow. "
@@ -508,7 +508,7 @@ PROSPECTUS_CHAPTERS = [
                 "type": "callout",
                 "content": (
                     "The Founding Grower phase is intentionally limited. "
-                    "Our objective is not rapid expansion — it is building a strong network of growers who align with the values, standards "
+                    "Our objective is not rapid expansion, it is building a strong network of growers who align with the values, standards "
                     "and long-term vision of the Bloom Club."
                 ),
             },
@@ -562,7 +562,7 @@ PROSPECTUS_CHAPTERS = [
                     "There are no franchise fees, joining fees, licensing fees or setup fees. "
                     "Heritage earns revenue through the success of the subscription model itself, not by charging growers to participate. "
                     "Through the Growers Portal, every participant determines their own subscriber limits, delivery radius, seasonal capacity and service availability. "
-                    "Growth should be intentional — not overwhelming."
+                    "Growth should be intentional, not overwhelming."
                 ),
             },
 
@@ -599,7 +599,7 @@ PROSPECTUS_CHAPTERS = [
             "the Growers Portal centralises everything into a single location.\n\n"
             "The objective is simple: reduce administration, increase visibility, improve planning, and allow growers to spend more time growing flowers. "
             "Technology should support growers, not overwhelm them.\n\n"
-            "— Why The Portal Exists —\n\n"
+            " Why The Portal Exists \n\n"
             "Subscription businesses create recurring revenue, but they also create recurring administration. "
             "Customers update addresses, change payment methods, pause subscriptions and make enquiries. "
             "Orders need tracking, invoices need generating and payments need processing. "
@@ -607,26 +607,26 @@ PROSPECTUS_CHAPTERS = [
             "The Growers Portal exists to simplify these processes and create a consistent experience for both growers and customers. "
             "Rather than every farm building its own systems, Heritage provides a shared platform that handles the complexity behind the scenes. "
             "The result is greater efficiency, stronger consistency and a business model that can scale without increasing administrative burden.\n\n"
-            "— Complete Grower Control —\n\n"
+            " Complete Grower Control \n\n"
             "One of the most important principles of the Heritage Bloom Club is that growers remain in control. "
             "The Growers Portal has been designed to provide flexibility rather than restrictions. "
             "Every grower determines their own subscriber capacity, delivery radius, service availability and seasonal workload. "
             "Whether a grower wishes to service ten subscribers or one hundred, the platform adapts accordingly. "
             "Growth should be intentional. Not overwhelming. "
             "By allowing growers to control capacity and service areas, the Bloom Club ensures participation remains manageable regardless of farm size.\n\n"
-            "— Subscriber & Delivery Management —\n\n"
+            " Subscriber & Delivery Management \n\n"
             "The Growers Portal provides a complete overview of every active subscription allocated to a grower. "
             "Subscriber information, delivery schedules, Bloom Box selections, customer notes and service requirements are organised within a single dashboard, "
             "creating a clear view of upcoming commitments and seasonal demand. "
             "As customers make changes through the subscriber portal, information updates automatically, reducing administration and minimising the risk of errors. "
             "The objective is to create a smoother experience for both growers and subscribers while eliminating unnecessary paperwork.\n\n"
-            "— Automated Customer Allocation —\n\n"
+            " Automated Customer Allocation \n\n"
             "One of the most valuable features of the Bloom Club ecosystem is automatic customer allocation. "
             "When a customer joins the Bloom Club, the system evaluates location, grower availability, delivery radius and current capacity "
             "before assigning that subscriber to the most appropriate participating farm. "
             "Growers do not need to compete for customers. Customers do not need to search for growers. The system connects both parties automatically. "
             "This creates a more efficient experience while ensuring flowers remain local and growers receive customers they are capable of servicing.\n\n"
-            "— Automated Invoicing & Payments —\n\n"
+            " Automated Invoicing & Payments \n\n"
             "Administration is often one of the most frustrating aspects of running a small business. "
             "The Growers Portal has been designed to automate this process wherever possible. "
             "Invoices are generated automatically from the grower's business to Heritage Bloom Club, "
@@ -635,24 +635,24 @@ PROSPECTUS_CHAPTERS = [
             "To further support growers, the Bloom Club operates on a fortnightly advance payment structure. "
             "Payments are calculated based on active subscriptions allocated for the upcoming delivery period, "
             "providing predictable cashflow and improved financial certainty throughout the season.\n\n"
-            "— Reporting & Forecasting —\n\n"
+            " Reporting & Forecasting \n\n"
             "One of the most powerful benefits of a subscription-based model is visibility. "
             "Because subscribers commit in advance, growers gain access to information that is rarely available through traditional flower sales channels. "
             "Revenue forecasts, subscriber numbers, delivery schedules and seasonal performance can all be monitored through the platform. "
             "This allows growers to plan production more accurately, allocate resources more effectively and make business decisions with greater confidence. "
             "Instead of guessing demand, growers can respond to real data.\n\n"
-            "— Mobile-Friendly By Design —\n\n"
+            " Mobile-Friendly By Design \n\n"
             "Flower farmers spend most of their time in the field, not behind a desk. "
             "For this reason, the Growers Portal has been designed with mobile accessibility in mind. "
             "Subscriber information, delivery schedules, revenue reporting and notifications can be accessed from phones, tablets and desktop devices. "
             "The platform travels with the grower. Not the other way around.\n\n"
-            "— Building For The Future —\n\n"
+            " Building For The Future \n\n"
             "The Growers Portal is not a static piece of software. It is intended to evolve alongside the Bloom Club network. "
             "As participation grows, Heritage will continue investing in technology designed to simplify administration, "
             "improve customer experiences and provide growers with increasingly powerful tools for managing their businesses. "
             "Future enhancements may include route optimisation, subscriber waitlists, advanced forecasting tools, marketing automation and additional reporting capabilities. "
             "Every improvement should make running a flower farm easier.\n\n"
-            "— Chapter Summary —\n\n"
+            " Chapter Summary \n\n"
             "The Growers Portal is the technological backbone of the Heritage Bloom Club. "
             "By centralising subscriptions, customer management, invoicing, reporting and payments, "
             "the platform removes many of the administrative challenges associated with operating a modern flower farm. "
@@ -667,7 +667,7 @@ PROSPECTUS_CHAPTERS = [
         "title": "Operations & Payment Structure",
         "subtitle": "How the business relationship works.",
         "read_minutes": 6,
-        "body": "",  # rendered via blocks below
+        "body": "", # rendered via blocks below
         "blocks": [
             {"type": "heading", "content": "✦ The Bloom Club Business Model ✦"},
             {
@@ -805,7 +805,7 @@ PROSPECTUS_CHAPTERS = [
         "title": "Marketing & Subscriber Growth",
         "subtitle": "How Heritage brings customers to you.",
         "read_minutes": 6,
-        "body": "",  # rendered via blocks below
+        "body": "", # rendered via blocks below
         "blocks": [
             {
                 "type": "text",
@@ -854,7 +854,7 @@ PROSPECTUS_CHAPTERS = [
                 "type": "text",
                 "content": (
                     "Subscriber acquisition relies on multiple channels working together. "
-                    "Heritage invests in a coordinated marketing programme across social media, search, email, partnerships and paid acquisition — "
+                    "Heritage invests in a coordinated marketing programme across social media, search, email, partnerships and paid acquisition, "
                     "each channel reinforcing the others. "
                     "No single channel carries the load alone, and no single grower is asked to fund campaigns out of pocket. "
                     "Marketing costs are absorbed by Heritage and recovered through the platform's share of subscription revenue."
@@ -884,7 +884,7 @@ PROSPECTUS_CHAPTERS = [
                 "content": (
                     "Modern customers buy stories, not products. "
                     "They buy the grower behind the flowers, the season behind the bloom, the place behind the box. "
-                    "Heritage actively promotes the people and farms that make up the Bloom Club — through grower profiles, "
+                    "Heritage actively promotes the people and farms that make up the Bloom Club, through grower profiles, "
                     "behind-the-scenes content, seasonal updates and feature articles. "
                     "The grower is the hero. Heritage is the storyteller."
                 ),
@@ -970,7 +970,7 @@ PROSPECTUS_CHAPTERS = [
                 ],
                 "footer": (
                     "Reaching one subscriber takes hundreds of impressions. "
-                    "Network-level marketing makes that possible — and is the reason the Heritage share exists."
+                    "Network-level marketing makes that possible, and is the reason the Heritage share exists."
                 ),
             },
         ],
@@ -1001,7 +1001,7 @@ PROSPECTUS_CHAPTERS = [
                     "Rather than building one large farm or a single regional operation, "
                     "Heritage is building a connected network of independent flower farms spread across New Zealand. "
                     "Each grower services their own delivery region. Each region forms a node in the larger Bloom Club. "
-                    "Together, those nodes create a national platform — one that no single farm could build alone, "
+                    "Together, those nodes create a national platform, one that no single farm could build alone, "
                     "and one that gets stronger with every grower who joins."
                 ),
             },
@@ -1025,7 +1025,7 @@ PROSPECTUS_CHAPTERS = [
                 "content": (
                     "Subscribers are never asked to choose a grower. They simply enter their delivery address and the system does the rest. "
                     "Behind the scenes, the Growers Portal evaluates the customer's location, the nearest available growers, "
-                    "their current capacity and their delivery radius — and assigns the subscription to whichever farm is best placed to service it. "
+                    "their current capacity and their delivery radius, and assigns the subscription to whichever farm is best placed to service it. "
                     "Growers do not compete for customers. Customers do not need to search. The match is automatic."
                 ),
             },
@@ -1192,7 +1192,7 @@ PROSPECTUS_CHAPTERS = [
         "id": "ch-12",
         "number": 11,
         "title": "Brand Standards & Customer Experience",
-        "subtitle": "What customers receive — and why they stay.",
+        "subtitle": "What customers receive, and why they stay.",
         "read_minutes": 6,
         "body": "",
         "blocks": [
@@ -1200,7 +1200,7 @@ PROSPECTUS_CHAPTERS = [
                 "type": "text",
                 "content": (
                     "Brand standards are not about logos or templates. "
-                    "They are about the experience a subscriber has when a Bloom Box arrives on their doorstep — and the impression that experience leaves behind. "
+                    "They are about the experience a subscriber has when a Bloom Box arrives on their doorstep, and the impression that experience leaves behind. "
                     "Every grower in the network helps shape that impression. "
                     "Consistent, professional standards are what turn a first-time subscriber into a loyal, returning member of the Bloom Club."
                 ),
@@ -1262,7 +1262,7 @@ PROSPECTUS_CHAPTERS = [
                 "content": (
                     "What sets the Bloom Club apart from any other flower subscription is that subscribers know who grew their flowers. "
                     "Every box includes the grower's name, region and a short seasonal note. "
-                    "Growers may include a hand-signed card, a tied piece of twine, a sprig of garden herb — small, authentic touches that machines cannot replicate. "
+                    "Growers may include a hand-signed card, a tied piece of twine, a sprig of garden herb, small, authentic touches that machines cannot replicate. "
                     "These details turn a delivery into a story, and a customer into a fan of the farm."
                 ),
             },
@@ -1352,7 +1352,7 @@ PROSPECTUS_CHAPTERS = [
                 ],
                 "footer": (
                     "The end goal of the Bloom Club is not flowers. "
-                    "It is recurring customers — for the grower, and for the network."
+                    "It is recurring customers, for the grower, and for the network."
                 ),
             },
         ],
@@ -1369,7 +1369,7 @@ PROSPECTUS_CHAPTERS = [
                 "type": "text",
                 "content": (
                     "The Bloom Club lives or dies by what is inside the box. "
-                    "This chapter defines the practical standards every grower is asked to meet — "
+                    "This chapter defines the practical standards every grower is asked to meet, "
                     "from how stems are cut and conditioned, through how Bloom Boxes are packed and delivered, "
                     "to how the network responds when something goes wrong. "
                     "These are not bureaucratic rules. They are the shared standards that keep subscribers renewing season after season."
@@ -1470,7 +1470,7 @@ PROSPECTUS_CHAPTERS = [
                     "Network capacity checked in neighbouring region",
                     "Subscribers notified honestly and early",
                     "Substitute box arranged or delivery rescheduled",
-                    "Grower supported — no penalty for genuine events",
+                    "Grower supported, no penalty for genuine events",
                 ],
                 "footer": "Risk is shared. The network exists, in part, for moments like these.",
             },
@@ -1504,7 +1504,7 @@ PROSPECTUS_CHAPTERS = [
                         ],
                     },
                 ],
-                "footer": "Three layers of quality assurance — light-touch, but consistent across the network.",
+                "footer": "Three layers of quality assurance, light-touch, but consistent across the network.",
             },
 
             {"type": "heading", "content": "✦ Consistency, Not Perfection ✦"},
@@ -1518,7 +1518,7 @@ PROSPECTUS_CHAPTERS = [
                 "type": "text",
                 "content": (
                     "Every grower has a hard week. Every season has surprises. "
-                    "What the Bloom Club asks of its growers is not flawlessness — but reliability. "
+                    "What the Bloom Club asks of its growers is not flawlessness, but reliability. "
                     "A subscriber who can count on what arrives every fortnight is a subscriber who renews. "
                     "That is the standard we are quietly building, together."
                 ),
@@ -1538,7 +1538,7 @@ PROSPECTUS_CHAPTERS = [
                 "type": "text",
                 "content": (
                     "By this point in the prospectus, the opportunity should speak for itself. "
-                    "This chapter exists to provide reassurance and clarity — not legal detail. "
+                    "This chapter exists to provide reassurance and clarity, not legal detail. "
                     "The binding agreements that govern the relationship between each grower and Heritage are presented "
                     "(and signed) in Stage 3 of the application portal. What follows here is the operating framework "
                     "that sits underneath all of those documents."
@@ -1634,7 +1634,7 @@ PROSPECTUS_CHAPTERS = [
                 "type": "text",
                 "content": (
                     "Flower farming is, by its nature, subject to weather, biology and the unexpected. "
-                    "When a delivery period is at risk — illness, weather event, crop failure, supply chain disruption — "
+                    "When a delivery period is at risk, illness, weather event, crop failure, supply chain disruption, "
                     "the Bloom Club is designed to respond as a network rather than leaving any single grower exposed."
                 ),
             },
@@ -1709,7 +1709,7 @@ PROSPECTUS_CHAPTERS = [
                 "content": (
                     "The Heritage Bloom Club is not designed for a single season. "
                     "It is designed to become the home of local flowers in New Zealand. "
-                    "What follows is the roadmap that guides every decision — from the first Founding Grower we accept, "
+                    "What follows is the roadmap that guides every decision, from the first Founding Grower we accept, "
                     "to the regions we activate, to the community we are quietly building together."
                 ),
             },
@@ -2235,7 +2235,7 @@ KEY_DOCUMENTS = [
             {
                 "type": "text",
                 "content": (
-                    "Welcome to the Grower Handbook. This is your day-to-day reference — "
+                    "Welcome to the Grower Handbook. This is your day-to-day reference, "
                     "everything you need to run your Bloom Club operations from the moment a delivery is scheduled "
                     "through to the final renewal of the season. Bookmark it. Return to it. It exists for you."
                 ),
@@ -2317,12 +2317,12 @@ KEY_DOCUMENTS = [
             {
                 "type": "flow",
                 "steps": [
-                    "Sunday — Review subscriber list in Portal",
-                    "Monday — Plan harvest, confirm volumes",
-                    "Tuesday → Wednesday — Harvest and condition",
-                    "Thursday — Pack Bloom Boxes",
-                    "Friday — Deliver and photograph",
-                    "Saturday — Mark deliveries complete, log feedback",
+                    "Sunday, Review subscriber list in Portal",
+                    "Monday, Plan harvest, confirm volumes",
+                    "Tuesday → Wednesday, Harvest and condition",
+                    "Thursday, Pack Bloom Boxes",
+                    "Friday, Deliver and photograph",
+                    "Saturday, Mark deliveries complete, log feedback",
                 ],
                 "footer": "Adjust the days to suit your region's delivery schedule. The order of operations stays the same.",
             },
@@ -2351,7 +2351,7 @@ KEY_DOCUMENTS = [
                     "Top with care card + signed seasonal note",
                     "Twine-tie, seal with Heritage label, photograph",
                 ],
-                "footer": "The whole pack should take 8–12 minutes once you've found your rhythm.",
+                "footer": "The whole pack should take 8 to 12 minutes once you've found your rhythm.",
             },
 
             {"type": "heading", "content": "✦ Delivery Standards ✦"},
@@ -2386,7 +2386,7 @@ KEY_DOCUMENTS = [
                 ),
             },
 
-            {"type": "heading", "content": "✦ The Growers Portal — Quick Reference ✦"},
+            {"type": "heading", "content": "✦ The Growers Portal, Quick Reference ✦"},
             {
                 "type": "checklist",
                 "headers": ["I Need To...", "Where In The Portal"],
@@ -2465,11 +2465,11 @@ KEY_DOCUMENTS = [
         ],
     },
     {"id": "doc-key-03", "title": "Brand Standards Guide", "category": "key", "description": "Visual identity, packaging, photography and social media standards.", "pages": 16, "blocks": [
-        {"type": "text", "content": "Heritage Bloom Club · Version 1.0 · Founding Grower Edition. The Bloom Club brand exists to create trust. Every touchpoint — from packaging to social media to the words we use — should feel consistent, warm, and rooted in local flower farming. This guide outlines the visual and verbal standards that hold the network together."},
+        {"type": "text", "content": "Heritage Bloom Club · Version 1.0 · Founding Grower Edition. The Bloom Club brand exists to create trust. Every touchpoint, from packaging to social media to the words we use, should feel consistent, warm, and rooted in local flower farming. This guide outlines the visual and verbal standards that hold the network together."},
         {"type": "tagline", "content": "Consistent. Warm. Local."},
         {"type": "heading", "content": "✦ Brand Pillars ✦"},
         {"type": "values", "items": [
-            {"name": "Local", "description": "Every visual element should feel rooted in place — Aotearoa, the region, the farm."},
+            {"name": "Local", "description": "Every visual element should feel rooted in place, Aotearoa, the region, the farm."},
             {"name": "Crafted", "description": "Hand-touched, not mass-produced. The grower's care should be visible."},
             {"name": "Seasonal", "description": "Embrace what's blooming. Don't fight the calendar."},
             {"name": "Warm", "description": "Honest, friendly, never corporate."},
@@ -2477,7 +2477,7 @@ KEY_DOCUMENTS = [
         {"type": "heading", "content": "✦ Visual Identity ✦"},
         {"type": "two_column",
          "left": {"title": "Colour Palette", "items": ["Cream #FDFBF7", "Ink Green #2D3720", "Brand Green #4A5D23", "Terracotta accent #C86B52"]},
-         "right": {"title": "Typography", "items": ["Cormorant Garamond — serif, editorial", "Work Sans — body, sans-serif", "Hairline dividers, generous spacing", "No bold all-caps shouting"]}},
+         "right": {"title": "Typography", "items": ["Cormorant Garamond, serif, editorial", "Work Sans, body, sans-serif", "Hairline dividers, generous spacing", "No bold all-caps shouting"]}},
         {"type": "heading", "content": "✦ Packaging Standards ✦"},
         {"type": "checklist", "headers": ["Element", "Required"], "rows": [
             {"label": "Heritage-branded outer wrap", "value": "Yes"},
@@ -2537,7 +2537,7 @@ KEY_DOCUMENTS = [
                 "content": (
                     "The Heritage Bloom Club does not sell bouquets. The Heritage Bloom Club delivers ingredients. "
                     "Subscribers receive a carefully curated collection of flowers and foliage that allow them to create "
-                    "their own arrangements at home. The flowers remain unarranged by design — to create creativity, "
+                    "their own arrangements at home. The flowers remain unarranged by design, to create creativity, "
                     "connection, seasonality and customer engagement."
                 ),
             },
@@ -2550,7 +2550,7 @@ KEY_DOCUMENTS = [
                         "title": "Small · $65",
                         "items": [
                             "Kitchen benches, home offices, gifts",
-                            "Recommended: 10–15 stems",
+                            "Recommended: 10 to 15 stems",
                             "One or two vase arrangements",
                             "Feature flowers, supporting blooms, texture, foliage",
                         ],
@@ -2559,7 +2559,7 @@ KEY_DOCUMENTS = [
                         "title": "Medium · $90",
                         "items": [
                             "Family homes, dining tables, regular flower lovers",
-                            "Recommended: 18–25 stems",
+                            "Recommended: 18 to 25 stems",
                             "Abundant, balanced, versatile",
                             "Premium feature flowers, supporting blooms, texture, foliage",
                         ],
@@ -2568,7 +2568,7 @@ KEY_DOCUMENTS = [
                         "title": "Large · $120",
                         "items": [
                             "Flower enthusiasts, entertainers, larger homes",
-                            "Recommended: 30–40 stems",
+                            "Recommended: 30 to 40 stems",
                             "Maximum abundance and visual impact",
                             "Premium feature + additional focals, generous foliage",
                         ],
@@ -2666,7 +2666,7 @@ KEY_DOCUMENTS = [
                     {"label": "Flowers unlikely to last", "value": "Damages trust"},
                     {"label": "Material below Bloom Club standards", "value": "Damages brand"},
                 ],
-                "footer": "If in doubt — leave it out.",
+                "footer": "If in doubt, leave it out.",
             },
 
             {"type": "heading", "content": "✦ Customer Delight ✦"},
@@ -2766,7 +2766,7 @@ KEY_DOCUMENTS = [
                         ],
                     },
                 ],
-                "footer": "If in doubt — leave it out.",
+                "footer": "If in doubt, leave it out.",
             },
 
             {"type": "heading", "content": "✦ Harvest & Conditioning Standards ✦"},
@@ -2822,7 +2822,7 @@ KEY_DOCUMENTS = [
                 "type": "text",
                 "content": (
                     "Flowers should be inspected before packing. Do not send flowers showing active pests, "
-                    "significant disease, contamination or visible mould. Minor field imperfections may occur naturally — "
+                    "significant disease, contamination or visible mould. Minor field imperfections may occur naturally, "
                     "but active problems should never reach customers. "
                     "Foliage should be fresh, healthy, add value and enhance arrangements. "
                     "Do not use foliage simply to increase stem counts. Every stem included should earn its place in the Bloom Box."
@@ -2904,7 +2904,7 @@ KEY_DOCUMENTS = [
         "id": "doc-key-06",
         "title": "Customer Service Standards",
         "category": "key",
-        "description": "How we treat subscribers — written, spoken and in person.",
+        "description": "How we treat subscribers, written, spoken and in person.",
         "pages": 8,
         "blocks": [
             {"type": "text", "content": "Heritage Bloom Club · Version 1.0 · Founding Grower Edition. Flowers create joy. Customer service protects that joy. The Heritage Bloom Club is built on relationships. While flowers are at the centre of the experience, the way customers are treated will often determine whether they renew their subscription, recommend the Bloom Club or continue supporting local growers."},
@@ -2932,11 +2932,11 @@ KEY_DOCUMENTS = [
             {"type": "text", "content": "Subscribers should understand that flowers are seasonal, Bloom Boxes change throughout the season, contents may vary, deliveries are locally produced and Bloom Boxes arrive unarranged. Clear expectations reduce misunderstandings and improve customer satisfaction."},
             {"type": "heading", "content": "✦ Handling Complaints ✦"},
             {"type": "flow", "steps": [
-                "Listen — allow the customer to explain the concern",
-                "Acknowledge — thank them for bringing it forward",
-                "Investigate — review the facts objectively",
-                "Resolve — provide a fair and reasonable solution",
-                "Learn — identify opportunities for improvement",
+                "Listen, allow the customer to explain the concern",
+                "Acknowledge, thank them for bringing it forward",
+                "Investigate, review the facts objectively",
+                "Resolve, provide a fair and reasonable solution",
+                "Learn, identify opportunities for improvement",
             ], "footer": "The objective is resolution. Not blame."},
             {"type": "heading", "content": "✦ Common Customer Issues ✦"},
             {"type": "two_column",
@@ -3078,7 +3078,7 @@ KEY_DOCUMENTS = [
             {
                 "type": "text",
                 "content": (
-                    "Growers may establish delivery schedules that suit their business — Tuesday, Wednesday, Thursday or Friday deliveries. "
+                    "Growers may establish delivery schedules that suit their business, Tuesday, Wednesday, Thursday or Friday deliveries. "
                     "Consistency is more important than speed. Subscribers value reliability."
                 ),
             },
@@ -3238,7 +3238,7 @@ KEY_DOCUMENTS = [
              "footer": "When capacity is reached, new subscribers are automatically redirected elsewhere within the network."},
 
             {"type": "heading", "content": "✦ Revenue, Payments & Automated Invoicing ✦"},
-            {"type": "text", "content": "The Payments Dashboard provides complete financial visibility — revenue forecast, upcoming payments, historical payments, active subscriber revenue, seasonal summary and bonus tracking. The portal automatically generates invoices from your business to Heritage Bloom Club, including subscription revenue, payment period, subscriber allocation summary and revenue share breakdown. This removes the need for manual invoicing."},
+            {"type": "text", "content": "The Payments Dashboard provides complete financial visibility, revenue forecast, upcoming payments, historical payments, active subscriber revenue, seasonal summary and bonus tracking. The portal automatically generates invoices from your business to Heritage Bloom Club, including subscription revenue, payment period, subscriber allocation summary and revenue share breakdown. This removes the need for manual invoicing."},
 
             {"type": "heading", "content": "✦ Founding Grower Bonus Tracker ✦"},
             {"type": "table", "headers": ["Active Subscribers", "Bonus"], "rows": [
@@ -3262,7 +3262,7 @@ KEY_DOCUMENTS = [
              "left": {"title": "Message Centre", "items": ["System Notifications", "Delivery Updates", "Subscriber Alerts", "Operational Updates"]},
              "right": {"title": "Support Centre", "items": ["Technical Support", "Operational Support", "Billing Support", "Training Resources", "FAQ Database"]},
              "footer": "Support requests can be submitted directly through the portal."},
-            {"type": "text", "content": "The Document Library contains the Founding Grower Charter, Grower Handbook, Brand Standards Guide, Bloom Box Standards, Quality Assurance Guide, Delivery Guide, Customer Service Standards and all agreements and policies — your central resource hub."},
+            {"type": "text", "content": "The Document Library contains the Founding Grower Charter, Grower Handbook, Brand Standards Guide, Bloom Box Standards, Quality Assurance Guide, Delivery Guide, Customer Service Standards and all agreements and policies, your central resource hub."},
 
             {"type": "heading", "content": "✦ Seasonal Notifications & Mobile Access ✦"},
             {"type": "two_column",
@@ -3332,11 +3332,11 @@ FINANCIAL_DOCUMENTS = [
         {"type": "text", "content": "Bloom Club payments are issued fortnightly in advance, calculated against the upcoming delivery period's active subscriber allocations."},
         {"type": "heading", "content": "✦ The Fortnightly Cycle ✦"},
         {"type": "flow", "steps": [
-            "Sunday — Subscriber list locked for upcoming fortnight",
-            "Monday — Heritage calculates allocations",
-            "Monday — Portal auto-generates grower invoice",
-            "Tuesday — Funds released to nominated grower account",
-            "Friday onwards — Grower delivers Bloom Boxes for the fortnight",
+            "Sunday, Subscriber list locked for upcoming fortnight",
+            "Monday, Heritage calculates allocations",
+            "Monday, Portal auto-generates grower invoice",
+            "Tuesday, Funds released to nominated grower account",
+            "Friday onwards, Grower delivers Bloom Boxes for the fortnight",
         ], "footer": "Advance payment means cashflow lands before you pack."},
         {"type": "heading", "content": "✦ What You Need On File ✦"},
         {"type": "checklist", "headers": ["Item", "Status"], "show_checks": False, "rows": [
@@ -3408,7 +3408,7 @@ LEGAL_DOCUMENTS = [
             {"type": "text", "content": "The Grower agrees to comply with Bloom Box Standards, Quality Assurance Standards, Customer Service Standards and Delivery Standards. Failure to maintain standards may result in corrective action. The objective is improvement and consistency."},
 
             {"type": "heading", "content": "✦ 13. Service Interruptions ✦"},
-            {"type": "text", "content": "The Grower acknowledges that flower farming involves circumstances beyond reasonable control — weather events, crop failures, illness, vehicle breakdowns, family emergencies. Where practical, Heritage should be notified as soon as possible. Both parties will work cooperatively to minimise subscriber disruption."},
+            {"type": "text", "content": "The Grower acknowledges that flower farming involves circumstances beyond reasonable control, weather events, crop failures, illness, vehicle breakdowns, family emergencies. Where practical, Heritage should be notified as soon as possible. Both parties will work cooperatively to minimise subscriber disruption."},
 
             {"type": "heading", "content": "✦ 14. Intellectual Property ✦"},
             {"type": "two_column",
@@ -3416,7 +3416,7 @@ LEGAL_DOCUMENTS = [
              "right": {"title": "Heritage Retains", "items": ["Heritage Bloom Club branding", "Website systems", "Portal technology", "Marketing assets", "Operational resources"]}},
 
             {"type": "heading", "content": "✦ 15 & 16. Term & Termination ✦"},
-            {"type": "text", "content": "This Agreement remains active while the Grower participates in the Bloom Club and both parties continue operating under the agreement. The agreement may be reviewed periodically as the network develops. Either party may terminate participation with reasonable notice. Heritage may suspend or terminate participation where serious concerns arise — repeated non-fulfilment, serious quality issues, misuse of brand assets, fraudulent conduct or actions causing reputational harm. Where practical, concerns will be addressed through discussion and corrective action before termination is considered."},
+            {"type": "text", "content": "This Agreement remains active while the Grower participates in the Bloom Club and both parties continue operating under the agreement. The agreement may be reviewed periodically as the network develops. Either party may terminate participation with reasonable notice. Heritage may suspend or terminate participation where serious concerns arise, repeated non-fulfilment, serious quality issues, misuse of brand assets, fraudulent conduct or actions causing reputational harm. Where practical, concerns will be addressed through discussion and corrective action before termination is considered."},
 
             {"type": "heading", "content": "✦ 17. Continuous Improvement ✦"},
             {"type": "text", "content": "The Heritage Bloom Club is intended to evolve. The Grower acknowledges that systems may improve, processes may change, technology may develop and new opportunities may emerge. Heritage will endeavour to communicate significant changes appropriately."},
@@ -3509,7 +3509,7 @@ LEGAL_DOCUMENTS = [
         {"type": "text", "content": "The Bloom Club is a small, considered network. The way we treat each other matters. This Code applies to every grower and Heritage team member."},
         {"type": "heading", "content": "✦ We Expect ✦"},
         {"type": "values", "items": [
-            {"name": "Respect", "description": "Toward fellow growers, subscribers, and Heritage staff — always."},
+            {"name": "Respect", "description": "Toward fellow growers, subscribers, and Heritage staff, always."},
             {"name": "Honesty", "description": "Straightforward communication, even when it's hard."},
             {"name": "Reliability", "description": "Do what you said you'd do. Communicate when you can't."},
             {"name": "Discretion", "description": "Subscriber and network matters stay inside the network."},
@@ -3531,7 +3531,7 @@ LEGAL_DOCUMENTS = [
             "Arbitration under NZ Arbitration Act 1996 as a last resort",
         ], "footer": "Most disputes are resolved at step 1 or 2 when raised early and honestly."},
         {"type": "heading", "content": "✦ Costs ✦"},
-        {"type": "text", "content": "Each party bears its own costs for steps 1–3. Mediation and arbitration costs are shared equally unless the mediator or arbitrator decides otherwise."},
+        {"type": "text", "content": "Each party bears its own costs for steps 1 to 3. Mediation and arbitration costs are shared equally unless the mediator or arbitrator decides otherwise."},
         {"type": "tagline", "content": "Talk first. Mediate next. Arbitrate only if we must."},
     ]},
     {"id": "doc-leg-09", "title": "Termination Policy", "category": "legal", "description": "How either party may end the relationship and what happens next.", "pages": 4, "blocks": [
@@ -3616,7 +3616,7 @@ KNOWLEDGE_CHECK = [
         "question": "Does the Bloom Club own your farm or land?",
         "options": [
             "Yes, growers transfer ownership on joining",
-            "No — growers retain full ownership of their land and crop",
+            "No, growers retain full ownership of their land and crop",
             "Heritage leases the land for ten years",
             "Only the glasshouse is shared",
         ],
@@ -3782,7 +3782,7 @@ APPENDICES = [
             {"type": "text", "content": "Yes. Growers remain fully independent and may continue attending markets, selling flowers, hosting workshops, selling tubers, seeds and operating their own businesses."},
 
             {"type": "heading", "content": "✦ Do I need hundreds of subscribers? ✦"},
-            {"type": "text", "content": "No. Many growers will create meaningful income with 10–50 subscribers."},
+            {"type": "text", "content": "No. Many growers will create meaningful income with 10 to 50 subscribers."},
 
             {"type": "heading", "content": "✦ Who owns my farm and business? ✦"},
             {"type": "text", "content": "You do. Participation does not transfer ownership of your farm, brand, growing methods or business assets."},
@@ -3820,8 +3820,8 @@ APPENDICES = [
                 "type": "checklist",
                 "headers": ["Benefit", "Founding Grower"],
                 "rows": [
-                    {"label": "Revenue Share — Year One", "value": "60%"},
-                    {"label": "Revenue Share — Year Two+", "value": "70%"},
+                    {"label": "Revenue Share, Year One", "value": "60%"},
+                    {"label": "Revenue Share, Year Two+", "value": "70%"},
                     {"label": "Success Bonus Programme", "value": "Included"},
                     {"label": "Dedicated Grower Profile", "value": "Included"},
                     {"label": "National Marketing Support", "value": "Included"},
@@ -3925,7 +3925,7 @@ APPENDICES = [
     {
         "id": "app-E",
         "letter": "E",
-        "title": "Founding Grower Agreement — Plain English Summary",
+        "title": "Founding Grower Agreement, Plain English Summary",
         "subtitle": "An information-only summary. The full agreement is signed in Stage 3.",
         "blocks": [
             {
@@ -4058,7 +4058,7 @@ APPENDICES = [
             {
                 "type": "text",
                 "content": (
-                    "Flower farming involves risks beyond anyone's control — weather events, crop failure, illness, "
+                    "Flower farming involves risks beyond anyone's control, weather events, crop failure, illness, "
                     "equipment breakdowns or family emergencies. Where issues arise, growers are expected to notify Heritage "
                     "as soon as possible so support and alternative arrangements can be explored."
                 ),
@@ -4069,7 +4069,7 @@ APPENDICES = [
                 "type": "text",
                 "content": (
                     "Participation may be ended by either party with reasonable notice. "
-                    "Heritage may suspend or terminate participation where serious breaches occur — including repeated non-fulfilment, "
+                    "Heritage may suspend or terminate participation where serious breaches occur, including repeated non-fulfilment, "
                     "serious quality concerns, misuse of brand assets, dishonest conduct or behaviour damaging customer trust. "
                     "The objective is always improvement and support before enforcement."
                 ),

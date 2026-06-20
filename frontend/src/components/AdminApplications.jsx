@@ -102,7 +102,7 @@ export default function AdminApplications() {
                 <Th>Status</Th>
                 <Th>Score</Th>
                 <Th>Submitted</Th>
-                <Th>—</Th>
+                <Th> </Th>
               </tr>
             </thead>
             <tbody>
@@ -118,7 +118,7 @@ export default function AdminApplications() {
                     data-testid={`admin-app-row-${a.id}`}
                   >
                     <Td>
-                      <div className="font-serif text-base">{u?.name || "—"}</div>
+                      <div className="font-serif text-base">{u?.name || "·"}</div>
                       <div className="text-xs text-[var(--bloom-ink-muted)]">{u?.email}</div>
                       {a.data?.farm_name && <div className="text-xs italic text-[var(--bloom-ink-muted)]">{a.data.farm_name}</div>}
                     </Td>
@@ -246,7 +246,7 @@ function ApplicationDetail({ detail, onDecision, onDeleted }) {
         <Row label="Delivery" v={d.can_deliver_locally ? `Yes · ${d.delivery_radius_km}km` : "No"} />
         <Row label="Target subscribers" v={d.target_subscribers} />
         <Row label="Weekly capacity" v={d.weekly_capacity_boxes ? `${d.weekly_capacity_boxes} boxes` : ""} />
-        <Row label="Season" v={[d.season_start_month, d.season_end_month].filter(Boolean).join(" – ")} />
+        <Row label="Season" v={[d.season_start_month, d.season_end_month].filter(Boolean).join("·")} />
       </DetailSection>
 
       <DetailSection title="References">

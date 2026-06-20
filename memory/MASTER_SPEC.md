@@ -1,4 +1,4 @@
-# THE BLOOM CLUB — MASTER PLATFORM BUILD SPECIFICATION
+# THE BLOOM CLUB, MASTER PLATFORM BUILD SPECIFICATION
 
 This is the canonical product spec. All future work flows from this document.
 Last updated by founder: 20 Jun 2026.
@@ -43,7 +43,7 @@ Community & Events · Utility Interface
 
 ## SUBSCRIPTION SYSTEM (replaces waitlist)
 
-- **Default season**: 1 January – 31 March (controlled by Season Manager)
+- **Default season**: 1 January, 31 March (controlled by Season Manager)
 - **Sizes**: Small · Medium · Large (editable in Console)
 - **Frequency**: Weekly · Fortnightly · Monthly
 - **Length**: 4w · 6w · 8w · 10w · Full Season (admin configurable)
@@ -90,13 +90,13 @@ assigns grower → updates Console, Grower Portal, Subscriber Portal automatical
 
 ---
 
-## GROWER PORTAL — Sticker Navigation
+## GROWER PORTAL, Sticker Navigation
 Dashboard · My Subscribers · Allocations · Delivery Schedule · Availability · Stem Forecaster ·
 Harvest Reports · Payments · Messages · Documents · Grower Network · Farm Profile · Growth Tracker · Settings
 
 ---
 
-## SUBSCRIBER PORTAL — Sticker Navigation
+## SUBSCRIBER PORTAL, Sticker Navigation
 Dashboard · My Subscription · My Deliveries · My Grower · Billing & Payments · Gift Subscriptions ·
 Flower Preferences · Messages · Bulletin Board · Rewards · My Account
 

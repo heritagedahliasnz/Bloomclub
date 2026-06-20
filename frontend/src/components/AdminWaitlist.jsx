@@ -50,8 +50,8 @@ export default function AdminWaitlist() {
                   <Td><div className="font-serif">{e.name}</div></Td>
                   <Td><a href={`mailto:${e.email}`} className="inline-flex items-center gap-1 underline"><Mail size={11} /> {e.email}</a></Td>
                   <Td>{e.region || <em className="text-[var(--bloom-ink-muted)]"></em>}</Td>
-                  <Td className="capitalize">{e.box_size || "—"}</Td>
-                  <Td className="capitalize">{e.frequency || "—"}</Td>
+                  <Td className="capitalize">{e.box_size || "·"}</Td>
+                  <Td className="capitalize">{e.frequency || "·"}</Td>
                   <Td><span className="text-xs italic">{e.notes || ""}</span></Td>
                 </tr>
               ))}

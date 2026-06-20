@@ -57,7 +57,7 @@ function App() {
             <Route path="/subscribe" element={<SubscribePage />} />
             <Route path="/checkout/return" element={<CheckoutReturnPage />} />
 
-            {/* Auth — always accessible so admins can sign out & register a test grower */}
+            {/* Auth, always accessible so admins can sign out & register a test grower */}
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
 

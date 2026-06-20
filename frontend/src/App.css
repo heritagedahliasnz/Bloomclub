@@ -1,4 +1,4 @@
-/* Reset old App.css styles — we use index.css */
+/* Reset old App.css styles, we use index.css */
 .App {
     min-height: 100vh;
     background: var(--bloom-bg, #FDFBF7);

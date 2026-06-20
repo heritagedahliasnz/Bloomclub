@@ -73,7 +73,7 @@ export default function InviteGrowerModal({ onClose, onInvited }) {
                 </Field>
                 <Field label="Region">
                   <select value={form.region} onChange={(e) => set("region", e.target.value)} className="bloom-input" data-testid="invite-region">
-                    <option value="">—</option>
+                    <option value=""> </option>
                     {NZ_REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
                   </select>
                 </Field>

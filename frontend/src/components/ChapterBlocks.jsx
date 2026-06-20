@@ -2,16 +2,16 @@ import React from "react";
 import { Check, ArrowDown, ArrowRight, Sprout, Globe, CreditCard, Cog, Truck, Box, Heart, Leaf } from "lucide-react";
 
 /* ---------------------------------------------------------------------------
-   ChapterBlocks — renders structured visual blocks within a chapter.
+   ChapterBlocks, renders structured visual blocks within a chapter.
    Block types:
-     - text        { type:'text', content }
-     - heading     { type:'heading', content }              section divider
-     - tagline     { type:'tagline', content }              centered hero line
-     - callout     { type:'callout', content }              indented quote
-     - two_column  { type:'two_column', left:{title,items}, right:{title,items}, footer? }
-     - flow        { type:'flow', steps:[string], footer? } vertical arrow flow
-     - checklist   { type:'checklist', title?, rows:[{label,value}], footer? }
-     - infographic { type:'infographic', title?, steps:[{icon,label}] }  horizontal
+     - text { type:'text', content }
+     - heading { type:'heading', content } section divider
+     - tagline { type:'tagline', content } centered hero line
+     - callout { type:'callout', content } indented quote
+     - two_column { type:'two_column', left:{title,items}, right:{title,items}, footer? }
+     - flow { type:'flow', steps:[string], footer? } vertical arrow flow
+     - checklist { type:'checklist', title?, rows:[{label,value}], footer? }
+     - infographic { type:'infographic', title?, steps:[{icon,label}] } horizontal
    --------------------------------------------------------------------------- */
 
 const ICONS = {

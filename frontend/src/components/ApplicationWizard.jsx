@@ -570,7 +570,7 @@ const StepPhotos = ({ data, set }) => {
   return (
     <div data-testid="step-photos">
       <p className="font-serif italic text-[var(--bloom-ink-soft)] mb-6">
-        Add 1–8 photos of your farm, growing space, packing area, and a recent harvest.
+        Add 1 to 8 photos of your farm, growing space, packing area, and a recent harvest.
         Photos are auto-resized to ~1400px.
       </p>
 
@@ -686,13 +686,13 @@ const StepReview = ({ data, missing }) => (
       <ReviewRow label="Local delivery" value={data.can_deliver_locally ? `Yes, ${data.delivery_radius_km}km` : "No"} />
       <ReviewRow label="Target subscribers" value={data.target_subscribers} />
       <ReviewRow label="Weekly capacity" value={data.weekly_capacity_boxes ? `${data.weekly_capacity_boxes} boxes` : ""} />
-      <ReviewRow label="Season" value={[data.season_start_month, data.season_end_month].filter(Boolean).join(" – ")} />
+      <ReviewRow label="Season" value={[data.season_start_month, data.season_end_month].filter(Boolean).join("·")} />
     </ReviewBlock>
 
     <ReviewBlock title="References">
       {(data.references || []).map((r, i) => (
         <div key={i} className="mb-3">
-          <div className="font-serif">{r.name || "—"} <span className="text-[var(--bloom-ink-muted)] text-sm">· {r.role}</span></div>
+          <div className="font-serif">{r.name || "·"} <span className="text-[var(--bloom-ink-muted)] text-sm">· {r.role}</span></div>
           <div className="text-xs text-[var(--bloom-ink-muted)]">{r.email} {r.phone && `· ${r.phone}`}</div>
           {r.relationship && <div className="text-xs italic">{r.relationship}</div>}
         </div>

@@ -14,7 +14,7 @@ export const BRAND_ASSETS = {
   zinnia: "https://customer-assets.emergentagent.com/job_component-ship/artifacts/3286qtv9_file_000000007fa0720ba671d927e460c558%281%29%282%29.png",
 };
 
-// Reserved for the upcoming Grower Dashboard (Stage 4) — 11 tabs:
+// Reserved for the upcoming Grower Dashboard (Stage 4), 11 tabs:
 export const GROWER_TAB_ICONS = {
   farm_profile: "https://customer-assets.emergentagent.com/job_component-ship/artifacts/uo2xtjy8_Farm%20Profile-grower.png",
   growth_tracker: "https://customer-assets.emergentagent.com/job_component-ship/artifacts/iwqo53i2_Growthtracker-grower.png",

@@ -41,7 +41,7 @@ export default function ChapterReader({ chapter, progress, onClose, onProgressUp
         });
         onProgressUpdate?.(data);
       } catch {
-        /* ignore — progress save is best effort */
+        /* ignore, progress save is best effort */
       }
     }
     onClose();

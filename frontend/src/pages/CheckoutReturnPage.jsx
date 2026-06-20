@@ -85,7 +85,7 @@ export default function CheckoutReturnPage() {
             <Loader2 className="mx-auto mb-4 text-[var(--bloom-brand)] animate-spin" strokeWidth={1.5} size={36} />
             <h1 className="font-serif text-4xl mb-3">Confirming your payment…</h1>
             <p className="font-serif italic text-[var(--bloom-ink-soft)]">
-              Hold tight — we're just chatting with Stripe.
+              Hold tight, we're just chatting with Stripe.
             </p>
           </div>
         )}
@@ -99,7 +99,7 @@ export default function CheckoutReturnPage() {
             <AlertCircle className="mx-auto mb-4 text-[var(--bloom-warning)]" strokeWidth={1.5} size={36} />
             <h1 className="font-serif text-4xl mb-3">Checkout expired</h1>
             <p className="font-serif italic text-[var(--bloom-ink-soft)] mb-6">
-              No worries — nothing was charged. You can try again.
+              No worries, nothing was charged. You can try again.
             </p>
             <Link to="/subscribe" className="bloom-btn bloom-btn-primary" data-testid="checkout-retry">Try again</Link>
           </div>

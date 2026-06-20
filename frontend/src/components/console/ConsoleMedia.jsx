@@ -74,7 +74,7 @@ export default function ConsoleMedia() {
         <button onClick={() => setShowUpload(true)} className="bloom-btn bloom-btn-primary" data-testid="media-upload-btn">
           <Plus size={14} /> Upload Asset
         </button>
-        <label className="bloom-btn bloom-btn-outline cursor-pointer ml-2" data-testid="media-zip-btn" title="Drop a ZIP of PNGs — auto categorised by filename">
+        <label className="bloom-btn bloom-btn-outline cursor-pointer ml-2" data-testid="media-zip-btn" title="Drop a ZIP of PNGs, auto categorised by filename">
           <Upload size={14} /> Import ZIP
           <input
             type="file"

@@ -8,7 +8,7 @@ auto-categorises and links them to status keys.
 <category>__<status_key>__<display name>.png
 ```
 - Double underscore (`__`) between fields
-- `<status_key>` is optional — for plain stickers omit it: `<category>__<display name>.png`
+- `<status_key>` is optional, for plain stickers omit it: `<category>__<display name>.png`
 - Spaces, hyphens or underscores inside the display name are all converted to spaces
 
 Or organise inside subfolders matching a category and just name the file:

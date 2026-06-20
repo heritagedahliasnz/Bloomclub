@@ -18,7 +18,7 @@ div[class*="MadeWith"],
     pointer-events: none !important;
 }
 
-/* ----- Public Bloom Club site — Lavender & Plum theme -----
+/* ----- Public Bloom Club site, Lavender & Plum theme -----
    Scoped to `.club-theme` so the Prospectus Portal keeps its olive/parchment look. */
 .club-theme {
     --bloom-bg: #EFE5EF;
@@ -120,7 +120,7 @@ div[class*="MadeWith"],
     background: var(--bloom-border);
 }
 
-/* ----- Heritage Bloom Club Portal — Organic & Earthy theme (default) ----- */
+/* ----- Heritage Bloom Club Portal, Organic & Earthy theme (default) ----- */
 
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Work+Sans:wght@300;400;500;600&display=swap');
 

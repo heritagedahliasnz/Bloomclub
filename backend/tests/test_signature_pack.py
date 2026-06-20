@@ -7,7 +7,7 @@ Covers:
     * 400 when application is still 'submitted' (not approved)
     * 400 when document_id is not in required list (e.g. doc-key-01)
     * 400 when confirm=False
-    * Happy path on approved app — returns signature audit details
+    * Happy path on approved app, returns signature audit details
     * 400 when signing the same document twice
     * After signing all 7 required docs, status auto-transitions to 'active'
       and activated_at is set
@@ -170,7 +170,7 @@ class TestSignValidation:
     def test_sign_requires_approved_status(self):
         s = _register()
         _complete_stage2(s)
-        _submit_application(s)  # status=submitted, not approved
+        _submit_application(s) # status=submitted, not approved
         r = s.post(
             f"{BASE_URL}/api/me/application/sign",
             json={"document_id": PRIMARY, "signed_name": "TEST Sign Grower", "confirm": True},
@@ -232,7 +232,7 @@ class TestFullSigningFlow:
         assert body["signature_status"]["complete"] is False
         assert body["application"]["activated_at"] in (None, "")
 
-        # Sign primary first — verify audit fields
+        # Sign primary first, verify audit fields
         r = s.post(
             f"{BASE_URL}/api/me/application/sign",
             json={"document_id": PRIMARY, "signed_name": "TEST Sign Grower", "confirm": True},
@@ -241,7 +241,7 @@ class TestFullSigningFlow:
         sig = r.json()["signature"]
         assert sig["document_id"] == PRIMARY
         assert sig["document_title"]
-        assert sig["document_hash"] and len(sig["document_hash"]) == 64  # sha256 hex
+        assert sig["document_hash"] and len(sig["document_hash"]) == 64 # sha256 hex
         assert sig["signed_name"] == "TEST Sign Grower"
         assert sig["signed_at"]
         assert "ip" in sig

@@ -1,4 +1,4 @@
-"""End-to-end backend tests for Stage 3 — Grower Application System.
+"""End-to-end backend tests for Stage 3, Grower Application System.
 
 Covers:
 - Stage 3 locked when user hasn't completed Stage 2 (acknowledgement)
@@ -154,7 +154,7 @@ def _complete_stage2(s: requests.Session):
 
 @pytest.fixture(scope="module")
 def locked_grower():
-    """A grower who has NOT completed Stage 2 — used for locked-state tests."""
+    """A grower who has NOT completed Stage 2, used for locked-state tests."""
     return _register_grower("locked")
 
 
@@ -212,7 +212,7 @@ class TestApplicationDraft:
         r = unlocked_grower.post(f"{BASE_URL}/api/me/application/submit")
         assert r.status_code == 400, r.text
         detail = r.json()["detail"]
-        # detail may be dict {message, missing} or stringified — backend returns dict
+        # detail may be dict {message, missing} or stringified, backend returns dict
         assert isinstance(detail, dict)
         assert "missing" in detail and isinstance(detail["missing"], list)
         assert len(detail["missing"]) > 0
@@ -229,7 +229,7 @@ class TestApplicationDraft:
         assert app["submitted_at"] is not None
         assert app["score"] is not None
         assert "breakdown" in app["score"]
-        assert app["score"]["score"] >= 70  # should be a strong-ish score
+        assert app["score"]["score"] >= 70 # should be a strong-ish score
         assert app["score"]["tier"] in ("strong", "promising", "needs_review")
 
     def test_cannot_edit_after_submit(self, unlocked_grower):

@@ -171,7 +171,7 @@ export default function RevenueCalculator() {
           <Row label="Gross per delivery" value={fmt(numbers.grossPerDelivery)} subtle />
           <Row label="Your share per delivery" value={fmt(numbers.growerPerDelivery)} />
           <Row label="Subscription revenue / season" value={fmt(numbers.growerPerSeason)} />
-          <Row label="Performance bonus" value={numbers.bonus > 0 ? `+ ${fmt(numbers.bonus)}` : "—"} subtle={numbers.bonus === 0} />
+          <Row label="Performance bonus" value={numbers.bonus > 0 ? `+ ${fmt(numbers.bonus)}` : "·"} subtle={numbers.bonus === 0} />
           <div className="border-t border-[var(--bloom-border)] pt-6">
             <Row label="Estimated season total" value={fmt(numbers.totalWithBonus)} hero testid="calc-season-total" />
           </div>
