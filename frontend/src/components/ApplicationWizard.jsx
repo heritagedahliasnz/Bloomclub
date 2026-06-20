@@ -555,8 +555,10 @@ const StepPhotos = ({ data, set }) => {
       try {
         const dataUrl = await compressImage(file, 1400, 0.78);
         next.push({ data_url: dataUrl, caption: file.name.replace(/\.[^.]+$/, "") });
-      } catch (e) {
-        // skip
+      } catch (err) {
+        // Image compression can fail on corrupted files; skip this one and
+        // keep processing the rest of the batch.
+        console.warn("Skipped photo, could not compress:", file?.name, err?.message);
       }
       if (next.length >= 8) break;
     }

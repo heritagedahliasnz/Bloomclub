@@ -567,14 +567,16 @@ function KPI({ label, value, large }) {
   );
 }
 
+const STATUS_COLOURS = {
+  active: "bg-[var(--bloom-ink)] text-[#FAF4FA]",
+  paused: "bg-[var(--bloom-warning)]/20 text-[var(--bloom-warning)]",
+  cancelled: "bg-[var(--bloom-accent)]/15 text-[var(--bloom-accent)]",
+};
+const STATUS_COLOUR_DEFAULT = "bg-[var(--bloom-surface)] text-[var(--bloom-ink-soft)]";
+
 function StatusPill({ status, sub }) {
   const labels = sub ? SUB_STATUS_LABELS : STATUS_LABELS;
-  const color =
-    status === "active" ? "bg-[var(--bloom-ink)] text-[#FAF4FA]" :
-    status === "paused" ? "bg-[var(--bloom-warning)]/20 text-[var(--bloom-warning)]" :
-    status === "cancelled" ? "bg-[var(--bloom-accent)]/15 text-[var(--bloom-accent)]" :
-    status === "completed" ? "bg-[var(--bloom-surface)] text-[var(--bloom-ink-soft)]" :
-    "bg-[var(--bloom-surface)] text-[var(--bloom-ink-soft)]";
+  const color = STATUS_COLOURS[status] || STATUS_COLOUR_DEFAULT;
   return (
     <span className={`inline-flex px-2.5 py-1 text-[9px] tracking-[0.2em] uppercase ${color}`} style={{ borderRadius: 999 }}>
       {labels[status] || status}

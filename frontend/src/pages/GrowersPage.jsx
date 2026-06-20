@@ -75,7 +75,7 @@ export default function GrowersPage() {
                 {g.crops && g.crops.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-2">
                     {g.crops.map((c, i) => (
-                      <span key={i} className="text-[10px] tracking-[0.15em] uppercase border border-[var(--bloom-border)] px-2 py-0.5">{c}</span>
+                      <span key={`${c}-${i}`} className="text-[10px] tracking-[0.15em] uppercase border border-[var(--bloom-border)] px-2 py-0.5">{c}</span>
                     ))}
                   </div>
                 )}

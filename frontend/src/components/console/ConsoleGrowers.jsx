@@ -266,8 +266,8 @@ function GrowerDrawer({ data, onClose, onDeleted }) {
                 <Empty>No documents signed.</Empty>
               ) : (
                 <ul className="space-y-2">
-                  {application.signatures.map((s, i) => (
-                    <li key={i} className="text-xs border-l-2 border-[var(--bloom-accent)] pl-3 py-1">
+                  {application.signatures.map((s) => (
+                    <li key={s.document_id || `${s.signed_at}-${s.signed_name}`} className="text-xs border-l-2 border-[var(--bloom-accent)] pl-3 py-1">
                       <div className="font-serif text-sm">{s.document_title}</div>
                       <div className="text-[var(--bloom-ink-muted)]">{s.signed_name} · {new Date(s.signed_at).toLocaleString()}</div>
                     </li>

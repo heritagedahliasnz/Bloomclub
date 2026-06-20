@@ -77,3 +77,17 @@ HomePage, How It Works, Subscribe, Meet the Growers, Territory Map, Become a Gro
 ## Environment
 - `STRIPE_API_KEY=sk_test_emergent` (works with real Stripe test cards). User will swap to live key at launch.
 - `EMAIL_PROVIDER` not configured. Add `SENDGRID_API_KEY` when provided.
+
+## Code-quality housekeeping (21 Jun 2026)
+- 🔴 Security: hardcoded admin credentials in 6 test files moved to env vars (`TEST_ADMIN_EMAIL`, `TEST_ADMIN_PASSWORD`, `TEST_CLUB_ADMIN_EMAIL`, `TEST_CLUB_ADMIN_PASSWORD`). Helpers in `/app/backend/tests/_helpers.py`. Dev defaults kept for local convenience.
+- 🟡 Empty catch blocks (AuthContext.jsx, ChapterReader.jsx, ApplicationWizard.jsx) now log to console.warn with context.
+- 🟡 Array index keys replaced with stable composites in dynamic lists (SubscriberPage, GrowersPage, ConsoleGrowers, KnowledgeCheck).
+- 🟡 Nested ternaries replaced with status->colour lookup maps in SubscriberPage SubStatusPill and ConsoleSubscriptions StatusPill.
+- 🟡 `computeScheduledDeliveries` now memoised in SubscriberPage to avoid recomputing the Date loop on every render.
+- 🟢 Ruff F632 scan returned clean: all `is`/`is not` usages are legitimate None/True/False identity checks. (Reviewer's tool flagged stale matches.)
+
+## Phase G refactor backlog (carry-over, not blocking)
+- `subscriptions.py:attach_subscriptions()` is 700+ lines, 125 cyclomatic complexity. Split into modules/routers.
+- `server.py:admin_list_growers`, `score_application`, `admin_zip_import`, `required_field_status`, `on_startup` need extraction.
+- React: `ChapterBlocks.Block` (298 lines), `ApplicationWizard` (200), `AdminApplications.ApplicationDetail` (188) overdue for sub-component split.
+- Hook deps (refresh, load, polling) on ~5 components: refactor to satisfy `react-hooks/exhaustive-deps` cleanly.

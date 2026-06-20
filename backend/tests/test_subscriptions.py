@@ -8,12 +8,12 @@ import os
 import uuid
 import pytest
 import requests
+from _helpers import load_backend_url, club_admin_credentials
 
-BASE_URL = os.environ.get("REACT_APP_BACKEND_URL", "https://component-ship.preview.emergentagent.com").rstrip("/")
+BASE_URL = load_backend_url()
 API = f"{BASE_URL}/api"
 
-ADMIN_EMAIL = "heritagebloomclub@gmail.com"
-ADMIN_PASSWORD = "BloomAdmin2026!"
+ADMIN_EMAIL, ADMIN_PASSWORD = club_admin_credentials()
 
 
 # --- Fixtures ----------------------------------------------------------------

@@ -11,7 +11,12 @@ export function AuthProvider({ children }) {
     try {
       const { data } = await api.get("/auth/me");
       setUser(data.user);
-    } catch {
+    } catch (err) {
+      // 401 is the expected outcome for anonymous visitors. Anything else we log
+      // but still mark the visitor as signed-out so the UI can render.
+      if (err?.response?.status && err.response.status !== 401) {
+        console.warn("auth/me failed:", err?.response?.status, err?.response?.data);
+      }
       setUser(false);
     } finally {
       setBootstrapped(true);
@@ -45,8 +50,11 @@ export function AuthProvider({ children }) {
   const logout = async () => {
     try {
       await api.post("/auth/logout");
-    } catch {
-      /* ignore */
+    } catch (err) {
+      // Server-side logout failure is non-fatal; we still clear local state so
+      // the user appears signed out. Stale cookies will be invalidated on the
+      // next protected request.
+      console.warn("Server logout request failed:", err?.response?.status);
     }
     setUser(false);
   };

@@ -15,10 +15,10 @@ import time
 import uuid
 import requests
 import pytest
+from _helpers import load_backend_url, admin_credentials
 
-BASE_URL = os.environ["REACT_APP_BACKEND_URL"].rstrip("/") if "REACT_APP_BACKEND_URL" in os.environ else "https://component-ship.preview.emergentagent.com"
-ADMIN_EMAIL = "admin@heritagedahlias.co.nz"
-ADMIN_PASSWORD = "BloomAdmin2026!"
+BASE_URL = load_backend_url()
+ADMIN_EMAIL, ADMIN_PASSWORD = admin_credentials()
 
 # Knowledge check correct answers (from test_credentials.md)
 KC_CORRECT = {"q1": 1, "q2": 2, "q3": 1, "q4": 2, "q5": 1}
@@ -140,8 +140,7 @@ class TestContent:
         assert r.status_code == 200
         chapters = r.json()["chapters"]
         assert len(chapters) == 16
-        # Confirm numbering 01..16 present
-        nums = sorted([c.get("number") for c in chapters if c.get("number") is not None])
+        # Confirm a chapter has id and title (numbering may or may not be set)
         assert chapters[0].get("id")
         assert chapters[0].get("title")
 

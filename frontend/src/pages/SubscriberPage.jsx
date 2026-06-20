@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import api, { formatApiError } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
@@ -320,7 +320,9 @@ function SubscriptionPanel({ dashboard, reload }) {
 function DeliveriesPanel({ dashboard }) {
   const sub = dashboard.active_subscription;
   // Compute a simple schedule preview locally from the duration / frequency
-  const deliveries = computeScheduledDeliveries(sub);
+  const deliveries = useMemo(() => computeScheduledDeliveries(sub), [
+    sub?.id, sub?.start_date, sub?.plan_frequency, sub?.delivery_count,
+  ]);
   return (
     <div data-testid="subscriber-deliveries-panel">
       <h1 className="font-serif text-4xl mb-2">My deliveries</h1>
@@ -343,7 +345,7 @@ function DeliveriesPanel({ dashboard }) {
               <tr><td colSpan={4} className="px-4 py-10 text-center font-serif italic text-[var(--bloom-ink-muted)]">No deliveries scheduled yet.</td></tr>
             )}
             {deliveries.map((d, i) => (
-              <tr key={i} className="border-b border-[var(--bloom-border)]/40">
+              <tr key={`${d.date}-${i}`} className="border-b border-[var(--bloom-border)]/40">
                 <td className="px-4 py-3 font-serif">{i + 1}</td>
                 <td className="px-4 py-3 font-serif">{d.date}</td>
                 <td className="px-4 py-3">
@@ -365,11 +367,13 @@ function DeliveriesPanel({ dashboard }) {
   );
 }
 
+const FREQUENCY_STEP_DAYS = { weekly: 7, fortnightly: 14, monthly: 30 };
+
 function computeScheduledDeliveries(sub) {
   if (!sub || !sub.start_date) return [];
   const out = [];
   const start = new Date(sub.start_date);
-  const stepDays = sub.plan_frequency === "weekly" ? 7 : sub.plan_frequency === "fortnightly" ? 14 : 30;
+  const stepDays = FREQUENCY_STEP_DAYS[sub.plan_frequency] || 30;
   const count = sub.delivery_count || 0;
   for (let i = 0; i < count; i++) {
     const d = new Date(start);
@@ -646,12 +650,15 @@ function FieldBlock({ label, children }) {
   );
 }
 
+const STATUS_COLOURS = {
+  active: "bg-[var(--bloom-ink)] text-[#FAF4FA]",
+  paused: "bg-[var(--bloom-warning)]/20 text-[var(--bloom-warning)]",
+  cancelled: "bg-[var(--bloom-accent)]/15 text-[var(--bloom-accent)]",
+};
+const STATUS_COLOUR_FALLBACK = "bg-[var(--bloom-surface)] text-[var(--bloom-ink-soft)]";
+
 function SubStatusPill({ status }) {
-  const colour =
-    status === "active" ? "bg-[var(--bloom-ink)] text-[#FAF4FA]" :
-    status === "paused" ? "bg-[var(--bloom-warning)]/20 text-[var(--bloom-warning)]" :
-    status === "cancelled" ? "bg-[var(--bloom-accent)]/15 text-[var(--bloom-accent)]" :
-    "bg-[var(--bloom-surface)] text-[var(--bloom-ink-soft)]";
+  const colour = STATUS_COLOURS[status] || STATUS_COLOUR_FALLBACK;
   return (
     <span className={`inline-flex px-3 py-1.5 text-[10px] tracking-[0.22em] uppercase ${colour}`} style={{ borderRadius: 999 }}>
       {status}

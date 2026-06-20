@@ -112,7 +112,7 @@ export default function KnowledgeCheck({ questions, locked, lastResult, onSubmit
                 const selected = answers[q.id] === oi;
                 return (
                   <label
-                    key={oi}
+                    key={`${q.id}-${oi}`}
                     className={`flex items-start gap-3 p-3 cursor-pointer border transition ${
                       selected
                         ? "border-[var(--bloom-brand)] bg-[var(--bloom-surface)]"

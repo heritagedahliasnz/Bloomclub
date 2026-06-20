@@ -16,27 +16,11 @@ import os
 import time
 import requests
 import pytest
-
-def _load_backend_url():
-    url = os.environ.get("REACT_APP_BACKEND_URL")
-    if not url:
-        env_path = os.path.join(os.path.dirname(__file__), "..", "..", "frontend", ".env")
-        env_path = os.path.abspath(env_path)
-        if os.path.exists(env_path):
-            with open(env_path) as f:
-                for line in f:
-                    line = line.strip()
-                    if line.startswith("REACT_APP_BACKEND_URL="):
-                        url = line.split("=", 1)[1].strip()
-                        break
-    if not url:
-        raise RuntimeError("REACT_APP_BACKEND_URL not configured")
-    return url.rstrip("/")
+from _helpers import load_backend_url, admin_credentials
 
 
-BASE_URL = _load_backend_url()
-ADMIN_EMAIL = "admin@heritagedahlias.co.nz"
-ADMIN_PASSWORD = "BloomAdmin2026!"
+BASE_URL = load_backend_url()
+ADMIN_EMAIL, ADMIN_PASSWORD = admin_credentials()
 
 KC_CORRECT = {"q1": 1, "q2": 2, "q3": 1, "q4": 2, "q5": 1}
 TINY_PNG = (

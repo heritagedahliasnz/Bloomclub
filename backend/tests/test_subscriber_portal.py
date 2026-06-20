@@ -9,14 +9,14 @@ import uuid
 import pytest
 import requests
 from datetime import datetime, timezone
+from _helpers import load_backend_url, club_admin_credentials
 
-BASE_URL = os.environ.get("REACT_APP_BACKEND_URL", "https://component-ship.preview.emergentagent.com").rstrip("/")
+BASE_URL = load_backend_url()
 API = f"{BASE_URL}/api"
 
-ADMIN_EMAIL = "heritagebloomclub@gmail.com"
-ADMIN_PW = "BloomAdmin2026!"
-SUB_EMAIL = "testsub@example.com"
-SUB_PW = "TestPass123!"
+ADMIN_EMAIL, ADMIN_PW = club_admin_credentials()
+SUB_EMAIL = os.environ.get("TEST_SUBSCRIBER_EMAIL", "testsub@example.com")
+SUB_PW = os.environ.get("TEST_SUBSCRIBER_PASSWORD", "TestPass123!")
 
 
 def _login(email, pw):

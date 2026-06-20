@@ -17,6 +17,7 @@ import os
 import time
 import requests
 import pytest
+from _helpers import load_backend_url, admin_credentials
 
 REQUIRED_DOCS = [
     "doc-leg-01", "doc-leg-02", "doc-leg-03",
@@ -30,24 +31,8 @@ TINY_PNG = (
 )
 
 
-def _load_backend_url():
-    url = os.environ.get("REACT_APP_BACKEND_URL")
-    if not url:
-        env_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "frontend", ".env"))
-        if os.path.exists(env_path):
-            with open(env_path) as f:
-                for line in f:
-                    if line.strip().startswith("REACT_APP_BACKEND_URL="):
-                        url = line.split("=", 1)[1].strip()
-                        break
-    if not url:
-        raise RuntimeError("REACT_APP_BACKEND_URL not configured")
-    return url.rstrip("/")
-
-
-BASE_URL = _load_backend_url()
-ADMIN_EMAIL = "admin@heritagedahlias.co.nz"
-ADMIN_PASSWORD = "BloomAdmin2026!"
+BASE_URL = load_backend_url()
+ADMIN_EMAIL, ADMIN_PASSWORD = admin_credentials()
 
 
 def _full_app_data():

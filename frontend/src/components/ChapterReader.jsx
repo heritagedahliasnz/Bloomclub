@@ -40,8 +40,10 @@ export default function ChapterReader({ chapter, progress, onClose, onProgressUp
           completed: alreadyCompleted,
         });
         onProgressUpdate?.(data);
-      } catch {
-        /* ignore, progress save is best effort */
+      } catch (err) {
+        // Best-effort progress sync. Don't block the user from closing the
+        // chapter, but log so we can spot persistent issues in the console.
+        console.warn("Could not save chapter progress:", err?.response?.status);
       }
     }
     onClose();

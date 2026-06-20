@@ -3,10 +3,10 @@ import os
 import time
 import pytest
 import requests
+from _helpers import load_backend_url, admin_credentials
 
-BASE_URL = os.environ.get("REACT_APP_BACKEND_URL", "https://component-ship.preview.emergentagent.com").rstrip("/")
-ADMIN_EMAIL = "admin@heritagedahlias.co.nz"
-ADMIN_PASSWORD = "BloomAdmin2026!"
+BASE_URL = load_backend_url()
+ADMIN_EMAIL, ADMIN_PASSWORD = admin_credentials()
 
 
 # ---- fixtures -------------------------------------------------------------
