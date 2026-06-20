@@ -9,6 +9,7 @@ import ConsoleSubscribers from "@/components/console/ConsoleSubscribers";
 import ConsoleSubscriptions from "@/components/console/ConsoleSubscriptions";
 import ConsoleTerritory from "@/components/console/ConsoleTerritory";
 import ConsoleMedia from "@/components/console/ConsoleMedia";
+import ConsoleEmailOutbox from "@/components/console/ConsoleEmailOutbox";
 import { BRAND_ASSETS } from "@/lib/brandAssets";
 
 const SECTIONS = [
@@ -19,6 +20,7 @@ const SECTIONS = [
   { id: "subscribers", label: "Waitlist", icon: Mail, component: ConsoleSubscribers },
   { id: "territory", label: "Territory", icon: Map, component: ConsoleTerritory },
   { id: "media", label: "Media Library", icon: Image, component: ConsoleMedia },
+  { id: "emails", label: "Email Outbox", icon: Mail, component: ConsoleEmailOutbox },
 ];
 
 export default function AdminPage() {

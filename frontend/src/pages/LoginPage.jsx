@@ -19,7 +19,12 @@ export default function LoginPage() {
     setLoading(false);
     if (res.ok) {
       const u = res.user;
-      const dest = location.state?.from || (u && u.role === "admin" ? "/admin" : "/portal");
+      let dest = location.state?.from;
+      if (!dest) {
+        if (u?.role === "admin") dest = "/admin";
+        else if (u?.role === "subscriber" || (u?.roles || []).includes("subscriber")) dest = "/subscriber";
+        else dest = "/portal";
+      }
       navigate(dest, { replace: true });
     } else {
       setErr(res.error);
@@ -27,14 +32,16 @@ export default function LoginPage() {
   };
 
   if (user) {
+    const destPath = user.role === "admin" ? "/admin" : (user.role === "subscriber" || (user.roles || []).includes("subscriber")) ? "/subscriber" : "/portal";
+    const destLabel = user.role === "admin" ? "Console" : (user.role === "subscriber" || (user.roles || []).includes("subscriber")) ? "My Subscription" : "Portal";
     return (
       <div className="min-h-screen flex items-center justify-center p-6" data-testid="login-already-signed-in">
         <div className="bloom-card p-10 max-w-md text-center">
           <div className="bloom-label mb-3">Already signed in</div>
           <h2 className="font-serif text-3xl mb-3">You&rsquo;re signed in as {user.name}.</h2>
           <div className="flex gap-3 justify-center flex-wrap">
-            <button onClick={() => navigate(user.role === "admin" ? "/admin" : "/portal")} className="bloom-btn bloom-btn-primary">
-              Continue to {user.role === "admin" ? "Console" : "Portal"}
+            <button onClick={() => navigate(destPath)} className="bloom-btn bloom-btn-primary">
+              Continue to {destLabel}
             </button>
             <button onClick={async () => { await logout(); }} className="bloom-btn bloom-btn-outline">
               Sign out

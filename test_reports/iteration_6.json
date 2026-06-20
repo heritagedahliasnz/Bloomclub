@@ -1,0 +1,63 @@
+{
+  "summary": "Phase C Subscriber Portal Stage 1, backend + frontend. 18/18 active backend tests pass (1 skipped: no existing subscription owned by another user to assert 404). Frontend: anon /subscriber→/login redirect, subscriber login→/subscriber, admin login→/admin, already-signed-in card on /login, 6 sidebar tabs with correct data-testids, EmptyState for new subscriber, all subscriber tabs navigable, Admin console Email Outbox tab with no-provider banner + All/Queued/Sent/Failed filter pills + empty table all verified. One real backend correctness bug found in /auth/me (profile fields stripped, breaks Account form re-population). Two stray em-dash characters still remain in SubscriberPage.jsx (lines 284 and 635) after the em-dash sweep.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {
+        "endpoint": "GET /api/auth/me",
+        "issue": "user_public() in /app/backend/server.py (line 100) strips delivery_address, delivery_suburb, delivery_city, delivery_postcode, phone, marketing_opt_in from the response. The Account form on /subscriber binds form state to user?.phone, user?.delivery_address, user?.marketing_opt_in — so after a successful PATCH /api/me/profile, on the next page load the form shows blanks. Round-trip save→reload is broken for everything except name. Add the new optional fields to user_public() or have SubscriberPage hydrate the form from PATCH responses + a dedicated GET /me/profile."
+      },
+      {
+        "endpoint": "GET /api/me/dashboard",
+        "issue": "Response 'user' subobject also drops phone/address fields ({'id','name','email'} only). Not strictly required by tests but means dashboard cannot prefill anything if we ever move away from /auth/me."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {
+        "flow": "Account profile save",
+        "issue": "Form saves successfully (PATCH /me/profile returns 200 with updated user), but reloading /subscriber Account panel shows blank phone/address/marketing fields because /auth/me does not surface them. Root cause is user_public() not the form.",
+        "affected_selectors": ["[data-testid=\"account-phone\"]", "[data-testid=\"account-address\"]", "[data-testid=\"account-marketing\"]"]
+      }
+    ],
+    "design_issues": [
+      {
+        "screen": "SubscriberPage.jsx",
+        "issues": [
+          "Em-dash sweep incomplete: 2 stray em-dash characters (U+2014) remain — line 284 (`{sub.gift_message || \"—\"}`) and line 635 (`<div>{value || \"—\"}</div>` inside Stat component). These are user-visible empty-state placeholders. Replace with a normal hyphen or ellipsis to honour the explicit 'no em-dashes anywhere' rule."
+        ]
+      }
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_subscriber_portal.py",
+    "/app/test_reports/pytest/subscriber_portal_results.xml"
+  ],
+  "action_items": [
+    "Extend user_public() in /app/backend/server.py (around line 100) to include delivery_address, delivery_suburb, delivery_city, delivery_postcode, phone, marketing_opt_in. Otherwise the Account form's saved profile data is invisible on every reload.",
+    "Remove the two remaining em-dash characters in /app/frontend/src/pages/SubscriberPage.jsx (lines 284, 635). Suggested replacement: a hyphen '-' or the word 'None'.",
+    "(Optional) Add an integration test that PATCHes /me/profile, then GETs /auth/me, and asserts the new fields round-trip — this would catch the user_public regression."
+  ],
+  "critical_code_review_comments": [
+    "subscriptions.py is now 1005 lines, well past the 700-line guideline. Split into modules (models.py, helpers.py, public_routes.py, subscriber_routes.py, admin_routes.py) before adding email-provider plumbing.",
+    "PATCH /me/profile currently has no input length / format validation on phone or postcode. Pydantic model would be safer than the raw dict.",
+    "/me/password POST also takes a raw dict; should be a Pydantic model with current_password Optional[str] + new_password str(min_length=6) for consistency with the rest of the codebase.",
+    "The 'unrelated field strip' on PATCH /me/profile silently accepts a request that mixes role:admin + phone:... and returns 200. Consider raising 400 if ANY unrelated key was present, otherwise a misbehaving client never gets feedback that 'role' was ignored.",
+    "/api/me/dashboard sums balance_due across active+paused subs but does not include 'pending' subscriptions, which is consistent with /api/me/payments filter. Document this in code so a future developer doesn't add 'pending' subs and break the math."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_subscriber_portal.py (new)"
+  ],
+  "success_rate": {
+    "backend": "100% (18/18 active; 1 skipped because no foreign subscription exists in the seed db to assert ownership 404)",
+    "frontend": "100% on the 8 flows tested (anon redirect, subscriber-login redirect, /subscriber 6 tabs + EmptyState, already-signed-in card, billing tab nav, account tab nav, admin-login redirect, Email Outbox tab)"
+  },
+  "test_credentials": "Admin heritagebloomclub@gmail.com / BloomAdmin2026! verified. Subscriber testsub@example.com / TestPass123! verified (role=subscriber, no subscription).",
+  "seed_data_creation": "test_change_and_revert flips testsub's password to 'TempPass987!' then immediately reverts to 'TestPass123!'. test_update_allowed_fields and test_rejects_unrelated_fields leave testsub with name='TEST Sub <random>' and phone='021999999' / delivery_address='1 Test Lane' etc. — safe leftover but main agent may want to reset name back to a friendlier value before demos.",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Phase C Subscriber Portal Stage 1 is fundamentally working. Backend tests: /app/backend/tests/test_subscriber_portal.py covers /me/dashboard (empty case), /me/payments, /me/profile (PATCH + unrelated-field rejection), /me/password (short, wrong, full change+revert), /me/subscriptions/{id}/balance-checkout (404 cases), /admin/email-outbox (auth gate, list, status filter), and the self-service pause auth gate. Frontend testids confirmed working: subscriber-tab-{dashboard,subscription,deliveries,grower,billing,account}, subscriber-empty, console-tab-emails. Admin console now has 8 tabs total (overview, growers, applications, subscriptions, subscribers, territory, media, emails). The previously-missing subs-tab-subscribers is now console-tab-subscribers at the top level. Stripe sk_test_emergent still works; balance-checkout endpoint was NOT exercised against Stripe because no subscriber has balance_due > 0 (would need a full deposit checkout completion which requires a real test card). The known /auth/me bug (stripped profile fields) is the only meaningful issue.",
+  "rca_of_the_issue": "Bug: SubscriberPage Account form re-opens blank after reload. RCA: /api/auth/me delegates to user_public() in /app/backend/server.py (line 100) which whitelists only {id, email, name, role, created_at}. PATCH /me/profile correctly persists delivery_*/phone/marketing_opt_in to the users collection, but no GET endpoint surfaces them back. Frontend's auth context is the only source of user data for the form. Reproduction: login as testsub, go to /subscriber → Account, fill phone, click Save (200 OK), reload — phone is empty. Mitigation: add the six new fields to user_public(), or create GET /api/me/profile that returns the full user minus sensitive fields, or have the frontend store the PATCH response in auth context. Easiest fix: extend user_public() (~5 lines)."
+}

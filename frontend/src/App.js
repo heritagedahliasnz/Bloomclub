@@ -17,6 +17,27 @@ import AboutPage from "@/pages/AboutPage";
 import WaitlistPage from "@/pages/WaitlistPage";
 import SubscribePage from "@/pages/SubscribePage";
 import CheckoutReturnPage from "@/pages/CheckoutReturnPage";
+import SubscriberPage from "@/pages/SubscriberPage";
+
+function isSubscriber(user) {
+  if (!user) return false;
+  if (user.role === "subscriber") return true;
+  return Array.isArray(user.roles) && user.roles.includes("subscriber");
+}
+
+function SubscriberProtected({ children }) {
+  const { user, bootstrapped } = useAuth();
+  if (!bootstrapped) {
+    return (
+      <div className="min-h-screen flex items-center justify-center text-[var(--bloom-ink-muted)] font-serif italic">
+        Loading…
+      </div>
+    );
+  }
+  if (!user) return <Navigate to="/login" replace />;
+  if (!isSubscriber(user) && user.role !== "admin") return <Navigate to="/portal" replace />;
+  return children;
+}
 
 function Protected({ children, adminOnly = false }) {
   const { user, bootstrapped } = useAuth();
@@ -65,6 +86,9 @@ function App() {
             <Route path="/portal" element={<Protected><PortalPage /></Protected>} />
             <Route path="/application" element={<Protected><ApplicationPage /></Protected>} />
             <Route path="/admin" element={<Protected adminOnly><AdminPage /></Protected>} />
+
+            {/* Subscriber portal (Phase C) */}
+            <Route path="/subscriber" element={<SubscriberProtected><SubscriberPage /></SubscriberProtected>} />
 
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

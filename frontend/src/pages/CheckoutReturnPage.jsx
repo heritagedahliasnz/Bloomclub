@@ -201,14 +201,14 @@ function PaidView({ state, sessionId, navigate }) {
         <div className="bloom-card p-6 md:p-8 text-center" data-testid="set-password-done">
           <Check className="mx-auto mb-3 text-[var(--bloom-brand)]" strokeWidth={1.5} size={32} />
           <h2 className="font-serif text-2xl mb-2">All set.</h2>
-          <p className="font-serif italic text-[var(--bloom-ink-soft)] mb-6">You can now sign in to your subscriber account.</p>
+          <p className="font-serif italic text-[var(--bloom-ink-soft)] mb-6">You can now sign in to your subscriber portal.</p>
           <button onClick={() => navigate("/login")} className="bloom-btn bloom-btn-primary" data-testid="goto-login">Sign in</button>
         </div>
       )}
 
       {!state.needsPasswordSetup && !done && (
         <div className="text-center">
-          <button onClick={() => navigate("/login")} className="bloom-btn bloom-btn-primary" data-testid="goto-login">Sign in to your account</button>
+          <button onClick={() => navigate("/login")} className="bloom-btn bloom-btn-primary" data-testid="goto-login">Sign in to your portal</button>
         </div>
       )}
     </div>

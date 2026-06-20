@@ -71,6 +71,28 @@ def _compute_pricing(plan: dict, duration_mode: str) -> dict:
     }
 
 
+async def _queue_email(db, to_email: str, template: str, data: dict):
+    """Queue an outbound email for delivery once an email provider is wired up.
+    Until then, rows accumulate in the email_outbox collection and admin can review
+    them in the Console. The provider hook will pop and send these in batches.
+    """
+    doc = {
+        "id": str(uuid.uuid4()),
+        "to_email": to_email.lower(),
+        "template": template,
+        "data": data,
+        "status": "queued",  # queued | sent | failed
+        "attempts": 0,
+        "created_at": _utcnow_iso(),
+        "sent_at": None,
+        "error": None,
+    }
+    try:
+        await db.email_outbox.insert_one(doc)
+    except Exception as e:
+        logger.warning(f"Could not queue email ({template} -> {to_email}): {e}")
+
+
 def _utcnow_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -186,6 +208,39 @@ def _public_plan(p: dict) -> dict:
 
 def _public_subscription(s: dict) -> dict:
     return {k: v for k, v in s.items() if k != "_id"}
+
+
+def _public_payment(p: dict) -> dict:
+    return {
+        "id": p.get("id"),
+        "session_id": p.get("session_id"),
+        "subscription_id": p.get("subscription_id"),
+        "amount": p.get("amount"),
+        "currency": p.get("currency", "nzd"),
+        "type": p.get("type"),  # full | deposit | balance
+        "status": p.get("status"),  # initiated | paid | expired | failed
+        "created_at": p.get("created_at"),
+        "updated_at": p.get("updated_at"),
+        "plan_id": p.get("plan_id"),
+        "metadata": {
+            k: v for k, v in (p.get("metadata") or {}).items()
+            if k in ("plan_name", "duration_mode", "season_name", "payment_mode")
+        },
+    }
+
+
+def _public_grower_card_for_subscriber(app_doc: dict, user_doc: Optional[dict]) -> dict:
+    d = app_doc.get("data") or {}
+    photo = ((d.get("photos") or [])[:1] or [{}])[0].get("data_url", "")
+    return {
+        "id": app_doc.get("id"),
+        "name": (user_doc or {}).get("name", ""),
+        "farm_name": d.get("farm_name", ""),
+        "region": d.get("region", ""),
+        "town_city": d.get("town_city", ""),
+        "vision": d.get("vision_statement", ""),
+        "photo": photo,
+    }
 
 
 def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, hash_password):
@@ -417,6 +472,27 @@ def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, ha
         newly_created = existing_user is None
         user = await _ensure_subscriber_user(tx["recipient_email"], tx["recipient_name"])
 
+        # If this is a BALANCE payment for an existing subscription, just mark it paid
+        if tx.get("type") == "balance" and tx.get("subscription_id"):
+            await db.subscriptions.update_one(
+                {"id": tx["subscription_id"]},
+                {"$set": {"balance_due": 0, "balance_paid_at": _utcnow_iso()}},
+            )
+            sub = await db.subscriptions.find_one({"id": tx["subscription_id"]}, {"_id": 0})
+            await _queue_email(db, tx["recipient_email"], "balance_paid", {
+                "name": tx["recipient_name"],
+                "amount": tx["amount"],
+                "plan_name": sub.get("plan_name") if sub else "",
+            })
+            return {
+                "payment_status": "paid",
+                "transaction": {"session_id": session_id, "status": "paid", "amount": tx["amount"], "type": "balance"},
+                "subscription": _public_subscription(sub) if sub else None,
+                "account_email": tx["recipient_email"],
+                "newly_created": False,
+                "needs_password_setup": False,
+            }
+
         # Create subscription if not already created for this session
         sub_id = tx.get("subscription_id")
         if not sub_id:
@@ -454,6 +530,17 @@ def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, ha
                 {"session_id": session_id},
                 {"$set": {"subscription_id": sub["id"], "updated_at": _utcnow_iso()}},
             )
+            # Queue welcome email (will fire when email provider is wired up)
+            await _queue_email(db, tx["recipient_email"], "subscriber_welcome", {
+                "name": tx["recipient_name"],
+                "plan_name": plan["name"],
+                "duration_label": sub["duration_label"],
+                "delivery_count": sub["delivery_count"],
+                "total_value": sub["total_value"],
+                "season_name": season["name"],
+                "needs_password_setup": bool(user.get("setup_token")),
+                "session_id": session_id,
+            })
         else:
             sub = await db.subscriptions.find_one({"id": sub_id}, {"_id": 0})
 
@@ -718,8 +805,161 @@ def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, ha
             raise HTTPException(status_code=404, detail="Subscription not found")
         if sub["status"] in ("cancelled", "completed"):
             raise HTTPException(status_code=400, detail="Subscription is already finalised")
-        await db.subscriptions.update_one({"id": sub_id}, {"$set": {"status": "cancelled"}})
+        await db.subscriptions.update_one({"id": sub_id}, {"$set": {"status": "cancelled", "cancelled_at": _utcnow_iso(), "refund_review_required": True}})
+        # Notify admin via email queue + put a row in the refund review queue
+        await _queue_email(db, "heritagebloomclub@gmail.com", "subscription_cancelled_admin", {
+            "subscriber_name": user.get("name"),
+            "subscriber_email": user.get("email"),
+            "plan_name": sub.get("plan_name"),
+            "total_value": sub.get("total_value"),
+            "balance_due": sub.get("balance_due", 0),
+        })
         return {"ok": True}
+
+    # ---- Phase C: Subscriber Portal endpoints ----
+    @api.get("/me/dashboard")
+    async def my_dashboard(user: dict = Depends(get_current_user)):
+        """Aggregate everything a subscriber sees at a glance."""
+        # Active or paused subscriptions
+        cur = db.subscriptions.find({"subscriber_user_id": user["id"]}, {"_id": 0}).sort([("created_at", -1)])
+        subs = await cur.to_list(length=20)
+        active_sub = next((s for s in subs if s["status"] in ("active", "paused")), None) or (subs[0] if subs else None)
+        balance_due = sum(s.get("balance_due", 0) for s in subs if s["status"] in ("active", "paused"))
+        # Recent payments
+        pay_cur = db.payment_transactions.find(
+            {"recipient_email": user["email"].lower(), "status": "paid"},
+            {"_id": 0},
+        ).sort([("updated_at", -1)]).limit(5)
+        recent_payments = await pay_cur.to_list(length=5)
+        # Grower (if allocated)
+        grower = None
+        if active_sub and active_sub.get("grower_id"):
+            grower_app = await db.applications.find_one({"id": active_sub["grower_id"]}, {"_id": 0})
+            if grower_app:
+                grower_user = await db.users.find_one({"id": grower_app["user_id"]}, {"_id": 0, "password_hash": 0})
+                grower = _public_grower_card_for_subscriber(grower_app, grower_user)
+        # Counts
+        return {
+            "user": {"id": user["id"], "name": user.get("name"), "email": user["email"]},
+            "active_subscription": _public_subscription(active_sub) if active_sub else None,
+            "subscription_count": len(subs),
+            "balance_due_total": round(balance_due, 2),
+            "recent_payments": [_public_payment(p) for p in recent_payments],
+            "grower": grower,
+            "needs_password_setup": bool(user.get("setup_token")),
+        }
+
+    @api.get("/me/payments")
+    async def my_payments(user: dict = Depends(get_current_user)):
+        cur = db.payment_transactions.find(
+            {"recipient_email": user["email"].lower()},
+            {"_id": 0},
+        ).sort([("created_at", -1)])
+        items = await cur.to_list(length=200)
+        return {"payments": [_public_payment(p) for p in items]}
+
+    @api.post("/me/subscriptions/{sub_id}/balance-checkout")
+    async def my_balance_checkout(sub_id: str, body: dict, request: Request, user: dict = Depends(get_current_user)):
+        sub = await db.subscriptions.find_one({"id": sub_id, "subscriber_user_id": user["id"]})
+        if not sub:
+            raise HTTPException(status_code=404, detail="Subscription not found")
+        if sub.get("balance_due", 0) <= 0:
+            raise HTTPException(status_code=400, detail="No balance owing on this subscription")
+        origin_url = (body.get("origin_url") or "").rstrip("/")
+        if not origin_url:
+            raise HTTPException(status_code=400, detail="origin_url required")
+
+        success_url = f"{origin_url}/checkout/return?session_id={{CHECKOUT_SESSION_ID}}"
+        cancel_url = f"{origin_url}/subscriber?balance_cancelled=1"
+        host_url = str(request.base_url).rstrip("/")
+        stripe = _stripe(host_url)
+
+        metadata = {
+            "kind": "bloom_balance_payment",
+            "subscription_id": sub["id"],
+            "plan_name": sub["plan_name"],
+            "season_id": sub["season_id"],
+            "recipient_email": user["email"].lower(),
+            "recipient_name": user.get("name", ""),
+        }
+        req = CheckoutSessionRequest(
+            amount=float(sub["balance_due"]),
+            currency="nzd",
+            success_url=success_url,
+            cancel_url=cancel_url,
+            metadata=metadata,
+        )
+        try:
+            session = await stripe.create_checkout_session(req)
+        except Exception as e:
+            logger.exception("Stripe balance checkout failed")
+            raise HTTPException(status_code=502, detail=f"Stripe error: {e}")
+
+        tx = {
+            "id": str(uuid.uuid4()),
+            "session_id": session.session_id,
+            "subscription_id": sub["id"],
+            "plan_id": sub["plan_id"],
+            "season_id": sub["season_id"],
+            "duration_mode": sub.get("duration_mode"),
+            "delivery_count": sub.get("delivery_count"),
+            "recipient_email": user["email"].lower(),
+            "recipient_name": user.get("name", ""),
+            "amount": float(sub["balance_due"]),
+            "currency": "nzd",
+            "type": "balance",
+            "status": "initiated",
+            "metadata": metadata,
+            "delivery": sub.get("delivery") or {},
+            "is_gift": sub.get("is_gift", False),
+            "gift_message": sub.get("gift_message", ""),
+            "total_value": sub.get("total_value"),
+            "created_at": _utcnow_iso(),
+            "updated_at": _utcnow_iso(),
+        }
+        await db.payment_transactions.insert_one(dict(tx))
+        return {"checkout_url": session.url, "session_id": session.session_id}
+
+    @api.patch("/me/profile")
+    async def update_my_profile(body: dict, user: dict = Depends(get_current_user)):
+        allowed = {"name", "delivery_address", "delivery_suburb", "delivery_city", "delivery_postcode", "phone", "marketing_opt_in"}
+        update = {k: v for k, v in body.items() if k in allowed and v is not None}
+        if not update:
+            raise HTTPException(status_code=400, detail="No valid fields to update")
+        await db.users.update_one({"id": user["id"]}, {"$set": update})
+        u = await db.users.find_one({"id": user["id"]}, {"_id": 0, "password_hash": 0, "setup_token": 0})
+        return {"user": u}
+
+    @api.post("/me/password")
+    async def change_my_password(body: dict, user: dict = Depends(get_current_user)):
+        current_password = body.get("current_password") or ""
+        new_password = body.get("new_password") or ""
+        if len(new_password) < 6:
+            raise HTTPException(status_code=400, detail="New password must be at least 6 characters")
+        # Verify current password (unless user is in setup-token state which means no real password)
+        if user.get("password_hash") and not user.get("setup_token"):
+            import bcrypt as _bcrypt
+            if not _bcrypt.checkpw(current_password.encode(), user["password_hash"].encode()):
+                raise HTTPException(status_code=400, detail="Current password is incorrect")
+        await db.users.update_one(
+            {"id": user["id"]},
+            {"$set": {"password_hash": hash_password(new_password)}, "$unset": {"setup_token": "", "setup_token_expires_at": ""}},
+        )
+        return {"ok": True}
+
+    # Admin email outbox visibility
+    @api.get("/admin/email-outbox")
+    async def admin_email_outbox(admin: dict = Depends(require_admin), status: Optional[str] = None):
+        q = {}
+        if status:
+            q["status"] = status
+        cur = db.email_outbox.find(q, {"_id": 0}).sort([("created_at", -1)]).limit(500)
+        items = await cur.to_list(length=500)
+        # quick counts
+        counts = {}
+        async for doc in db.email_outbox.aggregate([{"$group": {"_id": "$status", "n": {"$sum": 1}}}]):
+            counts[doc["_id"]] = doc["n"]
+        return {"emails": items, "counts": counts}
 
 
 async def seed_default_season_and_plans(db):

@@ -1678,6 +1678,9 @@ async def on_startup():
     await db.payment_transactions.create_index("id", unique=True)
     await db.payment_transactions.create_index("session_id", unique=True)
     await db.payment_transactions.create_index("status")
+    await db.email_outbox.create_index("id", unique=True)
+    await db.email_outbox.create_index("status")
+    await db.email_outbox.create_index("created_at")
     await seed_default_season_and_plans(db)
 
     # Seed both the legacy and the club admin so the user can sign in
