@@ -1,72 +1,111 @@
 # PRD — Heritage Bloom Club
 
-## Status — Deploy-Ready · 20 Jun 2026 ✅
+## Status — Phase B Subscription Engine LIVE · 20 Jun 2026 ✅
 
-Two-sided platform with full admin console + Phase 1 Media Library.
+Two-sided platform with full admin console, Phase 1 Media Library, and Phase B Subscription Engine (Stripe).
 
 ---
 
 ## What's live
 
 ### Public Bloom Club site (`/`)
-HomePage, How It Works, Meet the Growers, Territory Map, Become a Grower, About, Waitlist.
+HomePage, How It Works, **Subscribe (NEW)**, Meet the Growers, Territory Map, Become a Grower, About, Waitlist.
 Lavender / plum `club-theme` palette; brand stained-glass assets centralised in `lib/brandAssets.js`.
-Tiny `· Admin ·` link in the footer.
+
+### Phase B — Subscription Engine (NEW) ✅
+- **Public `/subscribe` wizard** — 6-step flow (Size → Frequency → Duration → Payment → Details → Review)
+- **Duration options**: Single delivery · January only · February only · March only · Whole season (Jan–Mar)
+- **Payment modes**: Pay in full, or 25% deposit + balance closer to first delivery (single-delivery orders are full only)
+- **Stripe checkout** via `emergentintegrations.payments.stripe.checkout` (server-controlled amounts in NZD)
+- **/checkout/return** polling page, auto-creates subscriber account on payment success and prompts for password setup
+- **Console "Subscriptions" tab** with 4 sub-panels:
+  - **Plans** — grid + create/edit/duplicate/delete (status: active / paused / full / waitlist_only / closed)
+  - **Seasons** — create/edit/delete; one current season at a time (auto-toggled)
+  - **Subscribers** — lifecycle table with pause/resume/cancel actions
+  - **Reports** — totals + revenue by tier + revenue by frequency + projected seasonal revenue
+- **Seeded defaults**:
+  - Season: Bloom Box Season 2027 (2027-01-01 → 2027-03-31, marked current)
+  - 9 plans: Small/Medium/Large × Weekly/Fortnightly/Monthly at $65 / $90 / $120 per delivery
+- **Subscriber self-service** endpoints: GET `/me/subscriptions`, POST `/me/subscriptions/{id}/pause|resume|cancel`
 
 ### Grower Portal
-- **Stage 2 — Prospectus** (`/portal`): 15 chapters · 5 appendices · 21 documents · revenue calc · knowledge check · acknowledgement
-- **Stage 3 — Application** (`/application`): 7-step wizard with debounced auto-save, completeness badge, photo upload, 7-document e-signature pack (`approved → active`), downloadable Acceptance Letter PDF
+- **Stage 2 — Prospectus** (`/portal`): 15 chapters, knowledge check, acknowledgement
+- **Stage 3 — Application** (`/application`): 7-step wizard with auto-save, signature pack, Acceptance Letter PDF
 
 ### The Club Console (`/admin`)
-Sidebar navigation with 6 sections:
-1. **Overview** — KPIs, pipeline bar, funnel
-2. **Growers** — Full lifecycle management with stage tiles, search across application content fields, **Invite a Grower**, **Reset Password**, **Unlock Stage 3** admin shortcut, **Delete grower** (cascades application/progress)
-3. **Applications** — Pipeline + decisions + **Delete application**
-4. **Subscribers** — Waitlist with status workflow, CSV export, delete
-5. **Territory** — Region cards with supply/demand flags
-6. **Media Library** (NEW) — Phase 1 asset management
+1. Overview · 2. Growers · 3. Applications · 4. **Subscriptions (NEW)** · 5. Waitlist · 6. Territory · 7. Media Library
 
 ### Media Library — Phase 1
-- Backend collection `media_assets` with fields: name, category, subcategory, status_key, tags, description, data_url, file_name, mime, size, version, archived
-- 19 categories matching the Icon Category Guide (Status & Lifecycle, Payments & Billing, Capacity & Availability, Communications, Portal Badges, Portal Navigation, Grower Operations, Console / System, Subscriber Rewards & Milestones, Community & Events, Utility / Core Interface + Website Graphics, Banners & Hero, Territory Maps, Certificates, Promotional, Training, Seasonal Campaign, Other)
-- Endpoints: `POST/GET/PATCH/DELETE /api/admin/media`, `POST /api/admin/media/{id}/replace`, `GET /api/admin/media/categories`, public `GET /api/status-icons`
-- Console UI: category sidebar with live counts, search across all metadata, transparent-checker preview grid, upload modal, edit drawer with replace + archive + delete + version increment, archived view toggle
-- 5MB per file, PNG transparency preserved, base64 storage (MongoDB), responsive grid
+- 19 categories, single/ZIP upload, search, archive, replace, delete
+- `<StatusIcon name="..."/>` dynamic registry powered by `/api/status-icons`
 
 ### Auth
 - **Club admin**: `heritagebloomclub@gmail.com` / `BloomAdmin2026!`
 - **Legacy admin**: `admin@heritagedahlias.co.nz` / `BloomAdmin2026!`
-- `/login` and `/register` now always accessible (with "you're signed in" notice if already authenticated) so admins can sign out and create test grower accounts
+- Subscriber accounts auto-created on successful checkout; subscriber sets their own password on the return page
 
 ---
 
-## Asset System Roadmap (per spec)
+## Roadmap
 
-### Phase 1 (DONE)
-- Media Library single-file upload, search, browse, categorise, tag, archive, replace, delete
-
-### Phase 2 (NEXT)
-- `<StatusIcon name="grower.active"/>` component reading from `/api/status-icons` registry, used everywhere status is shown (Console, Public site, Grower Portal, Subscriber Portal)
-- Sticker Grid component for the Grower Portal navigation (the 11 stained-glass tabs)
-- ZIP pack ingestion (server unpacks PNG zip, auto-categorises by filename pattern)
-
-### Phase 3 (later)
-- Subscriber Portal sticker navigation
-- Certificate generator (Founding Grower certificate)
-- Seasonal campaign templating
+### Phase A · Asset System (DONE)
+### Phase B · Subscription Engine (DONE 20 Jun 2026)
+### Phase C · Subscriber Portal Stage 1 (NEXT — P1)
+- New `/subscriber` route, auth-gated by `role: "subscriber"`
+- Sticker-grid dashboard: My Subscription · My Deliveries · My Grower · Billing & Payments · My Account
+### Phase D · Grower Portal Sticker Dashboard (P1)
+- `/grower` upgrade for `application.status = active` growers, 14 sticker tabs
+### Phase E · Allocation, Territory Matching, Delivery System, Stem Forecasting (P2)
+### Phase F · Refactor — `server.py` & `seed_data.py` modularisation (P2)
 
 ---
 
 ## Backend endpoints (all prefixed with /api)
-### Admin / Club Console
-- `GET /admin/overview` · `GET /admin/growers?q=&status=` · `GET /admin/growers/{id}`
-- `POST /admin/growers` (invite) · `POST /admin/growers/{id}/reset-password` · `POST /admin/growers/{id}/unlock-stage3` · `DELETE /admin/growers/{id}`
-- `GET /admin/applications[?status=]` · `GET /admin/applications/{id}` · `POST /admin/applications/{id}/decision` · `DELETE /admin/applications/{id}`
-- `GET /admin/waitlist` · `GET /admin/waitlist/export.csv` · `POST /admin/waitlist/{id}/status` · `DELETE /admin/waitlist/{id}`
-- `GET/POST/PATCH/DELETE /admin/media` · `POST /admin/media/{id}/replace` · `GET /admin/media/categories`
+
+### Phase B · Subscription Engine
+- `GET /public/seasons/current` — current season + active plans (with duration_options pricing matrix)
+- `POST /checkout/subscription` — body `{plan_id, duration_mode, payment_mode, origin_url, recipient_*, delivery_*, is_gift, gift_message, preferred_start_date}`
+- `GET /checkout/status/{session_id}` — idempotent polling, activates subscription on first paid response
+- `POST /checkout/set-password` — for newly auto-created subscriber accounts
+- `POST /webhook/stripe` — server-to-server confirmation
+- `GET/POST/PATCH/DELETE /admin/seasons[/{id}]`
+- `GET/POST/PATCH/DELETE /admin/subscription-plans[/{id}]` · `POST /admin/subscription-plans/{id}/duplicate`
+- `GET /admin/subscriptions[?status=&season_id=]` · `GET /admin/subscriptions/report` · `POST /admin/subscriptions/{id}/status`
+- `GET /me/subscriptions` · `POST /me/subscriptions/{id}/pause|resume|cancel`
+
+### Admin / Club Console (admin auth required)
+- `GET /admin/overview` · `GET /admin/growers` · `POST /admin/growers` (invite) · etc.
+- `GET /admin/applications[?status=]` · decision + delete
+- `GET/POST/PATCH/DELETE /admin/media`
+- Waitlist CRUD
 
 ### Grower / Public
 - Standard auth + content + waitlist + public growers/territories + status-icons registry
 
+---
+
+## Data model — Phase B collections
+
+- `seasons` — `{id, name, starts_on, ends_on, is_current, notes, created_at}`
+- `subscription_plans` — `{id, name, description, size, frequency, price_nzd, season_id, status, max_subscribers, delivery_radius_km, delivery_fee, pickup_option, courier_option, free_delivery_threshold, sort_order, tags, created_at}`
+- `subscriptions` — `{id, subscriber_user_id, plan_id, plan_name, plan_size, plan_frequency, season_id, season_name, duration_mode, duration_label, start_date, end_date, delivery_count, total_value, payment_mode, deposit_paid_at, balance_paid_at, balance_due, status, delivery, is_gift, gift_message, schedule, grower_id, created_at}`
+- `payment_transactions` — `{id, session_id, subscription_id, plan_id, season_id, duration_mode, delivery_count, preferred_start_date, recipient_email, recipient_name, amount, currency, type, status, metadata, delivery, is_gift, gift_message, total_value, created_at, updated_at, stripe_payment_status, stripe_session_status}`
+- `users.role = "subscriber"` and optional `roles[]` list (grower can also subscribe)
+
+## Pricing logic (server-controlled)
+- Per-delivery price × delivery_count per duration_mode:
+  - single = 1
+  - january = 4 weekly / 2 fortnightly / 1 monthly
+  - february = 4 weekly / 2 fortnightly / 1 monthly
+  - march = 5 weekly / 2 fortnightly / 1 monthly
+  - full_season = 13 / 6 / 3
+- Deposit = 25% of total_value (full mode = 100%)
+- Single-delivery orders are coerced server-side to payment_mode='full'
+
 ## Testing
-See `/app/test_reports/iteration_*.json` (1-4 passing). New Media Library endpoints smoke-tested via curl (upload, list, categories, status-icons registry all confirmed).
+- `/app/backend/tests/test_subscriptions.py` — 24/24 passing, 1 xfail documenting max_subscribers=0 edge case (now fixed)
+- `/app/test_reports/iteration_5.json` — Phase B end-to-end report (100% pass rate)
+- Earlier iterations 1-4 still green
+
+## Environment
+- `STRIPE_API_KEY=sk_test_emergent` (Emergent test key — works end-to-end with checkout.stripe.com test mode). User will swap to their own key when ready to launch.

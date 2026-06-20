@@ -47,7 +47,7 @@ export default function ConsoleSubscriptions() {
                   ? "border-b-2 border-[var(--bloom-ink)] text-[var(--bloom-ink)]"
                   : "border-b-2 border-transparent text-[var(--bloom-ink-muted)] hover:text-[var(--bloom-ink)]"
               }`}
-              data-testid={`subs-tab-${t.id}`}
+              data-testid={`subs-tab-${t.id === "subscriptions" ? "subscribers" : t.id}`}
             >
               <Icon size={14} strokeWidth={1.5} /> {t.label}
             </button>

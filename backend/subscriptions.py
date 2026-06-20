@@ -235,7 +235,7 @@ def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, ha
         if not season:
             raise HTTPException(status_code=400, detail="Season missing for this plan")
         # capacity check
-        if plan.get("max_subscribers"):
+        if plan.get("max_subscribers") is not None:
             current = await db.subscriptions.count_documents(
                 {"plan_id": plan["id"], "status": {"$in": ["pending", "active", "paused"]}}
             )
