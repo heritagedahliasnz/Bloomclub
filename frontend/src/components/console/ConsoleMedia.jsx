@@ -74,6 +74,31 @@ export default function ConsoleMedia() {
         <button onClick={() => setShowUpload(true)} className="bloom-btn bloom-btn-primary" data-testid="media-upload-btn">
           <Plus size={14} /> Upload Asset
         </button>
+        <label className="bloom-btn bloom-btn-outline cursor-pointer ml-2" data-testid="media-zip-btn" title="Drop a ZIP of PNGs — auto categorised by filename">
+          <Upload size={14} /> Import ZIP
+          <input
+            type="file"
+            accept=".zip,application/zip"
+            className="hidden"
+            onChange={async (e) => {
+              const file = e.target.files?.[0];
+              if (!file) return;
+              if (file.size > 50 * 1024 * 1024) { alert("ZIP must be 50MB or smaller."); return; }
+              const reader = new FileReader();
+              reader.onload = async () => {
+                try {
+                  const { data } = await api.post("/admin/media/zip-import", { data_url: reader.result, default_category: "other" });
+                  alert(`Imported ${data.created_count} asset(s). Skipped ${data.skipped_count}.`);
+                  load();
+                  loadCategories();
+                } catch (err) {
+                  alert("Import failed: " + (err.response?.data?.detail || err.message));
+                }
+              };
+              reader.readAsDataURL(file);
+            }}
+          />
+        </label>
       </div>
 
       <div className="grid grid-cols-12 gap-6">

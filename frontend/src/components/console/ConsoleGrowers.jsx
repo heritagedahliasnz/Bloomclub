@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import api from "@/lib/api";
 import { Search, ChevronLeft, Sparkles, Sprout, FileText, BookOpen, UserCheck, X, Mail, UserPlus, Key, Copy, Unlock, Trash2 } from "lucide-react";
 import InviteGrowerModal from "@/components/console/InviteGrowerModal";
+import { StatusIcon } from "@/components/StatusIcon";
 
 const STAGE_META = {
   registered: { label: "Registered", icon: UserCheck, color: "text-[var(--bloom-ink-muted)]" },
@@ -84,7 +85,7 @@ export default function ConsoleGrowers() {
           return (
             <button key={s.id} onClick={() => setStage(isActive ? "" : s.id)} className={`text-left p-3 border transition ${isActive ? "border-[var(--bloom-ink)] bg-[var(--bloom-surface)]" : "border-[var(--bloom-border)] bg-white/40 hover:bg-white/70"}`} data-testid={`stage-tile-${s.id}`}>
               <div className="flex items-center gap-2 mb-1">
-                <Icon size={12} className={meta?.color} strokeWidth={1.5} />
+                <StatusIcon name={`grower.${s.id}`} size={18} fallback={<Icon size={12} className={meta?.color} strokeWidth={1.5} />} />
                 <div className="bloom-label" style={{ fontSize: "0.65rem" }}>{s.label}</div>
               </div>
               <div className="font-serif text-2xl">{count}</div>
@@ -121,7 +122,7 @@ export default function ConsoleGrowers() {
                     <Td>{g.user.region || <em className="text-[var(--bloom-ink-muted)]"></em>}</Td>
                     <Td>
                       <span className={`inline-flex items-center gap-2 text-xs tracking-[0.1em] uppercase ${meta.color}`}>
-                        <Icon size={11} strokeWidth={1.5} /> {meta.label}
+                        <StatusIcon name={`grower.${g.stage}`} size={16} fallback={<Icon size={11} strokeWidth={1.5} />} /> {meta.label}
                       </span>
                     </Td>
                     <Td><span className="font-serif text-base">{chapters}</span><span className="text-xs text-[var(--bloom-ink-muted)] ml-1">ch</span></Td>

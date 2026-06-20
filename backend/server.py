@@ -1102,6 +1102,124 @@ async def public_status_icons():
     return {"icons": {a["status_key"]: {"url": a["data_url"], "name": a.get("name", "")} for a in items if a.get("status_key")}}
 
 
+@api.get("/media/by-category/{category}")
+async def public_media_by_category(category: str):
+    """Public read of non-archived media in a category. Used by Sticker Grid components."""
+    if category not in MEDIA_CATEGORIES:
+        raise HTTPException(status_code=400, detail="Unknown category")
+    cur = db.media_assets.find(
+        {"category": category, "archived": {"$ne": True}},
+        {"_id": 0, "id": 1, "name": 1, "data_url": 1, "status_key": 1, "subcategory": 1, "tags": 1},
+    ).sort("name", 1)
+    items = await cur.to_list(length=500)
+    return {"category": category, "assets": items}
+
+
+class ZipImportIn(BaseModel):
+    data_url: str  # data:application/zip;base64,...
+    default_category: str = "other"
+
+
+@api.post("/admin/media/zip-import")
+async def admin_zip_import(payload: ZipImportIn, admin: dict = Depends(require_admin)):
+    """Drop a ZIP of PNGs. Each file becomes a media_asset.
+
+    Filename convention (any of):
+      category__statuskey__display name.png       (e.g. status_lifecycle__grower.active__Active Grower.png)
+      category__display name.png                  (no status_key)
+      display name.png                            (uses default_category)
+
+    Subfolders inside the zip are treated as category overrides.
+    """
+    import base64
+    import io
+    import zipfile
+
+    if payload.default_category not in MEDIA_CATEGORIES:
+        raise HTTPException(status_code=400, detail="Unknown default_category")
+    if not payload.data_url.startswith("data:"):
+        raise HTTPException(status_code=400, detail="data_url must be a data: URL")
+    try:
+        b64 = payload.data_url.split(",", 1)[1]
+        raw = base64.b64decode(b64)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Could not decode zip payload")
+
+    if len(raw) > 50 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Zip must be 50MB or smaller.")
+
+    created = []
+    skipped = []
+    try:
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            for info in z.infolist():
+                if info.is_dir():
+                    continue
+                name = info.filename
+                lower = name.lower()
+                if not (lower.endswith(".png") or lower.endswith(".jpg") or lower.endswith(".jpeg") or lower.endswith(".webp")):
+                    skipped.append({"file": name, "reason": "not an image"})
+                    continue
+                if info.file_size > 5 * 1024 * 1024:
+                    skipped.append({"file": name, "reason": "too large (>5MB)"})
+                    continue
+                # category = subfolder if it matches a known category, else parsed from filename
+                parts = name.replace("\\", "/").split("/")
+                category = payload.default_category
+                if len(parts) > 1 and parts[0] in MEDIA_CATEGORIES:
+                    category = parts[0]
+                base = parts[-1].rsplit(".", 1)[0]
+                # filename convention: category__statuskey__name OR category__name OR name
+                segs = base.split("__")
+                status_key = ""
+                display_name = base.replace("_", " ").replace("-", " ").strip()
+                if len(segs) == 3 and segs[0] in MEDIA_CATEGORIES:
+                    category = segs[0]
+                    status_key = segs[1].strip()
+                    display_name = segs[2].replace("_", " ").replace("-", " ").strip()
+                elif len(segs) == 2 and segs[0] in MEDIA_CATEGORIES:
+                    category = segs[0]
+                    display_name = segs[1].replace("_", " ").replace("-", " ").strip()
+                elif len(segs) >= 2 and "." in segs[0]:
+                    # name starts with a status key like grower.active__Active Grower.png
+                    status_key = segs[0].strip()
+                    display_name = "__".join(segs[1:]).replace("_", " ").replace("-", " ").strip()
+
+                # mime guess
+                ext = lower.rsplit(".", 1)[-1]
+                mime = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "webp": "image/webp"}.get(ext, "image/png")
+                with z.open(info) as fh:
+                    file_bytes = fh.read()
+                data_url = f"data:{mime};base64,{base64.b64encode(file_bytes).decode('ascii')}"
+
+                now = utcnow_iso()
+                asset = {
+                    "id": str(uuid.uuid4()),
+                    "name": display_name or base,
+                    "category": category,
+                    "subcategory": "",
+                    "status_key": status_key,
+                    "tags": [],
+                    "description": "",
+                    "data_url": data_url,
+                    "file_name": parts[-1],
+                    "mime": mime,
+                    "size": info.file_size,
+                    "archived": False,
+                    "version": 1,
+                    "uploaded_by": admin["id"],
+                    "imported_from_zip": True,
+                    "created_at": now,
+                    "updated_at": now,
+                }
+                await db.media_assets.insert_one(dict(asset))
+                created.append({"id": asset["id"], "name": asset["name"], "category": category, "status_key": status_key})
+    except zipfile.BadZipFile:
+        raise HTTPException(status_code=400, detail="Could not open the zip file")
+
+    return {"created": created, "created_count": len(created), "skipped": skipped, "skipped_count": len(skipped)}
+
+
 @api.post("/admin/waitlist/{entry_id}/status")
 async def admin_waitlist_status(entry_id: str, payload: WaitlistStatusIn, admin: dict = Depends(require_admin)):
     res = await db.waitlist.update_one(

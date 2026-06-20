@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import api, { formatApiError } from "@/lib/api";
 import { Check, X, ChevronLeft, Send, Eye, MessageCircle, Trash2 } from "lucide-react";
+import { StatusIcon } from "@/components/StatusIcon";
 
 const STATUS_OPTIONS = [
   { value: "", label: "All statuses" },
@@ -122,7 +123,12 @@ export default function AdminApplications() {
                       {a.data?.farm_name && <div className="text-xs italic text-[var(--bloom-ink-muted)]">{a.data.farm_name}</div>}
                     </Td>
                     <Td>{a.data?.region || u?.region || <em className="text-[var(--bloom-ink-muted)]"></em>}</Td>
-                    <Td><span className={`font-serif text-sm ${pill.color}`} style={{ textTransform: "capitalize" }}>{pill.label}</span></Td>
+                    <Td>
+                      <span className={`inline-flex items-center gap-2 font-serif text-sm ${pill.color}`} style={{ textTransform: "capitalize" }}>
+                        <StatusIcon name={`application.${a.status}`} size={18} />
+                        {pill.label}
+                      </span>
+                    </Td>
                     <Td>{a.score ? <span className="font-serif text-base">{a.score.score}<span className="text-xs text-[var(--bloom-ink-muted)]">/100</span></span> : <span className="text-xs text-[var(--bloom-ink-muted)]"></span>}</Td>
                     <Td>{a.submitted_at ? <span className="text-xs">{new Date(a.submitted_at).toLocaleDateString()}</span> : <span className="text-xs text-[var(--bloom-ink-muted)]"></span>}</Td>
                     <Td><Eye size={16} className="text-[var(--bloom-ink-muted)]" /></Td>
