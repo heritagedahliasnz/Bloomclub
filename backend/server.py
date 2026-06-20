@@ -27,6 +27,7 @@ from seed_data import (
     public_knowledge_check,
     public_appendices,
 )
+from subscriptions import attach_subscriptions, seed_default_season_and_plans
 
 # ---------------------------------------------------------------------------
 # Config
@@ -1633,7 +1634,11 @@ async def root():
     return {"app": "Bloom Club Prospectus Portal", "status": "ok"}
 
 
+# Attach Phase B Subscription Engine routes BEFORE including the router
+attach_subscriptions(api, db, require_admin, get_current_user, hash_password)
+
 app.include_router(api)
+# Note: must be before app.include_router
 
 app.add_middleware(
     CORSMiddleware,
@@ -1661,6 +1666,19 @@ async def on_startup():
     await db.media_assets.create_index("category")
     await db.media_assets.create_index("status_key")
     await db.media_assets.create_index("created_at")
+
+    # Phase B — Subscription engine collections
+    await db.seasons.create_index("id", unique=True)
+    await db.subscription_plans.create_index("id", unique=True)
+    await db.subscription_plans.create_index([("season_id", 1), ("size", 1), ("frequency", 1)])
+    await db.subscriptions.create_index("id", unique=True)
+    await db.subscriptions.create_index("subscriber_user_id")
+    await db.subscriptions.create_index("plan_id")
+    await db.subscriptions.create_index("status")
+    await db.payment_transactions.create_index("id", unique=True)
+    await db.payment_transactions.create_index("session_id", unique=True)
+    await db.payment_transactions.create_index("status")
+    await seed_default_season_and_plans(db)
 
     # Seed both the legacy and the club admin so the user can sign in
     # with either heritagebloomclub@gmail.com or the original admin email.

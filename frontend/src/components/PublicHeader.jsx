@@ -6,6 +6,7 @@ import { BRAND_ASSETS } from "@/lib/brandAssets";
 const NAV = [
   { to: "/", label: "The Club" },
   { to: "/how-it-works", label: "How It Works" },
+  { to: "/subscribe", label: "Subscribe" },
   { to: "/growers", label: "Meet the Growers" },
   { to: "/territories", label: "Territory Map" },
   { to: "/become-a-grower", label: "Become a Grower" },
@@ -82,7 +83,8 @@ export default function PublicHeader() {
               </Link>
             ))}
             <div className="flex flex-col gap-2 mt-4 pb-2">
-              <Link to="/waitlist" onClick={() => setOpen(false)} className="bloom-btn bloom-btn-primary justify-center">Join the Waitlist</Link>
+              <Link to="/subscribe" onClick={() => setOpen(false)} className="bloom-btn bloom-btn-primary justify-center">Subscribe</Link>
+              <Link to="/waitlist" onClick={() => setOpen(false)} className="bloom-btn bloom-btn-outline justify-center">Join the Waitlist</Link>
               <Link to="/login" onClick={() => setOpen(false)} className="bloom-btn bloom-btn-outline justify-center">Grower Sign In</Link>
             </div>
           </div>

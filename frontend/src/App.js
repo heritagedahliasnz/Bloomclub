@@ -15,6 +15,8 @@ import HowItWorksPage from "@/pages/HowItWorksPage";
 import BecomeAGrowerPage from "@/pages/BecomeAGrowerPage";
 import AboutPage from "@/pages/AboutPage";
 import WaitlistPage from "@/pages/WaitlistPage";
+import SubscribePage from "@/pages/SubscribePage";
+import CheckoutReturnPage from "@/pages/CheckoutReturnPage";
 
 function Protected({ children, adminOnly = false }) {
   const { user, bootstrapped } = useAuth();
@@ -52,6 +54,8 @@ function App() {
             <Route path="/become-a-grower" element={<BecomeAGrowerPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/waitlist" element={<WaitlistPage />} />
+            <Route path="/subscribe" element={<SubscribePage />} />
+            <Route path="/checkout/return" element={<CheckoutReturnPage />} />
 
             {/* Auth — always accessible so admins can sign out & register a test grower */}
             <Route path="/login" element={<LoginPage />} />
