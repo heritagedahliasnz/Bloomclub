@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import api from "@/lib/api";
-import { Search, ChevronLeft, Sparkles, Sprout, FileText, BookOpen, UserCheck, X, Mail, UserPlus, Key, Copy, Unlock } from "lucide-react";
+import { Search, ChevronLeft, Sparkles, Sprout, FileText, BookOpen, UserCheck, X, Mail, UserPlus, Key, Copy, Unlock, Trash2 } from "lucide-react";
 import InviteGrowerModal from "@/components/console/InviteGrowerModal";
 
 const STAGE_META = {
@@ -135,7 +135,15 @@ export default function ConsoleGrowers() {
         </div>
       )}
 
-      {selected && <GrowerDrawer data={selected} onClose={() => setSelected(null)} />}
+      {selected && (
+        <GrowerDrawer
+          data={selected}
+          onClose={() => setSelected(null)}
+          onDeleted={(deletedId) => {
+            setItems((arr) => arr.filter((g) => g.user.id !== deletedId));
+          }}
+        />
+      )}
       {showInvite && (
         <InviteGrowerModal
           onClose={() => setShowInvite(false)}
@@ -146,12 +154,13 @@ export default function ConsoleGrowers() {
   );
 }
 
-function GrowerDrawer({ data, onClose }) {
+function GrowerDrawer({ data, onClose, onDeleted }) {
   const [resetPw, setResetPw] = useState(null);
   const [resetBusy, setResetBusy] = useState(false);
   const [copied, setCopied] = useState(false);
   const [unlockBusy, setUnlockBusy] = useState(false);
   const [unlockedNote, setUnlockedNote] = useState(false);
+  const [deleteBusy, setDeleteBusy] = useState(false);
 
   if (data.loading) {
     return (
@@ -182,6 +191,19 @@ function GrowerDrawer({ data, onClose }) {
       setUnlockedNote(true);
     } finally {
       setUnlockBusy(false);
+    }
+  };
+
+  const doDelete = async () => {
+    if (!window.confirm(`Permanently delete ${user.name}? This removes their account, progress, and any application & signatures. This cannot be undone.`)) return;
+    if (!window.confirm(`Final confirmation: delete ${user.email}?`)) return;
+    setDeleteBusy(true);
+    try {
+      await api.delete(`/admin/growers/${user.id}`);
+      onDeleted?.(user.id);
+      onClose();
+    } finally {
+      setDeleteBusy(false);
     }
   };
 
@@ -270,8 +292,18 @@ function GrowerDrawer({ data, onClose }) {
                 <Sparkles size={11} /> Stage 3 unlocked
               </span>
             )}
-            <span className="text-xs text-[var(--bloom-ink-muted)] italic font-serif self-center">Created {new Date(user.created_at).toLocaleDateString()}</span>
+            <button
+              onClick={doDelete}
+              disabled={deleteBusy}
+              className="bloom-btn bloom-btn-outline text-xs ml-auto"
+              style={{ color: "var(--bloom-accent)", borderColor: "var(--bloom-accent)" }}
+              data-testid="grower-delete"
+              title="Permanently delete this grower account"
+            >
+              <Trash2 size={12} /> {deleteBusy ? "Deleting…" : "Delete grower"}
+            </button>
           </div>
+          <div className="text-xs text-[var(--bloom-ink-muted)] italic font-serif mt-3">Created {new Date(user.created_at).toLocaleDateString()}</div>
 
           {resetPw && (
             <div className="mt-4 border border-[var(--bloom-border)] bg-[var(--bloom-surface)] p-5" data-testid="grower-reset-password-result">

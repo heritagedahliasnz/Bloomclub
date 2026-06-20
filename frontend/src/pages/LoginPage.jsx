@@ -3,7 +3,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 
 export default function LoginPage() {
-  const { login } = useAuth();
+  const { login, user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [email, setEmail] = useState("");
@@ -18,12 +18,32 @@ export default function LoginPage() {
     const res = await login(email, password);
     setLoading(false);
     if (res.ok) {
-      const dest = location.state?.from || "/portal";
+      const u = res.user;
+      const dest = location.state?.from || (u && u.role === "admin" ? "/admin" : "/portal");
       navigate(dest, { replace: true });
     } else {
       setErr(res.error);
     }
   };
+
+  if (user) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-6" data-testid="login-already-signed-in">
+        <div className="bloom-card p-10 max-w-md text-center">
+          <div className="bloom-label mb-3">Already signed in</div>
+          <h2 className="font-serif text-3xl mb-3">You&rsquo;re signed in as {user.name}.</h2>
+          <div className="flex gap-3 justify-center flex-wrap">
+            <button onClick={() => navigate(user.role === "admin" ? "/admin" : "/portal")} className="bloom-btn bloom-btn-primary">
+              Continue to {user.role === "admin" ? "Console" : "Portal"}
+            </button>
+            <button onClick={async () => { await logout(); }} className="bloom-btn bloom-btn-outline">
+              Sign out
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex items-stretch" data-testid="login-page">

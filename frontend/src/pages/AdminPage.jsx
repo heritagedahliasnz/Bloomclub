@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { useNavigate } from "react-router-dom";
-import { LayoutDashboard, Users, FileText, Mail, Map, Settings, LogOut, ChevronRight } from "lucide-react";
+import { LayoutDashboard, Users, FileText, Mail, Map, Image, Settings, LogOut, ChevronRight } from "lucide-react";
 import ConsoleOverview from "@/components/console/ConsoleOverview";
 import ConsoleGrowers from "@/components/console/ConsoleGrowers";
 import AdminApplications from "@/components/AdminApplications";
 import ConsoleSubscribers from "@/components/console/ConsoleSubscribers";
 import ConsoleTerritory from "@/components/console/ConsoleTerritory";
+import ConsoleMedia from "@/components/console/ConsoleMedia";
 import { BRAND_ASSETS } from "@/lib/brandAssets";
 
 const SECTIONS = [
@@ -15,6 +16,7 @@ const SECTIONS = [
   { id: "applications", label: "Applications", icon: FileText, component: AdminApplications },
   { id: "subscribers", label: "Subscribers", icon: Mail, component: ConsoleSubscribers },
   { id: "territory", label: "Territory", icon: Map, component: ConsoleTerritory },
+  { id: "media", label: "Media Library", icon: Image, component: ConsoleMedia },
 ];
 
 export default function AdminPage() {

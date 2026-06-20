@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import api, { formatApiError } from "@/lib/api";
-import { Check, X, ChevronLeft, Send, Eye, MessageCircle } from "lucide-react";
+import { Check, X, ChevronLeft, Send, Eye, MessageCircle, Trash2 } from "lucide-react";
 
 const STATUS_OPTIONS = [
   { value: "", label: "All statuses" },
@@ -141,7 +141,15 @@ export default function AdminApplications() {
               <ChevronLeft size={16} /> Back
             </button>
             {detail ? (
-              <ApplicationDetail detail={detail} onDecision={afterDecision} />
+              <ApplicationDetail
+                detail={detail}
+                onDecision={afterDecision}
+                onDeleted={(id) => {
+                  setItems((arr) => arr.filter((it) => it.application.id !== id));
+                  setSelected(null);
+                  setDetail(null);
+                }}
+              />
             ) : (
               <div className="p-8 font-serif italic">Loading…</div>
             )}
@@ -152,11 +160,12 @@ export default function AdminApplications() {
   );
 }
 
-function ApplicationDetail({ detail, onDecision }) {
+function ApplicationDetail({ detail, onDecision, onDeleted }) {
   const { application: a, user: u } = detail;
   const [notes, setNotes] = useState(a.review_notes || "");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [delBusy, setDelBusy] = useState(false);
 
   const decide = async (status) => {
     setBusy(true);
@@ -168,6 +177,17 @@ function ApplicationDetail({ detail, onDecision }) {
       setErr(formatApiError(e.response?.data?.detail));
     } finally {
       setBusy(false);
+    }
+  };
+
+  const doDelete = async () => {
+    if (!window.confirm(`Permanently delete this application for ${u?.name}? The grower account will be kept so they can re-apply, but all application data and signatures will be lost. This cannot be undone.`)) return;
+    setDelBusy(true);
+    try {
+      await api.delete(`/admin/applications/${a.id}`);
+      onDeleted?.(a.id);
+    } finally {
+      setDelBusy(false);
     }
   };
 
@@ -312,6 +332,16 @@ function ApplicationDetail({ detail, onDecision }) {
           </button>
           <button onClick={() => decide("rejected")} disabled={busy} className="bloom-btn bloom-btn-primary" style={{ background: "var(--bloom-accent)" }} data-testid="action-reject">
             <X size={14} /> Reject
+          </button>
+          <button
+            onClick={doDelete}
+            disabled={delBusy}
+            className="bloom-btn bloom-btn-outline ml-auto"
+            style={{ color: "var(--bloom-accent)", borderColor: "var(--bloom-accent)" }}
+            data-testid="action-delete-application"
+            title="Permanently delete this application (the grower account is kept)"
+          >
+            <Trash2 size={14} /> {delBusy ? "Deleting…" : "Delete application"}
           </button>
         </div>
       </div>

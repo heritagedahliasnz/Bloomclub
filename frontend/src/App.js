@@ -51,9 +51,11 @@ function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/waitlist" element={<WaitlistPage />} />
 
-            {/* Grower-facing auth + portal */}
-            <Route path="/login" element={<PublicOnly><LoginPage /></PublicOnly>} />
-            <Route path="/register" element={<PublicOnly><RegisterPage /></PublicOnly>} />
+            {/* Auth — always accessible so admins can sign out & register a test grower */}
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+
+            {/* Grower portal */}
             <Route path="/portal" element={<Protected><PortalPage /></Protected>} />
             <Route path="/application" element={<Protected><ApplicationPage /></Protected>} />
             <Route path="/admin" element={<Protected adminOnly><AdminPage /></Protected>} />

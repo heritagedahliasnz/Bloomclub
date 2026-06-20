@@ -611,16 +611,45 @@ async def submit_acknowledgement(payload: AcknowledgementIn, user: dict = Depend
 # ---------------------------------------------------------------------------
 @api.get("/admin/growers")
 async def admin_list_growers(admin: dict = Depends(require_admin), q: Optional[str] = None, status: Optional[str] = None):
-    query = {"role": "grower"}
+    matched_user_ids: Optional[set] = None
+    user_query = {"role": "grower"}
     if q:
-        ql = q.strip().lower()
-        query["$or"] = [
+        ql = q.strip()
+        user_query["$or"] = [
             {"email": {"$regex": ql, "$options": "i"}},
             {"name": {"$regex": ql, "$options": "i"}},
             {"farm_name": {"$regex": ql, "$options": "i"}},
+            {"region": {"$regex": ql, "$options": "i"}},
         ]
-    growers_cur = db.users.find(query, {"_id": 0, "password_hash": 0})
-    growers = await growers_cur.to_list(length=1000)
+        # Also search inside application data so admin can find by town, address, vision, etc.
+        app_q = {"$or": [
+            {"data.full_legal_name": {"$regex": ql, "$options": "i"}},
+            {"data.farm_name": {"$regex": ql, "$options": "i"}},
+            {"data.town_city": {"$regex": ql, "$options": "i"}},
+            {"data.region": {"$regex": ql, "$options": "i"}},
+            {"data.address_line": {"$regex": ql, "$options": "i"}},
+            {"data.postcode": {"$regex": ql, "$options": "i"}},
+            {"data.phone": {"$regex": ql, "$options": "i"}},
+            {"data.why_join": {"$regex": ql, "$options": "i"}},
+            {"data.vision_statement": {"$regex": ql, "$options": "i"}},
+            {"data.unique_strengths": {"$regex": ql, "$options": "i"}},
+            {"data.scale_description": {"$regex": ql, "$options": "i"}},
+            {"data.crops_grown": {"$regex": ql, "$options": "i"}},
+            {"data.current_outlets": {"$regex": ql, "$options": "i"}},
+            {"data.references.name": {"$regex": ql, "$options": "i"}},
+            {"data.references.role": {"$regex": ql, "$options": "i"}},
+        ]}
+        matching_apps = await db.applications.find(app_q, {"user_id": 1, "_id": 0}).to_list(length=2000)
+        matched_user_ids = {a["user_id"] for a in matching_apps}
+    growers_cur = db.users.find(user_query, {"_id": 0, "password_hash": 0})
+    growers = await growers_cur.to_list(length=2000)
+    if matched_user_ids is not None:
+        # union: include both name/email/region hits AND application-content hits
+        existing_ids = {g["id"] for g in growers}
+        extra_ids = matched_user_ids - existing_ids
+        if extra_ids:
+            extra = await db.users.find({"id": {"$in": list(extra_ids)}, "role": "grower"}, {"_id": 0, "password_hash": 0}).to_list(length=2000)
+            growers.extend(extra)
     result = []
     for g in growers:
         p = await db.progress.find_one({"user_id": g["id"]}, {"_id": 0}) or {}
@@ -822,6 +851,255 @@ async def admin_unlock_stage3(user_id: str, admin: dict = Depends(require_admin)
         upsert=True,
     )
     return {"ok": True, "stage3_unlocked": True}
+
+
+@api.delete("/admin/growers/{user_id}")
+async def admin_delete_grower(user_id: str, admin: dict = Depends(require_admin)):
+    """Hard delete: removes the grower, their progress, and any application/signatures.
+    Cannot delete admin accounts."""
+    g = await db.users.find_one({"id": user_id})
+    if not g:
+        raise HTTPException(status_code=404, detail="Grower not found")
+    if g.get("role") == "admin":
+        raise HTTPException(status_code=400, detail="Cannot delete an admin account from here.")
+    await db.applications.delete_many({"user_id": user_id})
+    await db.progress.delete_many({"user_id": user_id})
+    await db.users.delete_one({"id": user_id})
+    return {"ok": True, "deleted_user_id": user_id}
+
+
+@api.delete("/admin/applications/{app_id}")
+async def admin_delete_application(app_id: str, admin: dict = Depends(require_admin)):
+    """Delete just the application (grower account is preserved so they can re-apply)."""
+    a = await db.applications.find_one({"id": app_id})
+    if not a:
+        raise HTTPException(status_code=404, detail="Application not found")
+    await db.applications.delete_one({"id": app_id})
+    return {"ok": True, "deleted_application_id": app_id}
+
+
+# ---------------------------------------------------------------------------
+# Media Library — Phase 1 (single-file upload, PNG transparency preserved)
+# ---------------------------------------------------------------------------
+MEDIA_CATEGORIES = [
+    "status_lifecycle",
+    "payments_billing",
+    "capacity_availability",
+    "communications",
+    "portal_badges",
+    "portal_navigation",
+    "grower_operations",
+    "console_system",
+    "subscriber_rewards",
+    "community_events",
+    "utility_core",
+    "website_graphics",
+    "banners_hero",
+    "territory_maps",
+    "certificates",
+    "promotional",
+    "training",
+    "seasonal_campaign",
+    "other",
+]
+
+
+class MediaAssetIn(BaseModel):
+    name: str = Field(min_length=1, max_length=200)
+    category: str
+    subcategory: Optional[str] = ""
+    status_key: Optional[str] = ""  # e.g. "grower.active", "delivery.packed"
+    tags: List[str] = []
+    description: Optional[str] = ""
+    data_url: str  # data:image/png;base64,... — frontend handles base64 encode
+    file_name: Optional[str] = ""
+
+
+class MediaAssetUpdate(BaseModel):
+    name: Optional[str] = None
+    category: Optional[str] = None
+    subcategory: Optional[str] = None
+    status_key: Optional[str] = None
+    tags: Optional[List[str]] = None
+    description: Optional[str] = None
+    archived: Optional[bool] = None
+
+
+def _public_media(a: dict) -> dict:
+    return {
+        "id": a["id"],
+        "name": a.get("name", ""),
+        "category": a.get("category", "other"),
+        "subcategory": a.get("subcategory", ""),
+        "status_key": a.get("status_key", ""),
+        "tags": a.get("tags", []),
+        "description": a.get("description", ""),
+        "data_url": a.get("data_url", ""),
+        "file_name": a.get("file_name", ""),
+        "mime": a.get("mime", "image/png"),
+        "size": a.get("size", 0),
+        "archived": a.get("archived", False),
+        "version": a.get("version", 1),
+        "created_at": a.get("created_at"),
+        "updated_at": a.get("updated_at"),
+    }
+
+
+def _parse_data_url(data_url: str) -> tuple[str, int]:
+    """Extract mime + approximate byte size from a data: URL."""
+    mime = "image/png"
+    size = 0
+    if data_url.startswith("data:"):
+        try:
+            header, b64 = data_url.split(",", 1)
+            if ";" in header:
+                mime = header.split(":", 1)[1].split(";", 1)[0]
+            # base64 length to bytes is ~ len*3/4
+            size = int(len(b64) * 3 / 4)
+        except Exception:
+            pass
+    return mime, size
+
+
+@api.get("/admin/media")
+async def admin_list_media(
+    admin: dict = Depends(require_admin),
+    q: Optional[str] = None,
+    category: Optional[str] = None,
+    archived: Optional[bool] = False,
+):
+    query: dict = {}
+    if not archived:
+        query["archived"] = {"$ne": True}
+    else:
+        query["archived"] = True
+    if category:
+        query["category"] = category
+    if q:
+        ql = q.strip()
+        query["$or"] = [
+            {"name": {"$regex": ql, "$options": "i"}},
+            {"file_name": {"$regex": ql, "$options": "i"}},
+            {"subcategory": {"$regex": ql, "$options": "i"}},
+            {"status_key": {"$regex": ql, "$options": "i"}},
+            {"tags": {"$regex": ql, "$options": "i"}},
+            {"description": {"$regex": ql, "$options": "i"}},
+        ]
+    cur = db.media_assets.find(query, {"_id": 0}).sort("created_at", -1)
+    items = await cur.to_list(length=5000)
+    return {
+        "assets": [_public_media(a) for a in items],
+        "count": len(items),
+        "categories": MEDIA_CATEGORIES,
+    }
+
+
+@api.get("/admin/media/categories")
+async def admin_media_categories(admin: dict = Depends(require_admin)):
+    """Return the canonical category list + live counts."""
+    pipeline = [{"$group": {"_id": "$category", "count": {"$sum": 1}}}]
+    counts_raw = await db.media_assets.aggregate(pipeline).to_list(length=200)
+    counts = {c["_id"]: c["count"] for c in counts_raw if c["_id"]}
+    return {
+        "categories": [{"id": c, "count": counts.get(c, 0)} for c in MEDIA_CATEGORIES],
+    }
+
+
+@api.post("/admin/media")
+async def admin_upload_media(payload: MediaAssetIn, admin: dict = Depends(require_admin)):
+    if payload.category not in MEDIA_CATEGORIES:
+        raise HTTPException(status_code=400, detail=f"Unknown category. Must be one of {MEDIA_CATEGORIES}")
+    if not payload.data_url.startswith("data:"):
+        raise HTTPException(status_code=400, detail="data_url must be a data: URL with base64-encoded image")
+    mime, size = _parse_data_url(payload.data_url)
+    if size > 5 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Single asset must be 5MB or smaller.")
+    now = utcnow_iso()
+    asset = {
+        "id": str(uuid.uuid4()),
+        "name": payload.name.strip(),
+        "category": payload.category,
+        "subcategory": (payload.subcategory or "").strip(),
+        "status_key": (payload.status_key or "").strip(),
+        "tags": [t.strip() for t in (payload.tags or []) if t.strip()],
+        "description": (payload.description or "").strip(),
+        "data_url": payload.data_url,
+        "file_name": (payload.file_name or "").strip(),
+        "mime": mime,
+        "size": size,
+        "archived": False,
+        "version": 1,
+        "uploaded_by": admin["id"],
+        "created_at": now,
+        "updated_at": now,
+    }
+    await db.media_assets.insert_one(dict(asset))
+    return {"asset": _public_media(asset)}
+
+
+@api.patch("/admin/media/{asset_id}")
+async def admin_update_media(asset_id: str, payload: MediaAssetUpdate, admin: dict = Depends(require_admin)):
+    update_fields = {k: v for k, v in payload.model_dump(exclude_unset=True).items() if v is not None}
+    if "category" in update_fields and update_fields["category"] not in MEDIA_CATEGORIES:
+        raise HTTPException(status_code=400, detail="Unknown category")
+    if "tags" in update_fields:
+        update_fields["tags"] = [t.strip() for t in update_fields["tags"] if t.strip()]
+    if not update_fields:
+        raise HTTPException(status_code=400, detail="No fields to update")
+    update_fields["updated_at"] = utcnow_iso()
+    res = await db.media_assets.update_one({"id": asset_id}, {"$set": update_fields})
+    if res.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Asset not found")
+    a = await db.media_assets.find_one({"id": asset_id}, {"_id": 0})
+    return {"asset": _public_media(a)}
+
+
+class MediaReplaceIn(BaseModel):
+    data_url: str
+    file_name: Optional[str] = ""
+
+
+@api.post("/admin/media/{asset_id}/replace")
+async def admin_replace_media(asset_id: str, payload: MediaReplaceIn, admin: dict = Depends(require_admin)):
+    a = await db.media_assets.find_one({"id": asset_id})
+    if not a:
+        raise HTTPException(status_code=404, detail="Asset not found")
+    if not payload.data_url.startswith("data:"):
+        raise HTTPException(status_code=400, detail="data_url must be a data: URL")
+    mime, size = _parse_data_url(payload.data_url)
+    if size > 5 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Single asset must be 5MB or smaller.")
+    now = utcnow_iso()
+    await db.media_assets.update_one(
+        {"id": asset_id},
+        {"$set": {
+            "data_url": payload.data_url,
+            "mime": mime,
+            "size": size,
+            "file_name": payload.file_name or a.get("file_name", ""),
+            "version": (a.get("version") or 1) + 1,
+            "updated_at": now,
+        }},
+    )
+    new = await db.media_assets.find_one({"id": asset_id}, {"_id": 0})
+    return {"asset": _public_media(new)}
+
+
+@api.delete("/admin/media/{asset_id}")
+async def admin_delete_media(asset_id: str, admin: dict = Depends(require_admin)):
+    res = await db.media_assets.delete_one({"id": asset_id})
+    if res.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Asset not found")
+    return {"ok": True}
+
+
+# Public read endpoint: status icon registry by status_key
+@api.get("/status-icons")
+async def public_status_icons():
+    """Return a key -> data_url map for status icons, for use across the platform."""
+    cur = db.media_assets.find({"status_key": {"$ne": ""}, "archived": {"$ne": True}}, {"_id": 0, "status_key": 1, "data_url": 1, "name": 1})
+    items = await cur.to_list(length=2000)
+    return {"icons": {a["status_key"]: {"url": a["data_url"], "name": a.get("name", "")} for a in items if a.get("status_key")}}
 
 
 @api.post("/admin/waitlist/{entry_id}/status")
@@ -1261,6 +1539,10 @@ async def on_startup():
     await db.applications.create_index("status")
     await db.waitlist.create_index("email", unique=True)
     await db.waitlist.create_index("created_at")
+    await db.media_assets.create_index("id", unique=True)
+    await db.media_assets.create_index("category")
+    await db.media_assets.create_index("status_key")
+    await db.media_assets.create_index("created_at")
 
     # Seed both the legacy and the club admin so the user can sign in
     # with either heritagebloomclub@gmail.com or the original admin email.

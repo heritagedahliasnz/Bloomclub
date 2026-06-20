@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 
 export default function RegisterPage() {
-  const { register } = useAuth();
+  const { register, user, logout } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({ name: "", email: "", password: "", farm_name: "", region: "" });
   const [err, setErr] = useState("");
@@ -20,6 +20,28 @@ export default function RegisterPage() {
     if (res.ok) navigate("/portal", { replace: true });
     else setErr(res.error);
   };
+
+  if (user) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-6" data-testid="register-already-signed-in">
+        <div className="bloom-card p-10 max-w-md text-center">
+          <div className="bloom-label mb-3">Already signed in</div>
+          <h2 className="font-serif text-3xl mb-3">You&rsquo;re signed in as {user.name}.</h2>
+          <p className="font-serif italic text-[var(--bloom-ink-soft)] mb-6">
+            To register a new grower account you&rsquo;ll need to sign out first.
+          </p>
+          <div className="flex gap-3 justify-center flex-wrap">
+            <button onClick={async () => { await logout(); }} className="bloom-btn bloom-btn-primary" data-testid="register-signout-first">
+              Sign out, then register
+            </button>
+            <button onClick={() => navigate(user.role === "admin" ? "/admin" : "/portal")} className="bloom-btn bloom-btn-outline">
+              Back to {user.role === "admin" ? "Console" : "Portal"}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex items-stretch" data-testid="register-page">
