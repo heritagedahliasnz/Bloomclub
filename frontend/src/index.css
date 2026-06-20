@@ -18,19 +18,19 @@ div[class*="MadeWith"],
     pointer-events: none !important;
 }
 
-/* ----- Public Bloom Club site, Lavender & Plum theme -----
+/* ----- Public Bloom Club site, Lilac theme -----
    Scoped to `.club-theme` so the Prospectus Portal keeps its olive/parchment look. */
 .club-theme {
-    --bloom-bg: #EFE5EF;
-    --bloom-surface: #E5D6E6;
-    --bloom-border: #C9B0CC;
+    --bloom-bg: #F4ECF7;
+    --bloom-surface: #E8DAEE;
+    --bloom-border: #D2B7DC;
     --bloom-ink: #3D1F47;
     --bloom-ink-soft: #5B3262;
     --bloom-ink-muted: #8A6A91;
-    --bloom-brand: #3D1F47;
-    --bloom-brand-hover: #2A1432;
-    --bloom-accent: #7C3F84;
-    --bloom-accent-hover: #6B3373;
+    --bloom-brand: #8B5FBF;
+    --bloom-brand-hover: #7A4FB0;
+    --bloom-accent: #B095C9;
+    --bloom-accent-hover: #9F7FB8;
     --bloom-warning: #C68A52;
     background: var(--bloom-bg);
     color: var(--bloom-ink);
