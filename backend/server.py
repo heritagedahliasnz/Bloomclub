@@ -103,7 +103,15 @@ def user_public(u: dict) -> dict:
         "email": u["email"],
         "name": u.get("name", ""),
         "role": u.get("role", "grower"),
+        "roles": u.get("roles", []),
         "created_at": u.get("created_at"),
+        # Subscriber profile fields (Phase C)
+        "phone": u.get("phone", ""),
+        "delivery_address": u.get("delivery_address", ""),
+        "delivery_suburb": u.get("delivery_suburb", ""),
+        "delivery_city": u.get("delivery_city", ""),
+        "delivery_postcode": u.get("delivery_postcode", ""),
+        "marketing_opt_in": u.get("marketing_opt_in", True),
     }
 
 

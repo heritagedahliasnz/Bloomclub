@@ -281,7 +281,7 @@ function SubscriptionPanel({ dashboard, reload }) {
         {sub.is_gift && (
           <div className="mt-5 pt-5 border-t border-[var(--bloom-border)]">
             <div className="text-[10px] tracking-[0.22em] uppercase text-[var(--bloom-ink-muted)] mb-2">Gift message</div>
-            <div className="font-serif italic">{sub.gift_message || "—"}</div>
+            <div className="font-serif italic">{sub.gift_message || "·"}</div>
           </div>
         )}
       </div>
@@ -632,7 +632,7 @@ function Stat({ label, value }) {
   return (
     <div>
       <div className="text-[10px] tracking-[0.22em] uppercase text-[var(--bloom-ink-muted)] mb-1">{label}</div>
-      <div className="font-serif text-base capitalize">{value || "—"}</div>
+      <div className="font-serif text-base capitalize">{value || "·"}</div>
     </div>
   );
 }
