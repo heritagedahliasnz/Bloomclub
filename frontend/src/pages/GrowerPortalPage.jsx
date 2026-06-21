@@ -42,7 +42,11 @@ export default function GrowerPortalPage() {
         const { data } = await api.get("/me/grower/dashboard");
         setDashboard(data);
       } catch (e) {
-        setError(e.response?.data?.detail || "Could not load dashboard");
+        const status = e.response?.status;
+        const detail = e.response?.data?.detail || "Could not load dashboard";
+        if (status === 404) setError("__no_application__");
+        else if (status === 403) setError("__not_a_grower__");
+        else setError(detail);
       } finally {
         setLoading(false);
       }
@@ -67,13 +71,41 @@ export default function GrowerPortalPage() {
   }
 
   if (error || !dashboard) {
+    const isNoApp = error === "__no_application__";
+    const isNotGrower = error === "__not_a_grower__";
     return (
       <div className="club-theme min-h-screen">
         <PublicHeader />
         <div className="max-w-3xl mx-auto px-6 py-24 text-center" data-testid="grower-portal-error">
-          <h1 className="font-serif text-4xl mb-3">Hmm.</h1>
-          <p className="font-serif italic text-[var(--bloom-ink-soft)] mb-6">{error}</p>
-          <button onClick={() => navigate("/portal")} className="bloom-btn bloom-btn-primary">Back to applicant portal</button>
+          {isNoApp && (
+            <>
+              <h1 className="font-serif text-4xl mb-3">Complete your application first</h1>
+              <p className="font-serif italic text-[var(--bloom-ink-soft)] mb-6">
+                The Grower Portal opens once your Stage 3 application is submitted and approved.
+              </p>
+              <button onClick={() => navigate("/application")} className="bloom-btn bloom-btn-primary" data-testid="goto-application">
+                Continue my application
+              </button>
+            </>
+          )}
+          {isNotGrower && (
+            <>
+              <h1 className="font-serif text-4xl mb-3">Growers only</h1>
+              <p className="font-serif italic text-[var(--bloom-ink-soft)] mb-6">
+                This area is for Founding Growers. Subscribers can find their portal at /subscriber.
+              </p>
+              <button onClick={() => navigate("/subscriber")} className="bloom-btn bloom-btn-primary">
+                Go to subscriber portal
+              </button>
+            </>
+          )}
+          {!isNoApp && !isNotGrower && (
+            <>
+              <h1 className="font-serif text-4xl mb-3">Hmm.</h1>
+              <p className="font-serif italic text-[var(--bloom-ink-soft)] mb-6">{error}</p>
+              <button onClick={() => navigate("/portal")} className="bloom-btn bloom-btn-primary">Back to applicant portal</button>
+            </>
+          )}
         </div>
         <PublicFooter />
       </div>

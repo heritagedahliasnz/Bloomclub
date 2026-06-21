@@ -109,6 +109,10 @@ TENURE_TIERS = [
 async def _compute_subscriber_tenure(db, user: dict) -> dict:
     """Return current tenure badge based on lifetime subscription count.
     Counts subscriptions that are active, paused, or completed (cancelled don't count).
+
+    Tenure is measured in unique SEASONS subscribed to, so a subscriber with two
+    parallel subscriptions in the same season counts as 1 tenure unit. This rewards
+    continuity over multiple bloom seasons rather than purchase volume.
     """
     subs_cur = db.subscriptions.find(
         {"subscriber_user_id": user["id"], "status": {"$in": ["active", "paused", "completed"]}},
@@ -920,7 +924,10 @@ def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, ha
     @api.get("/me/grower/dashboard")
     async def my_grower_dashboard(user: dict = Depends(get_current_user)):
         """Aggregated dashboard for active growers."""
-        if user.get("role") != "grower" and user.get("role") != "admin":
+        # Support multi-role users (e.g. someone who is both a grower and subscriber)
+        roles = set(user.get("roles") or [])
+        roles.add(user.get("role") or "")
+        if not (roles & {"grower", "admin"}):
             raise HTTPException(status_code=403, detail="Grower access only")
         app_doc = await db.applications.find_one({"user_id": user["id"]}, {"_id": 0})
         if not app_doc:

@@ -87,6 +87,35 @@ HomePage, How It Works, Subscribe, Meet the Growers, Territory Map, Become a Gro
 - WebP conversion + 192px resize = 5.67MB -> 0.44MB total payload (7x reduction)
 - Wired into `/subscribe` wizard (Size + Payment steps), CheckoutReturn welcome, SubscriberPage sidebar + dashboard hero + sticker grid + deliveries table + welcome toast
 - StatusIcon component falls back to Lucide icons cleanly if registry hasn't loaded yet
+
+## Phase D Grower Portal + Tenure System (21 Jun 2026) ✅ NEW
+### Grower Portal `/grower`
+- New auth-gated route, only active growers (application.status='active') land here
+- 14-section sidebar (Lucide fallbacks, ready for grower-specific stickers when uploaded):
+  Dashboard, My Subscribers, Stem Forecast, Allocation, Harvest Reports, Availability,
+  Growers Guide, Messages, Farm Profile, Growth Tracker, Delivery Schedule,
+  Earnings & Payouts, Grower Network, Settings
+- 3 live panels (Dashboard, Farm Profile, Settings); 11 Coming-Soon panels with section-specific tagline copy
+- Active-grower banner on `/portal` nudges them to `/grower`
+- Login flow now sends active growers straight to `/grower` (subscribers -> /subscriber, admins -> /admin)
+- Multi-role support: a user with roles=['grower','subscriber'] can access both portals
+- Backend `/api/me/grower/dashboard` returns 404 (no application) vs 403 (not a grower) for cleaner UX
+
+### Subscriber Tenure / Recognition Badges
+- New `_compute_subscriber_tenure()` counts UNIQUE seasons subscribed to (rewards continuity over volume)
+- 5 tier levels using the imported stained-glass recognition badges:
+  - **Founding Member** (0+ seasons): "Welcome to the club."
+  - **Loyal Subscriber** (2+): "Two seasons strong."
+  - **Seasonal Supporter** (4+): "Four bloom seasons and counting."
+  - **Community Pillar** (6+): "Holding the club steady."
+  - **Heritage Circle** (9+): "Heritage Bloom Club royalty."
+- New `/api/me/tenure` endpoint + tenure object injected into `/me/dashboard` payload
+- Subscriber dashboard renders tenure card with stained-glass badge + "X more seasons to next tier" nudge
+
+### Test coverage
+- 8/8 new backend tests in `/app/backend/tests/test_grower_portal.py` (incl. tier escalation insert/clean)
+- iteration_7.json full report
+- Overall: 109 pre-existing + 8 new = 117 passing (6 unrelated env failures: 2 expired Stripe + 4 gateway 502s)
 - 🟡 Empty catch blocks (AuthContext.jsx, ChapterReader.jsx, ApplicationWizard.jsx) now log to console.warn with context.
 - 🟡 Array index keys replaced with stable composites in dynamic lists (SubscriberPage, GrowersPage, ConsoleGrowers, KnowledgeCheck).
 - 🟡 Nested ternaries replaced with status->colour lookup maps in SubscriberPage SubStatusPill and ConsoleSubscriptions StatusPill.
