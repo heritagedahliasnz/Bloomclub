@@ -402,7 +402,11 @@ async def login(payload: LoginIn, response: Response):
     access = create_access_token(user["id"], user["email"], user.get("role", "grower"))
     refresh = create_refresh_token(user["id"])
     set_auth_cookies(response, access, refresh)
-    return {"user": user_public(user), "access_token": access}
+    out = user_public(user)
+    if out.get("role") == "grower":
+        app_doc = await db.applications.find_one({"user_id": user["id"]}, {"_id": 0, "status": 1})
+        out["application_status"] = (app_doc or {}).get("status")
+    return {"user": out, "access_token": access}
 
 
 @api.post("/auth/logout")
@@ -413,7 +417,12 @@ async def logout(response: Response):
 
 @api.get("/auth/me")
 async def me(user: dict = Depends(get_current_user)):
-    return {"user": user_public(user)}
+    payload = user_public(user)
+    # Enrich with application status so the SPA can route growers between /portal and /grower
+    if payload.get("role") == "grower":
+        app_doc = await db.applications.find_one({"user_id": user["id"]}, {"_id": 0, "status": 1})
+        payload["application_status"] = (app_doc or {}).get("status")
+    return {"user": payload}
 
 
 # ---------------------------------------------------------------------------

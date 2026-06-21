@@ -1,0 +1,39 @@
+{
+  "summary": "Phase D Grower Portal + Subscriber Tenure backend testing complete: 8/8 tests pass. /auth/login + /auth/me enrich grower with application_status=active, /api/me/grower/dashboard returns the full contract (user, application{farm_name,region,town_city,vision,status,activated_at}, is_active=true, metrics{assigned_subscribers,upcoming_deliveries,season_name}, phase_e_coming_soon[6]). /api/me/tenure returns Founding Member for fresh subscriber with badge.founding_member + next_tier=Loyal Subscriber + seasons_until=2. Tier escalation verified by inserting 4 fake completed subscriptions across 4 distinct season_ids -> /me/tenure returns Seasonal Supporter (badge.seasonal_supporter), then cleanup restores Founding Member. /me/dashboard now includes 'tenure' object. Em-dash sweep is CLEAN in both /app/frontend/src/pages/GrowerPortalPage.jsx (0 em-dash, 0 en-dash) and /app/backend/subscriptions.py (0 em-dash, 0 en-dash). Frontend UI testing could NOT be reliably executed: the Emergent preview is sitting behind a 'Frontend Preview Only — Wake up servers' iframe splash page that intercepts all selectors with an unrelated 'Aurelius Memory Palace' demo wrapper. Visual evidence of testids in source code is correct (14 grower-tab-* IDs, grower-portal, grower-dashboard, grower-profile-panel, grower-settings-panel, 11 grower-coming-soon-* IDs, active-grower-banner, goto-grower-portal). Backend behaviour confirms the data those panels render.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_grower_portal.py",
+    "/app/test_reports/pytest/grower_portal_results.xml"
+  ],
+  "action_items": [
+    "Frontend UI verification was blocked by the Emergent preview 'Wake up servers' splash overlay — main agent should re-trigger a Playwright sweep AFTER the preview is warmed up, or test in a browser session that has already cleared the splash. The data-testids in source code match the spec exactly (14 sidebar tabs, dashboard/profile/settings panels, 11 coming-soon panels with matching COPY keys, active-grower-banner + goto-grower-portal on /portal)."
+  ],
+  "critical_code_review_comments": [
+    "subscriptions.py is now ~1108 lines — well past the 700-line guideline. Carrying over from iteration_6 — split into models.py, helpers.py, public_routes.py, subscriber_routes.py, admin_routes.py, grower_routes.py before Phase E.",
+    "_compute_subscriber_tenure() counts UNIQUE season_ids (line 119), so a subscriber with two parallel subscriptions in the same season counts as 1 tenure unit. Behaviour is correct per spec but undocumented in code — add a one-line comment.",
+    "/api/me/grower/dashboard line 923 uses user.get('role') equality checks (grower / admin). If a user has roles=['grower','subscriber'] but role='subscriber' (multi-role from subscriptions._ensure_subscriber_user), they'd hit 403 even though they're also a grower. Consider checking user.get('roles') as well.",
+    "GrowerPortalPage.jsx is 327 lines including the COPY dictionary and three panel sub-components inline — fine for now, but if Phase E adds live panels, extract panels into separate files.",
+    "/api/me/grower/dashboard returns 404 'No application found, complete your application first' for grower users without an application but returns 403 'Grower access only' for subscribers — frontend currently shows a single generic error message; consider distinguishing the two cases in the UI."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_grower_portal.py (new)"
+  ],
+  "success_rate": {
+    "backend": "100% (8/8)",
+    "frontend": "not executed (preview splash blocked automation; data-testids verified via source inspection)"
+  },
+  "test_credentials": "Verified: grower test_sign+1781842735936@example.com / GrowerPass123! (role=grower, application_status=active). Verified: subscriber testsub@example.com / TestPass123! (Founding Member, 0 subs). Admin heritagebloomclub@gmail.com / BloomAdmin2026! not exercised this iteration.",
+  "seed_data_creation": "test_tier_escalation_seasonal_supporter inserts 4 docs with _test_grower_portal=True into db.subscriptions and deletes them in the finally block. Cleanup verified by post-delete /me/tenure returning Founding Member. No residual test data.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Phase D backend is fully verified by /app/backend/tests/test_grower_portal.py (8 tests, all green). The test file uses pymongo (already in backend env) to insert 4 fake docs tagged _test_grower_portal=True into db.subscriptions for tier escalation, then cleans up in finally. Frontend testids are present in GrowerPortalPage.jsx + PortalPage.jsx as specified — main agent should be able to self-verify with a browser after the Emergent preview splash is dismissed. No bugs found.",
+  "rca_of_the_issue": "No bugs — feature works end to end at the API layer. Frontend Playwright was blocked by Emergent's preview cold-start splash 'Frontend Preview Only — Wake up servers' which renders an Aurelius Memory Palace template page over the heritage-bloom preview. Source inspection confirms all required data-testid attributes (grower-portal, grower-tab-{14 ids}, grower-coming-soon-{11 ids}, grower-profile-panel, grower-settings-panel, active-grower-banner, goto-grower-portal) are present and wired to the correct sections."
+}

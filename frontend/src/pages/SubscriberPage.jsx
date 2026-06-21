@@ -182,6 +182,7 @@ export default function SubscriberPage() {
 function DashboardPanel({ dashboard, setActive }) {
   const sub = dashboard.active_subscription;
   const balance = dashboard.balance_due_total || 0;
+  const tenure = dashboard.tenure;
   return (
     <div data-testid="subscriber-dashboard">
       <div className="mb-8">
@@ -191,6 +192,23 @@ function DashboardPanel({ dashboard, setActive }) {
           Everything you need, in one quiet place.
         </p>
       </div>
+
+      {/* Tenure badge */}
+      {tenure && (
+        <div className="bloom-card p-5 mb-6 flex items-center gap-5 flex-wrap" data-testid="tenure-card">
+          <StatusIcon name={tenure.badge} size={72} fallback={null} className="flex-shrink-0" />
+          <div className="flex-1 min-w-[200px]">
+            <div className="text-[10px] tracking-[0.25em] uppercase text-[var(--bloom-ink-muted)]">Your status</div>
+            <div className="font-serif text-2xl">{tenure.label}</div>
+            <div className="font-serif italic text-sm text-[var(--bloom-ink-soft)] mt-0.5">{tenure.tagline}</div>
+            {tenure.next_tier && (
+              <div className="font-serif italic text-xs text-[var(--bloom-ink-muted)] mt-2">
+                {tenure.next_tier.seasons_until} more {tenure.next_tier.seasons_until === 1 ? "season" : "seasons"} to {tenure.next_tier.label}.
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Hero card */}
       <div className="bloom-card p-6 md:p-8 mb-6">

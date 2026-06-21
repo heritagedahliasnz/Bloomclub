@@ -18,6 +18,7 @@ import WaitlistPage from "@/pages/WaitlistPage";
 import SubscribePage from "@/pages/SubscribePage";
 import CheckoutReturnPage from "@/pages/CheckoutReturnPage";
 import SubscriberPage from "@/pages/SubscriberPage";
+import GrowerPortalPage from "@/pages/GrowerPortalPage";
 
 function isSubscriber(user) {
   if (!user) return false;
@@ -89,6 +90,9 @@ function App() {
 
             {/* Subscriber portal (Phase C) */}
             <Route path="/subscriber" element={<SubscriberProtected><SubscriberPage /></SubscriberProtected>} />
+
+            {/* Grower portal (Phase D) */}
+            <Route path="/grower" element={<Protected><GrowerPortalPage /></Protected>} />
 
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

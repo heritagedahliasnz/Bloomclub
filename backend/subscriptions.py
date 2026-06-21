@@ -93,6 +93,57 @@ async def _queue_email(db, to_email: str, template: str, data: dict):
         logger.warning(f"Could not queue email ({template} -> {to_email}): {e}")
 
 
+# ---------------------------------------------------------------------------
+# Subscriber recognition / tenure system
+# ---------------------------------------------------------------------------
+TENURE_TIERS = [
+    # threshold: minimum number of completed/active seasons
+    {"min_seasons": 0, "badge": "badge.founding_member", "label": "Founding Member", "tagline": "Welcome to the club."},
+    {"min_seasons": 2, "badge": "badge.loyal_subscriber", "label": "Loyal Subscriber", "tagline": "Two seasons strong."},
+    {"min_seasons": 4, "badge": "badge.seasonal_supporter", "label": "Seasonal Supporter", "tagline": "Four bloom seasons and counting."},
+    {"min_seasons": 6, "badge": "badge.community_pillar", "label": "Community Pillar", "tagline": "Holding the club steady."},
+    {"min_seasons": 9, "badge": "badge.heritage_circle", "label": "Heritage Circle", "tagline": "Heritage Bloom Club royalty."},
+]
+
+
+async def _compute_subscriber_tenure(db, user: dict) -> dict:
+    """Return current tenure badge based on lifetime subscription count.
+    Counts subscriptions that are active, paused, or completed (cancelled don't count).
+    """
+    subs_cur = db.subscriptions.find(
+        {"subscriber_user_id": user["id"], "status": {"$in": ["active", "paused", "completed"]}},
+        {"_id": 0, "season_id": 1},
+    )
+    subs = await subs_cur.to_list(length=200)
+    # Count unique seasons (each subscription is one season's worth)
+    season_count = len({s["season_id"] for s in subs if s.get("season_id")})
+    current = TENURE_TIERS[0]
+    next_tier = None
+    for tier in TENURE_TIERS:
+        if season_count >= tier["min_seasons"]:
+            current = tier
+    # Find next tier
+    for tier in TENURE_TIERS:
+        if tier["min_seasons"] > season_count:
+            next_tier = tier
+            break
+    return {
+        "season_count": season_count,
+        "subscription_count": len(subs),
+        "badge": current["badge"],
+        "label": current["label"],
+        "tagline": current["tagline"],
+        "next_tier": (
+            {
+                "label": next_tier["label"],
+                "badge": next_tier["badge"],
+                "seasons_until": next_tier["min_seasons"] - season_count,
+            }
+            if next_tier else None
+        ),
+    }
+
+
 def _utcnow_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -839,6 +890,7 @@ def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, ha
                 grower_user = await db.users.find_one({"id": grower_app["user_id"]}, {"_id": 0, "password_hash": 0})
                 grower = _public_grower_card_for_subscriber(grower_app, grower_user)
         # Counts
+        tenure = await _compute_subscriber_tenure(db, user)
         return {
             "user": {"id": user["id"], "name": user.get("name"), "email": user["email"]},
             "active_subscription": _public_subscription(active_sub) if active_sub else None,
@@ -846,6 +898,7 @@ def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, ha
             "balance_due_total": round(balance_due, 2),
             "recent_payments": [_public_payment(p) for p in recent_payments],
             "grower": grower,
+            "tenure": tenure,
             "needs_password_setup": bool(user.get("setup_token")),
         }
 
@@ -857,6 +910,56 @@ def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, ha
         ).sort([("created_at", -1)])
         items = await cur.to_list(length=200)
         return {"payments": [_public_payment(p) for p in items]}
+
+    @api.get("/me/tenure")
+    async def my_tenure(user: dict = Depends(get_current_user)):
+        """Compute the subscriber's recognition badge based on subscription tenure."""
+        tenure = await _compute_subscriber_tenure(db, user)
+        return tenure
+
+    @api.get("/me/grower/dashboard")
+    async def my_grower_dashboard(user: dict = Depends(get_current_user)):
+        """Aggregated dashboard for active growers."""
+        if user.get("role") != "grower" and user.get("role") != "admin":
+            raise HTTPException(status_code=403, detail="Grower access only")
+        app_doc = await db.applications.find_one({"user_id": user["id"]}, {"_id": 0})
+        if not app_doc:
+            raise HTTPException(status_code=404, detail="No application found, complete your application first")
+        is_active = app_doc.get("status") == "active"
+
+        # Count subscribers matched to this grower
+        assigned_subs = await db.subscriptions.count_documents({"grower_id": app_doc["id"], "status": {"$in": ["active", "paused"]}})
+        # Pending matches (subscriptions in this grower's region but not yet allocated) - Phase E
+        data = app_doc.get("data") or {}
+        region = data.get("region") or ""
+
+        # Upcoming deliveries assigned to this grower (placeholder until Phase E)
+        upcoming_count = 0  # TODO: pull from deliveries collection when allocation engine ships
+
+        # Stem forecast & availability placeholders
+        return {
+            "user": {"id": user["id"], "name": user.get("name"), "email": user["email"]},
+            "application": {
+                "id": app_doc["id"],
+                "status": app_doc.get("status"),
+                "activated_at": app_doc.get("activated_at"),
+                "application_number": app_doc.get("application_number"),
+                "farm_name": data.get("farm_name", ""),
+                "region": region,
+                "town_city": data.get("town_city", ""),
+                "vision": data.get("vision_statement", ""),
+            },
+            "is_active": is_active,
+            "metrics": {
+                "assigned_subscribers": assigned_subs,
+                "upcoming_deliveries": upcoming_count,
+                "season_name": "Bloom Box Season 2027",
+            },
+            "phase_e_coming_soon": [
+                "stem_forecast", "allocation", "harvest_reports",
+                "availability", "delivery_schedule", "earnings",
+            ],
+        }
 
     @api.post("/me/subscriptions/{sub_id}/balance-checkout")
     async def my_balance_checkout(sub_id: str, body: dict, request: Request, user: dict = Depends(get_current_user)):

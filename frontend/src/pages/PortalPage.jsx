@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
+import { useNavigate, Link } from "react-router-dom";
 import PortalHeader from "@/components/PortalHeader";
 import ChapterReader from "@/components/ChapterReader";
 import DocumentReader from "@/components/DocumentReader";
@@ -8,7 +9,7 @@ import RevenueCalculator from "@/components/RevenueCalculator";
 import KnowledgeCheck from "@/components/KnowledgeCheck";
 import Acknowledgement from "@/components/Acknowledgement";
 import api from "@/lib/api";
-import { BookOpen, FileText, Check, Clock, Lock } from "lucide-react";
+import { BookOpen, FileText, Check, Clock, Lock, Sprout, ArrowRight } from "lucide-react";
 
 export default function PortalPage() {
   const { user, logout } = useAuth();
@@ -60,6 +61,21 @@ export default function PortalPage() {
   return (
     <div className="min-h-screen">
       <PortalHeader user={user} onLogout={logout} />
+
+      {/* Active grower banner */}
+      {user?.application_status === "active" && (
+        <div className="bg-gradient-to-r from-[var(--bloom-brand)] to-[var(--bloom-accent)] text-white" data-testid="active-grower-banner">
+          <div className="max-w-7xl mx-auto px-6 md:px-12 py-3 flex items-center justify-between gap-3 flex-wrap">
+            <div className="flex items-center gap-3">
+              <Sprout size={18} strokeWidth={1.6} />
+              <span className="font-serif italic">You're an active Heritage Bloom Club grower.</span>
+            </div>
+            <Link to="/grower" className="bloom-btn bg-white text-[var(--bloom-ink)] hover:bg-[#F4ECF7] !text-sm" data-testid="goto-grower-portal">
+              Open Grower Portal <ArrowRight size={14} className="ml-2 inline" />
+            </Link>
+          </div>
+        </div>
+      )}
 
       {/* Hero */}
       <section className="max-w-7xl mx-auto px-6 md:px-12 pt-12 md:pt-20 pb-12 relative" data-testid="portal-hero">

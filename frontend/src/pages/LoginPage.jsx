@@ -23,6 +23,7 @@ export default function LoginPage() {
       if (!dest) {
         if (u?.role === "admin") dest = "/admin";
         else if (u?.role === "subscriber" || (u?.roles || []).includes("subscriber")) dest = "/subscriber";
+        else if (u?.role === "grower" && u?.application_status === "active") dest = "/grower";
         else dest = "/portal";
       }
       navigate(dest, { replace: true });
@@ -32,8 +33,11 @@ export default function LoginPage() {
   };
 
   if (user) {
-    const destPath = user.role === "admin" ? "/admin" : (user.role === "subscriber" || (user.roles || []).includes("subscriber")) ? "/subscriber" : "/portal";
-    const destLabel = user.role === "admin" ? "Console" : (user.role === "subscriber" || (user.roles || []).includes("subscriber")) ? "My Subscription" : "Portal";
+    let destPath = "/portal";
+    let destLabel = "Portal";
+    if (user.role === "admin") { destPath = "/admin"; destLabel = "Console"; }
+    else if (user.role === "subscriber" || (user.roles || []).includes("subscriber")) { destPath = "/subscriber"; destLabel = "My Subscription"; }
+    else if (user.role === "grower" && user.application_status === "active") { destPath = "/grower"; destLabel = "Grower Portal"; }
     return (
       <div className="min-h-screen flex items-center justify-center p-6" data-testid="login-already-signed-in">
         <div className="bloom-card p-10 max-w-md text-center">
