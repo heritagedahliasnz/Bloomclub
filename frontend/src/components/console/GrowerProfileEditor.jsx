@@ -2,9 +2,9 @@
  * Admin Grower Profile Editor.
  * Edits the public-facing grower profile and toggles publish state.
  */
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import api, { formatApiError } from "@/lib/api";
-import { X, Save, Eye, EyeOff, AlertCircle, Check, Plus, Trash2, ImagePlus } from "lucide-react";
+import { X, Save, Eye, EyeOff, AlertCircle, Check, Plus, Trash2, ImagePlus, UploadCloud } from "lucide-react";
 import NZTerritoryMap from "@/components/NZTerritoryMap";
 
 const NZ_REGIONS = [
@@ -22,6 +22,8 @@ export default function GrowerProfileEditor({ growerId, onClose }) {
   const [msg, setMsg] = useState("");
   const [varietyDraft, setVarietyDraft] = useState("");
   const [galleryDraft, setGalleryDraft] = useState("");
+  const [view, setView] = useState("edit"); // "edit" | "preview"
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -86,6 +88,37 @@ export default function GrowerProfileEditor({ growerId, onClose }) {
   };
   const removeGallery = (idx) => setProfile((p) => ({ ...p, gallery_urls: (p.gallery_urls || []).filter((_, i) => i !== idx) }));
 
+  // Read a File → base64 data URL
+  const fileToDataUrl = (file) => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+
+  const uploadPhoto = async (file, kind) => {
+    if (!file || !file.type?.startsWith("image/")) {
+      setErr("Please drop an image file.");
+      return;
+    }
+    setUploading(true); setErr(""); setMsg("");
+    try {
+      const data_url = await fileToDataUrl(file);
+      const { data } = await api.post("/admin/grower-photos/upload", { data_url });
+      if (kind === "hero") {
+        set("hero_photo_url", data.url);
+      } else {
+        setProfile((p) => ({ ...p, gallery_urls: [...(p.gallery_urls || []), data.url] }));
+      }
+      setMsg(`Image uploaded (${Math.round(data.size_bytes / 1024)} KB after compression).`);
+      setTimeout(() => setMsg(""), 2500);
+    } catch (e) {
+      setErr(formatApiError(e.response?.data?.detail) || "Upload failed");
+    } finally {
+      setUploading(false);
+    }
+  };
+
   if (loading) {
     return (
       <Overlay onClose={onClose}>
@@ -109,6 +142,18 @@ export default function GrowerProfileEditor({ growerId, onClose }) {
         <button onClick={onClose} className="bloom-btn bloom-btn-outline !text-xs" data-testid="profile-editor-close">
           <X size={14} className="mr-1.5 inline" /> Close
         </button>
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={() => setView("edit")}
+            className={`bloom-btn !text-xs ${view === "edit" ? "bloom-btn-primary" : "bloom-btn-outline"}`}
+            data-testid="profile-view-edit"
+          >Edit</button>
+          <button
+            onClick={() => setView("preview")}
+            className={`bloom-btn !text-xs ${view === "preview" ? "bloom-btn-primary" : "bloom-btn-outline"}`}
+            data-testid="profile-view-preview"
+          >Preview</button>
+        </div>
         <div className="flex items-center gap-2">
           <button
             onClick={togglePublish}
@@ -124,6 +169,9 @@ export default function GrowerProfileEditor({ growerId, onClose }) {
         </div>
       </div>
 
+      {view === "preview" ? (
+        <PreviewPanel profile={profile} />
+      ) : (
       <div className="p-6 md:p-10 max-w-3xl">
         <div className="bloom-divider mb-4 text-left">✦ Grower Profile Editor ✦</div>
         <h2 className="font-serif text-4xl mb-1">{profile.display_name || profile.farm_name || "Untitled grower"}</h2>
@@ -183,17 +231,34 @@ export default function GrowerProfileEditor({ growerId, onClose }) {
         </Section>
 
         <Section title="Hero photo">
-          <Field label="Hero image URL"><input className="bloom-input" value={profile.hero_photo_url || ""} onChange={(e) => set("hero_photo_url", e.target.value)} placeholder="https://..." /></Field>
+          <DropZone
+            label="Drag a photo here, or click to choose"
+            onFile={(f) => uploadPhoto(f, "hero")}
+            busy={uploading}
+            testid="hero-dropzone"
+          />
+          <div className="mt-3">
+            <Field label="...or paste a URL"><input className="bloom-input" value={profile.hero_photo_url || ""} onChange={(e) => set("hero_photo_url", e.target.value)} placeholder="https://..." /></Field>
+          </div>
           {profile.hero_photo_url && (
-            <div className="mt-3 aspect-[16/9] overflow-hidden bg-[var(--bloom-surface)] border border-[var(--bloom-border)]">
+            <div className="mt-3 aspect-[16/9] overflow-hidden bg-[var(--bloom-surface)] border border-[var(--bloom-border)] relative group" data-testid="hero-preview">
               <img src={profile.hero_photo_url} alt="" className="w-full h-full object-cover" />
+              <button onClick={() => set("hero_photo_url", "")} className="absolute top-2 right-2 p-1.5 bg-[var(--bloom-ink)]/80 text-white opacity-0 group-hover:opacity-100 transition" title="Remove hero photo">
+                <Trash2 size={12} />
+              </button>
             </div>
           )}
         </Section>
 
         <Section title="Gallery">
-          <div className="flex gap-2 mb-3">
-            <input className="bloom-input" placeholder="https://image-url..." value={galleryDraft} onChange={(e) => setGalleryDraft(e.target.value)} onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addGallery())} />
+          <DropZone
+            label="Drag photos here to add to the gallery"
+            onFile={(f) => uploadPhoto(f, "gallery")}
+            busy={uploading}
+            testid="gallery-dropzone"
+          />
+          <div className="flex gap-2 mt-3 mb-3">
+            <input className="bloom-input" placeholder="...or paste a URL" value={galleryDraft} onChange={(e) => setGalleryDraft(e.target.value)} onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addGallery())} />
             <button onClick={addGallery} className="bloom-btn bloom-btn-outline !text-xs"><ImagePlus size={12} className="mr-1 inline" /> Add</button>
           </div>
           {(profile.gallery_urls || []).length > 0 && (
@@ -216,6 +281,7 @@ export default function GrowerProfileEditor({ growerId, onClose }) {
           <Toggle label="Available for subscriber matching" checked={profile.show_in_subscriber_match} onChange={(v) => set("show_in_subscriber_match", v)} />
         </Section>
       </div>
+      )}
     </Overlay>
   );
 }
@@ -259,5 +325,108 @@ function Toggle({ label, checked, onChange }) {
         onChange={(e) => onChange(e.target.checked)}
       />
     </label>
+  );
+}
+
+function DropZone({ label, onFile, busy, testid }) {
+  const inputRef = useRef(null);
+  const [drag, setDrag] = useState(false);
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setDrag(false);
+    const file = e.dataTransfer?.files?.[0];
+    if (file) onFile(file);
+  };
+  const handleChoose = (e) => {
+    const file = e.target.files?.[0];
+    if (file) onFile(file);
+    e.target.value = "";
+  };
+  return (
+    <div
+      onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
+      onDragLeave={() => setDrag(false)}
+      onDrop={handleDrop}
+      onClick={() => inputRef.current?.click()}
+      className={`border-2 border-dashed transition cursor-pointer p-8 text-center ${
+        drag ? "border-[var(--bloom-brand)] bg-[var(--bloom-surface)]" : "border-[var(--bloom-border)] hover:border-[var(--bloom-brand)] bg-white/30"
+      }`}
+      style={{ borderRadius: 6 }}
+      data-testid={testid}
+    >
+      <UploadCloud size={28} strokeWidth={1.4} className={`mx-auto mb-2 ${drag ? "text-[var(--bloom-brand)]" : "text-[var(--bloom-ink-muted)]"}`} />
+      <div className="font-serif italic text-sm text-[var(--bloom-ink-soft)]">
+        {busy ? "Uploading and compressing..." : label}
+      </div>
+      <input ref={inputRef} type="file" accept="image/*" onChange={handleChoose} className="hidden" />
+    </div>
+  );
+}
+
+function PreviewPanel({ profile }) {
+  return (
+    <div className="p-6 md:p-10 max-w-3xl" data-testid="profile-preview-panel">
+      <div className="bloom-divider mb-4 text-left">✦ Public preview ✦</div>
+      <p className="font-serif italic text-sm text-[var(--bloom-ink-soft)] mb-6">
+        This is how your grower profile will appear on the public site once you press Publish.
+      </p>
+
+      <div className="bloom-card overflow-hidden">
+        {profile.hero_photo_url ? (
+          <div className="aspect-[16/9] bg-[var(--bloom-surface)] overflow-hidden">
+            <img src={profile.hero_photo_url} alt="" className="w-full h-full object-cover" />
+          </div>
+        ) : (
+          <div className="aspect-[16/9] bg-[var(--bloom-surface)] flex items-center justify-center font-serif italic text-[var(--bloom-ink-muted)]">
+            (Add a hero photo to fill this space.)
+          </div>
+        )}
+        <div className="p-6 md:p-8">
+          <div className="text-[10px] tracking-[0.25em] uppercase text-[var(--bloom-ink-muted)] mb-2">
+            Founding Grower
+          </div>
+          <h2 className="font-serif text-4xl">{profile.farm_name || "Unnamed farm"}</h2>
+          <div className="font-serif italic text-[var(--bloom-ink-soft)] mt-1">
+            {profile.display_name || "Anonymous"}{profile.town_city ? `, ${profile.town_city}` : ""}{profile.region ? `, ${profile.region}` : ""}
+          </div>
+          {profile.tagline && (
+            <p className="mt-4 font-serif italic text-lg text-[var(--bloom-ink-soft)]">"{profile.tagline}"</p>
+          )}
+          {profile.story && (
+            <p className="mt-6 font-serif leading-relaxed text-[var(--bloom-ink-soft)]">{profile.story}</p>
+          )}
+          {(profile.varieties || []).length > 0 && (
+            <div className="mt-6">
+              <div className="text-[10px] tracking-[0.22em] uppercase text-[var(--bloom-ink-muted)] mb-2">Varieties grown</div>
+              <div className="flex flex-wrap gap-2">
+                {(profile.varieties || []).map((v, i) => (
+                  <span key={`${v}-${i}`} className="px-3 py-1 bg-[var(--bloom-surface)] text-xs font-serif italic" style={{ borderRadius: 999 }}>{v}</span>
+                ))}
+              </div>
+            </div>
+          )}
+          {(profile.gallery_urls || []).length > 0 && (
+            <div className="mt-6 grid grid-cols-2 md:grid-cols-3 gap-3">
+              {profile.gallery_urls.map((u, i) => (
+                <div key={`${u}-${i}`} className="aspect-square overflow-hidden bg-[var(--bloom-surface)]">
+                  <img src={u} alt="" className="w-full h-full object-cover" />
+                </div>
+              ))}
+            </div>
+          )}
+          {(profile.instagram_handle || profile.website_url) && (
+            <div className="mt-6 pt-6 border-t border-[var(--bloom-border)] flex flex-wrap gap-4 text-sm font-serif">
+              {profile.instagram_handle && <span>{profile.instagram_handle}</span>}
+              {profile.website_url && <a href={profile.website_url} target="_blank" rel="noreferrer" className="underline text-[var(--bloom-brand)]">{profile.website_url}</a>}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-6 bloom-card p-5">
+        <div className="text-[10px] tracking-[0.25em] uppercase text-[var(--bloom-ink-muted)] mb-2">Region on the map</div>
+        <NZTerritoryMap pins={profile.region ? [{ region: profile.region, count: 1 }] : []} activeRegion={profile.region} size="compact" showLegend={false} />
+      </div>
+    </div>
   );
 }

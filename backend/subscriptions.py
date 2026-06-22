@@ -1160,6 +1160,60 @@ def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, ha
         return {"growers": safe, "count": len(safe)}
 
     # ---- Admin: Test mode impersonation ----
+    @api.post("/admin/grower-photos/upload")
+    async def admin_grower_photo_upload(body: dict, admin: dict = Depends(require_admin)):
+        """Compress a grower photo data-URL to WebP and return an optimised data-URL.
+
+        Body: {data_url: 'data:image/...;base64,...'}
+        Returns: {url, size_bytes, width, height}
+        """
+        from PIL import Image
+        import base64, io
+        data_url = body.get("data_url") or ""
+        if not data_url.startswith("data:image/"):
+            raise HTTPException(status_code=400, detail="data_url must be a base64 image")
+        try:
+            header, b64 = data_url.split(",", 1)
+            raw = base64.b64decode(b64)
+        except Exception:
+            raise HTTPException(status_code=400, detail="Could not decode data_url")
+        if len(raw) > 12 * 1024 * 1024:
+            raise HTTPException(status_code=413, detail="Image too large (12 MB max)")
+        try:
+            im = Image.open(io.BytesIO(raw)).convert("RGB")
+        except Exception:
+            raise HTTPException(status_code=400, detail="Not a valid image")
+        # Resize to max 1920 on long edge for photos
+        w, h = im.size
+        side = max(w, h)
+        if side > 1920:
+            nw = round(w * 1920 / side)
+            nh = round(h * 1920 / side)
+            im = im.resize((nw, nh), Image.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, format="WEBP", quality=82, method=6)
+        new_raw = buf.getvalue()
+        return {
+            "url": f"data:image/webp;base64,{base64.b64encode(new_raw).decode()}",
+            "size_bytes": len(new_raw),
+            "width": im.size[0],
+            "height": im.size[1],
+        }
+
+    # ---- Public: single grower profile (for the editor preview panel) ----
+    @api.get("/public/growers/{slug}")
+    async def public_grower_profile(slug: str):
+        """Fetch a single grower profile by id or slug. Only returns published ones."""
+        prof = await db.grower_profiles.find_one({"$or": [{"id": slug}, {"grower_id": slug}], "show_on_public_site": True}, {"_id": 0})
+        if not prof:
+            raise HTTPException(status_code=404, detail="Grower not found or not published")
+        public_fields = {
+            "id", "grower_id", "display_name", "farm_name", "tagline", "story", "region",
+            "town_city", "varieties", "hero_photo_url", "gallery_urls",
+            "instagram_handle", "website_url", "published_at",
+        }
+        return {k: v for k, v in prof.items() if k in public_fields}
+
     @api.post("/admin/test-mode/impersonate")
     async def admin_impersonate(body: dict, response: Response, admin: dict = Depends(require_admin)):
         """Generate a one-time token URL the admin can open to enter a test portal as a fixture user.
