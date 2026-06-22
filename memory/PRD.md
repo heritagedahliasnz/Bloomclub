@@ -88,7 +88,17 @@ HomePage, How It Works, Subscribe, Meet the Growers, Territory Map, Become a Gro
 - Wired into `/subscribe` wizard (Size + Payment steps), CheckoutReturn welcome, SubscriberPage sidebar + dashboard hero + sticker grid + deliveries table + welcome toast
 - StatusIcon component falls back to Lucide icons cleanly if registry hasn't loaded yet
 
-## Phase H Admin Build-out (22 Jun 2026) ✅ NEW
+## Phase H+ Photo Upload + Preview view (23 Jun 2026) ✅ NEW
+- **Drag-and-drop photo upload** in the Grower Profile Editor for Hero + Gallery
+  - Server-side PIL pipeline: max 1920px long edge + WebP quality 82 + 12 MB upload cap
+  - Returns optimised data URL, slots directly into `hero_photo_url` / `gallery_urls[]`
+  - Original URL paste still works as a fallback
+- **Preview-as-published view** toggle inside the editor (Edit / Preview tabs in the header)
+  - Renders the full public grower card: hero photo, farm name, tagline (in quotes), story, variety pills, gallery grid, instagram/website, plus a compact NZ map with their region highlighted
+- New backend `POST /api/admin/grower-photos/upload` and `GET /api/public/growers/{slug}` endpoints (slug matches profile.id OR grower_id, returns 404 for unpublished)
+- 17/17 new backend tests pass (test_phase_h_iter9.py), iteration_9.json full report
+
+## Phase H Admin Build-out (22 Jun 2026) ✅
 ### Admin Grower Profile Editor
 - Side-drawer profile editor for any active grower with full edit-in-place fields:
   display name, farm name, tagline, story, region (16 NZ regions dropdown), town/city,

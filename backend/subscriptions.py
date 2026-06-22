@@ -20,6 +20,9 @@ from emergentintegrations.payments.stripe.checkout import (
     StripeCheckout,
     CheckoutSessionRequest,
 )
+# Stdlib imports used inside the photo-upload route (kept module-level for cold-start speed)
+import io
+from PIL import Image
 
 logger = logging.getLogger("bloom-subscriptions")
 
@@ -1167,8 +1170,7 @@ def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, ha
         Body: {data_url: 'data:image/...;base64,...'}
         Returns: {url, size_bytes, width, height}
         """
-        from PIL import Image
-        import base64, io
+        import base64
         data_url = body.get("data_url") or ""
         if not data_url.startswith("data:image/"):
             raise HTTPException(status_code=400, detail="data_url must be a base64 image")
