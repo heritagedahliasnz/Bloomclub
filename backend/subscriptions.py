@@ -1144,10 +1144,20 @@ def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, ha
 
     @api.get("/public/growers/published")
     async def public_published_growers():
-        """Return grower profiles flagged as published, for /growers and the territory map."""
+        """Return grower profiles flagged as published, for /growers and the territory map.
+
+        Projects only public-safe fields - internal flags and admin-only metadata
+        are stripped before exposing.
+        """
         cur = db.grower_profiles.find({"show_on_public_site": True}, {"_id": 0})
         items = await cur.to_list(length=500)
-        return {"growers": items, "count": len(items)}
+        public_fields = {
+            "id", "grower_id", "display_name", "farm_name", "tagline", "story", "region",
+            "town_city", "varieties", "hero_photo_url", "gallery_urls",
+            "instagram_handle", "website_url", "published_at",
+        }
+        safe = [{k: v for k, v in g.items() if k in public_fields} for g in items]
+        return {"growers": safe, "count": len(safe)}
 
     # ---- Admin: Test mode impersonation ----
     @api.post("/admin/test-mode/impersonate")

@@ -88,8 +88,34 @@ HomePage, How It Works, Subscribe, Meet the Growers, Territory Map, Become a Gro
 - Wired into `/subscribe` wizard (Size + Payment steps), CheckoutReturn welcome, SubscriberPage sidebar + dashboard hero + sticker grid + deliveries table + welcome toast
 - StatusIcon component falls back to Lucide icons cleanly if registry hasn't loaded yet
 
-## Phase D Grower Portal + Tenure System (21 Jun 2026) ✅ NEW
-### Grower Portal `/grower`
+## Phase H Admin Build-out (22 Jun 2026) ✅ NEW
+### Admin Grower Profile Editor
+- Side-drawer profile editor for any active grower with full edit-in-place fields:
+  display name, farm name, tagline, story, region (16 NZ regions dropdown), town/city,
+  varieties (tag input), hero photo URL, gallery URLs, instagram, website, 3 visibility toggles
+- "Build profile" button on the active grower drawer; first GET seeds from application data
+- Publish / Unpublish toggles `show_on_public_site` + `show_in_territory_map` + sets `published_at`
+- Public `/api/public/growers/published` returns ONLY published growers, with public-safe fields only
+- New `db.grower_profiles` collection (separate from applications, supports drafts)
+
+### NZ Territory Map (4 surfaces)
+- Reusable `<NZTerritoryMap>` component using the uploaded stained-glass map asset at `/maps/nz-territory.webp` (1064KB -> 112KB)
+- 16 NZ region centroids with clickable pins; pin colour reflects grower count
+- Wired into: public `/territories`, admin `/admin` overview, `/grower` dashboard (own region), `/subscriber` grower panel (assigned region)
+
+### Admin Test Mode
+- New `/admin` Test Mode tab with 3 cards: Test Application, Test Grower Portal, Test Subscriber Portal
+- POST `/api/admin/test-mode/impersonate` returns a Bearer token + redirect URL for a persistent fixture user
+- Each click opens a NEW TAB at `/test-login?token=...&redirect=...` so the admin's own session is preserved
+- localStorage `impersonation_token` flows via axios interceptor in api.js (Bearer auth coexists with cookie auth)
+- Fixture users: testsub@example.com, testgrower@heritagebloomclub.test, testapplicant@heritagebloomclub.test
+
+### 11 grower portal stickers imported into Media Library
+- Stem Forecast, Allocation, My Subscribers, Grower Network, Harvest Reports, Availability,
+  Growers Guide, Messages, Farm Profile, Growth Tracker, Delivery Schedule
+- All 11 now light up the /grower portal sidebar automatically (no code change required)
+
+## Phase D Grower Portal + Tenure System (21 Jun 2026) ✅
 - New auth-gated route, only active growers (application.status='active') land here
 - 14-section sidebar (Lucide fallbacks, ready for grower-specific stickers when uploaded):
   Dashboard, My Subscribers, Stem Forecast, Allocation, Harvest Reports, Availability,
