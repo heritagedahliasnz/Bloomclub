@@ -5,6 +5,7 @@ import { useAuth } from "@/context/AuthContext";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import { StatusIcon } from "@/components/StatusIcon";
+import NZTerritoryMap from "@/components/NZTerritoryMap";
 import {
   LayoutDashboard, Users, Flower2, Boxes, BarChart3, Calendar,
   BookOpen, MessageSquare, Sprout, TrendingUp, Truck, Wallet,
@@ -215,6 +216,17 @@ function DashboardPanel({ dashboard, setActive }) {
         <KPI label="Subscribers matched" value={m.assigned_subscribers} sub={m.assigned_subscribers === 0 ? "Allocation opens before season" : "Active and paused"} />
         <KPI label="Upcoming deliveries" value={m.upcoming_deliveries} sub="None yet, season starts Jan 2027" />
         <KPI label="Current season" value={m.season_name} sub="Bloom Box Season" />
+      </div>
+
+      {/* Map */}
+      <div className="bloom-card p-6 mb-8" data-testid="grower-map-card">
+        <div className="text-[10px] tracking-[0.25em] uppercase text-[var(--bloom-ink-muted)] mb-3">Your territory</div>
+        <NZTerritoryMap
+          pins={app.region ? [{ region: app.region, count: 1 }] : []}
+          activeRegion={app.region}
+          size="default"
+          showLegend={true}
+        />
       </div>
 
       {/* Sticker grid */}

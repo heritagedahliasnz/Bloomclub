@@ -1652,7 +1652,7 @@ async def root():
 
 
 # Attach Phase B Subscription Engine routes BEFORE including the router
-attach_subscriptions(api, db, require_admin, get_current_user, hash_password)
+attach_subscriptions(api, db, require_admin, get_current_user, hash_password, create_access_token)
 
 app.include_router(api)
 # Note: must be before app.include_router

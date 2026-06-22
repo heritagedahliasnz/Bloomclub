@@ -8,6 +8,20 @@ const api = axios.create({
   withCredentials: true,
 });
 
+// Optional Bearer token (used by Admin "Test Mode" impersonation in new tabs)
+api.interceptors.request.use((config) => {
+  try {
+    const tok = typeof window !== "undefined" && window.localStorage.getItem("impersonation_token");
+    if (tok) {
+      config.headers = config.headers || {};
+      config.headers.Authorization = `Bearer ${tok}`;
+    }
+  } catch (err) {
+    // localStorage may be unavailable; ignore
+  }
+  return config;
+});
+
 export default api;
 
 export function formatApiError(detail, fallback = "Something went wrong. Please try again.") {

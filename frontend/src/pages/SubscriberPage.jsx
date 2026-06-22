@@ -5,6 +5,7 @@ import { useAuth } from "@/context/AuthContext";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import { StatusIcon } from "@/components/StatusIcon";
+import NZTerritoryMap from "@/components/NZTerritoryMap";
 import {
   Flower2, Truck, User, Receipt, Settings, LogOut, ChevronRight,
   Pause, Play, X, AlertCircle, Check, Loader2, CreditCard, Sprout,
@@ -436,6 +437,7 @@ function computeScheduledDeliveries(sub) {
 /* ---------------- Grower panel ---------------- */
 function GrowerPanel({ dashboard }) {
   const grower = dashboard.grower;
+  const userRegion = grower?.region || dashboard.active_subscription?.delivery?.city || null;
   if (!grower) {
     return (
       <div data-testid="subscriber-grower-panel">
@@ -443,7 +445,8 @@ function GrowerPanel({ dashboard }) {
         <p className="font-serif italic text-[var(--bloom-ink-soft)] mb-8">
           You'll be matched with a Founding Grower closer to season start.
         </p>
-        <div className="bloom-card p-10 text-center">
+        <NZMapCard userRegion={userRegion} />
+        <div className="bloom-card p-10 text-center mt-6">
           <Sprout className="mx-auto text-[var(--bloom-accent)] mb-4" strokeWidth={1.2} size={42} />
           <h3 className="font-serif text-2xl mb-2">Matching soon</h3>
           <p className="font-serif italic text-[var(--bloom-ink-soft)] max-w-md mx-auto">
@@ -709,5 +712,19 @@ function SubStatusPill({ status }) {
     <span className={`inline-flex px-3 py-1.5 text-[10px] tracking-[0.22em] uppercase ${colour}`} style={{ borderRadius: 999 }}>
       {status}
     </span>
+  );
+}
+
+function NZMapCard({ userRegion }) {
+  return (
+    <div className="bloom-card p-6 md:p-8" data-testid="subscriber-map-card">
+      <div className="text-[10px] tracking-[0.25em] uppercase text-[var(--bloom-ink-muted)] mb-2">Our growing network</div>
+      <NZTerritoryMap
+        pins={userRegion ? [{ region: userRegion, count: 1 }] : []}
+        activeRegion={userRegion}
+        size="default"
+        showLegend={false}
+      />
+    </div>
   );
 }

@@ -3,13 +3,16 @@ import { Link } from "react-router-dom";
 import api from "@/lib/api";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
+import NZTerritoryMap from "@/components/NZTerritoryMap";
 import { MapPin } from "lucide-react";
 
 export default function TerritoriesPage() {
   const [data, setData] = useState({ regions: [], total_growers: 0, total_waitlist: 0 });
+  const [activeRegion, setActiveRegion] = useState(null);
   useEffect(() => {
     api.get("/public/territories").then(({ data }) => setData(data));
   }, []);
+  const pins = data.regions.map((r) => ({ region: r.region, count: r.growers }));
   return (
     <div className="club-theme min-h-screen" data-testid="territories-page">
       <PublicHeader />
@@ -25,6 +28,22 @@ export default function TerritoriesPage() {
           <Stat n={data.total_waitlist} l="on the waitlist" />
         </div>
       </section>
+
+      {/* NZ Map */}
+      <section className="max-w-5xl mx-auto px-6 md:px-12 pb-14">
+        <NZTerritoryMap
+          pins={pins}
+          activeRegion={activeRegion}
+          onRegionClick={setActiveRegion}
+          size="large"
+        />
+        {activeRegion && (
+          <div className="text-center mt-4 font-serif italic text-[var(--bloom-ink-soft)]">
+            Showing {activeRegion}. <button onClick={() => setActiveRegion(null)} className="underline">Clear filter</button>
+          </div>
+        )}
+      </section>
+
       <section className="max-w-7xl mx-auto px-6 md:px-12 pb-24">
         {data.regions.length === 0 ? (
           <div className="bloom-card p-14 text-center font-serif italic text-[var(--bloom-ink-soft)]">
@@ -32,19 +51,21 @@ export default function TerritoriesPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="territory-grid">
-            {data.regions.map((r) => (
-              <div key={r.region} className="bloom-card p-6" data-testid={`region-${r.region}`}>
-                <div className="flex items-center gap-2 text-[10px] tracking-[0.25em] uppercase text-[var(--bloom-ink-muted)] mb-3">
-                  <MapPin size={11} /> Region
+            {data.regions
+              .filter((r) => !activeRegion || r.region === activeRegion)
+              .map((r) => (
+                <div key={r.region} className="bloom-card p-6" data-testid={`region-${r.region}`}>
+                  <div className="flex items-center gap-2 text-[10px] tracking-[0.25em] uppercase text-[var(--bloom-ink-muted)] mb-3">
+                    <MapPin size={11} /> Region
+                  </div>
+                  <h3 className="font-serif text-3xl mb-4">{r.region}</h3>
+                  <div className="grid grid-cols-3 gap-3 text-sm">
+                    <Cell label="Growers" value={r.growers} accent={r.growers > 0} />
+                    <Cell label="Active" value={r.active} accent={r.active > 0} />
+                    <Cell label="Waitlist" value={r.waitlist} />
+                  </div>
                 </div>
-                <h3 className="font-serif text-3xl mb-4">{r.region}</h3>
-                <div className="grid grid-cols-3 gap-3 text-sm">
-                  <Cell label="Growers" value={r.growers} accent={r.growers > 0} />
-                  <Cell label="Active" value={r.active} accent={r.active > 0} />
-                  <Cell label="Waitlist" value={r.waitlist} />
-                </div>
-              </div>
-            ))}
+              ))}
           </div>
         )}
         <div className="mt-14 text-center">

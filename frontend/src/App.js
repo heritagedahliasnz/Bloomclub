@@ -19,6 +19,7 @@ import SubscribePage from "@/pages/SubscribePage";
 import CheckoutReturnPage from "@/pages/CheckoutReturnPage";
 import SubscriberPage from "@/pages/SubscriberPage";
 import GrowerPortalPage from "@/pages/GrowerPortalPage";
+import TestLoginPage from "@/pages/TestLoginPage";
 
 function isSubscriber(user) {
   if (!user) return false;
@@ -93,6 +94,9 @@ function App() {
 
             {/* Grower portal (Phase D) */}
             <Route path="/grower" element={<Protected><GrowerPortalPage /></Protected>} />
+
+            {/* Test-login bridge (used by admin Test Mode to open impersonated sessions in a new tab) */}
+            <Route path="/test-login" element={<TestLoginPage />} />
 
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

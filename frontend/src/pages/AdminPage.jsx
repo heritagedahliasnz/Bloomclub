@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { useNavigate } from "react-router-dom";
-import { LayoutDashboard, Users, FileText, Mail, Map, Image, Settings, LogOut, ChevronRight, BadgeDollarSign } from "lucide-react";
+import { LayoutDashboard, Users, FileText, Mail, Map, Image, Settings, LogOut, ChevronRight, BadgeDollarSign, TestTube } from "lucide-react";
 import ConsoleOverview from "@/components/console/ConsoleOverview";
 import ConsoleGrowers from "@/components/console/ConsoleGrowers";
 import AdminApplications from "@/components/AdminApplications";
@@ -10,6 +10,7 @@ import ConsoleSubscriptions from "@/components/console/ConsoleSubscriptions";
 import ConsoleTerritory from "@/components/console/ConsoleTerritory";
 import ConsoleMedia from "@/components/console/ConsoleMedia";
 import ConsoleEmailOutbox from "@/components/console/ConsoleEmailOutbox";
+import ConsoleTesting from "@/components/console/ConsoleTesting";
 import { BRAND_ASSETS } from "@/lib/brandAssets";
 
 const SECTIONS = [
@@ -21,6 +22,7 @@ const SECTIONS = [
   { id: "territory", label: "Territory", icon: Map, component: ConsoleTerritory },
   { id: "media", label: "Media Library", icon: Image, component: ConsoleMedia },
   { id: "emails", label: "Email Outbox", icon: Mail, component: ConsoleEmailOutbox },
+  { id: "testing", label: "Test Mode", icon: TestTube, component: ConsoleTesting },
 ];
 
 export default function AdminPage() {

@@ -13,7 +13,7 @@ import secrets
 from datetime import datetime, timezone
 from typing import Optional, Literal, List
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, EmailStr, Field
 
 from emergentintegrations.payments.stripe.checkout import (
@@ -298,7 +298,7 @@ def _public_grower_card_for_subscriber(app_doc: dict, user_doc: Optional[dict]) 
     }
 
 
-def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, hash_password):
+def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, hash_password, create_access_token=None):
     """Mount subscription routes onto the main api router."""
 
     stripe_key = os.environ.get("STRIPE_API_KEY", "")
@@ -1070,6 +1070,146 @@ def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, ha
         async for doc in db.email_outbox.aggregate([{"$group": {"_id": "$status", "n": {"$sum": 1}}}]):
             counts[doc["_id"]] = doc["n"]
         return {"emails": items, "counts": counts}
+
+    # ---- Admin: Grower Profile Editor (Phase H) ----
+    @api.get("/admin/growers/{grower_id}/profile")
+    async def admin_get_grower_profile(grower_id: str, admin: dict = Depends(require_admin)):
+        """Return the editable profile for a grower (creates an empty one if missing)."""
+        app_doc = await db.applications.find_one({"id": grower_id}, {"_id": 0})
+        if not app_doc:
+            raise HTTPException(status_code=404, detail="Grower application not found")
+        user_doc = await db.users.find_one({"id": app_doc["user_id"]}, {"_id": 0, "password_hash": 0, "setup_token": 0})
+        profile = await db.grower_profiles.find_one({"grower_id": grower_id}, {"_id": 0})
+        if not profile:
+            data = app_doc.get("data") or {}
+            profile = {
+                "id": str(uuid.uuid4()),
+                "grower_id": grower_id,
+                "user_id": app_doc["user_id"],
+                "display_name": (user_doc or {}).get("name", "") or "",
+                "farm_name": data.get("farm_name", ""),
+                "tagline": "",
+                "story": data.get("vision_statement", ""),
+                "region": data.get("region", ""),
+                "town_city": data.get("town_city", ""),
+                "varieties": [],
+                "hero_photo_url": "",
+                "gallery_urls": [],
+                "instagram_handle": "",
+                "website_url": "",
+                "show_on_public_site": False,
+                "show_in_territory_map": False,
+                "show_in_subscriber_match": True,
+                "published_at": None,
+                "created_at": _utcnow_iso(),
+                "updated_at": _utcnow_iso(),
+            }
+            await db.grower_profiles.insert_one(dict(profile))
+        return {"profile": profile, "application": {k: v for k, v in app_doc.items() if k != "_id"}, "user": user_doc}
+
+    @api.patch("/admin/growers/{grower_id}/profile")
+    async def admin_update_grower_profile(grower_id: str, body: dict, admin: dict = Depends(require_admin)):
+        allowed = {
+            "display_name", "farm_name", "tagline", "story", "region", "town_city",
+            "varieties", "hero_photo_url", "gallery_urls", "instagram_handle", "website_url",
+            "show_on_public_site", "show_in_territory_map", "show_in_subscriber_match",
+        }
+        update = {k: v for k, v in body.items() if k in allowed}
+        update["updated_at"] = _utcnow_iso()
+        existing = await db.grower_profiles.find_one({"grower_id": grower_id})
+        if not existing:
+            raise HTTPException(status_code=404, detail="Profile not found. GET first to initialise.")
+        await db.grower_profiles.update_one({"grower_id": grower_id}, {"$set": update})
+        profile = await db.grower_profiles.find_one({"grower_id": grower_id}, {"_id": 0})
+        return {"profile": profile}
+
+    @api.post("/admin/growers/{grower_id}/publish")
+    async def admin_publish_grower(grower_id: str, admin: dict = Depends(require_admin)):
+        existing = await db.grower_profiles.find_one({"grower_id": grower_id})
+        if not existing:
+            raise HTTPException(status_code=404, detail="Profile not found. Open the editor first.")
+        await db.grower_profiles.update_one(
+            {"grower_id": grower_id},
+            {"$set": {"show_on_public_site": True, "show_in_territory_map": True, "published_at": _utcnow_iso()}},
+        )
+        return {"ok": True, "published": True}
+
+    @api.post("/admin/growers/{grower_id}/unpublish")
+    async def admin_unpublish_grower(grower_id: str, admin: dict = Depends(require_admin)):
+        await db.grower_profiles.update_one(
+            {"grower_id": grower_id},
+            {"$set": {"show_on_public_site": False, "show_in_territory_map": False, "published_at": None}},
+        )
+        return {"ok": True, "published": False}
+
+    @api.get("/public/growers/published")
+    async def public_published_growers():
+        """Return grower profiles flagged as published, for /growers and the territory map."""
+        cur = db.grower_profiles.find({"show_on_public_site": True}, {"_id": 0})
+        items = await cur.to_list(length=500)
+        return {"growers": items, "count": len(items)}
+
+    # ---- Admin: Test mode impersonation ----
+    @api.post("/admin/test-mode/impersonate")
+    async def admin_impersonate(body: dict, response: Response, admin: dict = Depends(require_admin)):
+        """Generate a one-time token URL the admin can open to enter a test portal as a fixture user.
+
+        Body: {role: "subscriber" | "grower" | "applicant"}
+        """
+        role = body.get("role")
+        if role not in ("subscriber", "grower", "applicant"):
+            raise HTTPException(status_code=400, detail="role must be subscriber, grower, or applicant")
+
+        fixtures = {
+            "subscriber": {
+                "email": "testsub@example.com",
+                "name": "Test Subscriber",
+                "role": "subscriber",
+                "redirect": "/subscriber",
+            },
+            "grower": {
+                "email": "testgrower@heritagebloomclub.test",
+                "name": "Test Grower",
+                "role": "grower",
+                "redirect": "/grower",
+            },
+            "applicant": {
+                "email": "testapplicant@heritagebloomclub.test",
+                "name": "Test Applicant",
+                "role": "grower",
+                "redirect": "/application",
+            },
+        }
+        fx = fixtures[role]
+        user = await db.users.find_one({"email": fx["email"]})
+        if not user:
+            # Create the fixture user with a known seed password (admin can read it from the response)
+            seed_pw = secrets.token_urlsafe(20)
+            user = {
+                "id": str(uuid.uuid4()),
+                "name": fx["name"],
+                "email": fx["email"],
+                "password_hash": hash_password(seed_pw),
+                "role": fx["role"],
+                "roles": [fx["role"]],
+                "test_fixture": True,
+                "created_at": _utcnow_iso(),
+            }
+            await db.users.insert_one(dict(user))
+
+        # Issue an impersonation token (15 min)
+        access = create_access_token(user["id"], user["email"], user.get("role", "grower"))
+        return {
+            "ok": True,
+            "role": role,
+            "email": fx["email"],
+            "redirect": fx["redirect"],
+            "access_token": access,
+        }
+
+
+# create_access_token + hash_password come from server.py, passed via attach_subscriptions
+# Add 'create_access_token' to the closure signature
 
 
 async def seed_default_season_and_plans(db):

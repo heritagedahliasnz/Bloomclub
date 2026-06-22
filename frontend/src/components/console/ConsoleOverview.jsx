@@ -1,12 +1,15 @@
 import React, { useEffect, useState } from "react";
 import api from "@/lib/api";
 import { Users, Sprout, Mail, Sparkles, Clock, FileText, ArrowRight } from "lucide-react";
+import NZTerritoryMap from "@/components/NZTerritoryMap";
 
 export default function ConsoleOverview() {
   const [data, setData] = useState(null);
+  const [territories, setTerritories] = useState({ regions: [] });
 
   useEffect(() => {
     api.get("/admin/overview").then(({ data }) => setData(data));
+    api.get("/public/territories").then(({ data }) => setTerritories(data));
   }, []);
 
   if (!data) return <div className="font-serif italic text-[var(--bloom-ink-muted)]">Loading the orchard…</div>;
@@ -20,6 +23,19 @@ export default function ConsoleOverview() {
         <Kpi label="Approved" value={data.growers.approved} icon={Sprout} hint="awaiting signing" />
         <Kpi label="In Pipeline" value={data.growers.in_pipeline} icon={FileText} hint="submitted / review" />
         <Kpi label="Subscribers Waitlist" value={data.subscribers.waitlist_total} icon={Mail} hint={`${data.subscribers.invited} invited`} />
+      </div>
+
+      {/* Network map */}
+      <div className="bloom-card p-6 mb-8" data-testid="admin-overview-map">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="font-serif text-2xl">Network heatmap</h3>
+          <span className="font-serif italic text-xs text-[var(--bloom-ink-muted)]">{territories.total_growers || 0} growers across {territories.regions?.length || 0} regions</span>
+        </div>
+        <NZTerritoryMap
+          pins={(territories.regions || []).map((r) => ({ region: r.region, count: r.growers }))}
+          size="default"
+          showLegend
+        />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">

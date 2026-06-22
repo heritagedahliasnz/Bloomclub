@@ -1,0 +1,37 @@
+{
+  "summary": "Phase H Admin build-out testing complete. Backend 12/12 pytest pass (test_phase_h.py): grower profile editor (GET seeds from application, idempotent), PATCH (allowed fields apply, disallowed silently ignored), publish/unpublish toggles both flags + published_at, /public/growers/published gates on show_on_public_site, test-mode impersonate creates fixture users on first call & reuses them on subsequent calls (no duplicates), tokens authenticate /api/auth/me, unknown role returns 400, unauth returns 401/403. Frontend Playwright sweep verified: /territories renders NZTerritoryMap with 16 region pins (map-pin-northland..) — clickable & filtering works. Admin Console has Test Mode tab (console-tab-testing) with 3 cards (test-card-{applicant|grower|subscriber}) and 3 buttons. Admin Overview has NZ heatmap (admin-overview-map). Admin > Growers with stage filter=active reveals 'Build profile' (open-grower-profile-editor) on the active TEST Sign Farm grower; clicking opens the GrowerProfileEditor (grower-profile-editor) with all expected fields including a populated region dropdown (Hawke's Bay) and NZ map widget; profile-save persists & shows 'Profile saved.' confirmation; profile-toggle-publish label shows 'PUBLISH TO SITE' before publish. TestLoginPage at /test-login?token=...&redirect=... works end-to-end: clicking test-btn-subscriber opens new tab, bridge saves token to localStorage 'impersonation_token' and navigates to /subscriber. Em-dash sweep CLEAN in all 5 specified files (subscriptions.py, GrowerProfileEditor.jsx, ConsoleTesting.jsx, NZTerritoryMap.jsx, TestLoginPage.jsx) - 0 em-dashes and 0 en-dashes each.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_phase_h.py",
+    "/app/test_reports/pytest/phase_h_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "subscriptions.py is now ~1255 lines (Phase H added profile editor + impersonate endpoints). Still well past 700-line guideline — carry over the recommendation to split into modules (public_routes, admin_routes, subscriber_routes, grower_routes, models, helpers).",
+    "GrowerProfileEditor depends on application.status==='active' for the 'Build profile' button (ConsoleGrowers.jsx:285). Reviewing UX, this is hidden for all non-active growers — if business intent is to allow drafting BEFORE activation, surface the button earlier (e.g. as 'Prepare profile (draft)') or gate by stage>=3. Currently fine as spec wanted.",
+    "admin_update_grower_profile silently ignores disallowed keys with no echo. Consider returning the list of ignored keys for client-side observability (avoids confusion when a future schema field is forgotten in the allowlist).",
+    "admin_impersonate issues a 15-min token in code comment but the actual JWT TTL is controlled by create_access_token in server.py — confirm the closure passes a short-lived token, otherwise the comment is misleading.",
+    "/public/growers/published returns the full grower_profiles document including internal fields like updated_at, show_in_subscriber_match. Consider projecting only public-safe fields (display_name, farm_name, tagline, story, region, town_city, hero_photo_url, gallery_urls, instagram_handle, website_url, published_at) before exposing."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_phase_h.py (new)"
+  ],
+  "success_rate": {
+    "backend": "100% (12/12)",
+    "frontend": "100% (all Phase H selectors and flows verified)"
+  },
+  "test_credentials": "Admin heritagebloomclub@gmail.com / BloomAdmin2026! verified. Fixture users auto-created by impersonate endpoint: testsub@example.com, testgrower@heritagebloomclub.test, testapplicant@heritagebloomclub.test (no password — only reachable via impersonation token).",
+  "seed_data_creation": "Test PATCHed the TEST Sign Farm grower profile (display_name='TEST Display', tagline='TEST tagline', varieties=['Cafe au Lait','Labyrinth'], instagram_handle='@testfarm', website='https://example.com'). Profile was published then unpublished as part of test flow — final state: unpublished. test_phase_h.py leaves the active grower in unpublished state with TEST_* string fields populated on the editable profile. Main agent may want to reset display_name/tagline if presenting a clean demo.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Phase H is fully green at both API and UI layer. /app/backend/tests/test_phase_h.py is the authoritative regression test for grower profile editor, publish flow, public list, and admin impersonation. The active grower used for tests is application id 2872984a-188d-4dc8-afe7-10cd048c0bdc (TEST Sign Farm, Hawke's Bay). Em-dash sweep is clean on all 5 specified files.",
+  "rca_of_the_issue": "No bugs. Initial 3 test failures in TestImpersonation.test_impersonate_role were a test-side assertion bug (assumed /api/auth/me returned the user object flat, but it actually returns {user: {...}}). Fixed in test by reading the nested .user field. All 12 tests then passed."
+}

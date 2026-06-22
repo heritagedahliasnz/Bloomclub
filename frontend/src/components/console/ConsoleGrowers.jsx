@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import api from "@/lib/api";
-import { Search, ChevronLeft, Sparkles, Sprout, FileText, BookOpen, UserCheck, X, Mail, UserPlus, Key, Copy, Unlock, Trash2 } from "lucide-react";
+import { Search, ChevronLeft, Sparkles, Sprout, FileText, BookOpen, UserCheck, X, Mail, UserPlus, Key, Copy, Unlock, Trash2, Eye } from "lucide-react";
 import InviteGrowerModal from "@/components/console/InviteGrowerModal";
+import GrowerProfileEditor from "@/components/console/GrowerProfileEditor";
 import { StatusIcon } from "@/components/StatusIcon";
 
 const STAGE_META = {
@@ -162,6 +163,7 @@ function GrowerDrawer({ data, onClose, onDeleted }) {
   const [unlockBusy, setUnlockBusy] = useState(false);
   const [unlockedNote, setUnlockedNote] = useState(false);
   const [deleteBusy, setDeleteBusy] = useState(false);
+  const [showProfileEditor, setShowProfileEditor] = useState(false);
 
   if (data.loading) {
     return (
@@ -280,6 +282,16 @@ function GrowerDrawer({ data, onClose, onDeleted }) {
           {/* Quick links */}
           <div className="mt-8 flex gap-3 flex-wrap border-t border-[var(--bloom-border)] pt-6">
             <a href={`mailto:${user.email}`} className="bloom-btn bloom-btn-outline text-xs"><Mail size={12} /> Send email</a>
+            {application?.status === "active" && (
+              <button
+                onClick={() => setShowProfileEditor(true)}
+                className="bloom-btn bloom-btn-primary text-xs"
+                data-testid="open-grower-profile-editor"
+                title="Edit public profile, choose territory, publish to the public site"
+              >
+                <Eye size={12} /> Build profile
+              </button>
+            )}
             <button onClick={doReset} disabled={resetBusy} className="bloom-btn bloom-btn-outline text-xs" data-testid="grower-reset-password">
               <Key size={12} /> {resetBusy ? "Resetting…" : "Reset password"}
             </button>
@@ -322,6 +334,9 @@ function GrowerDrawer({ data, onClose, onDeleted }) {
           )}
         </div>
       </div>
+      {showProfileEditor && application?.id && (
+        <GrowerProfileEditor growerId={application.id} onClose={() => setShowProfileEditor(false)} />
+      )}
     </div>
   );
 }
