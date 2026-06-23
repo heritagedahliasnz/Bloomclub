@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import api, { formatApiError } from "@/lib/api";
-import { Plus, Edit2, Trash2, Copy, X, Check, Pause, Play, BadgeDollarSign, Calendar, Users } from "lucide-react";
+import { Plus, Edit2, Trash2, Copy, X, Check, Pause, Play, BadgeDollarSign, Calendar, Users, Wand2 } from "lucide-react";
+import ManualSubscriberModal from "@/components/console/ManualSubscriberModal";
 
 const STATUS_LABELS = {
   active: "Active",
@@ -444,6 +445,7 @@ function SubscriptionsPanel() {
   const [subs, setSubs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState("");
+  const [showManual, setShowManual] = useState(false);
 
   const load = async () => {
     setLoading(true);
@@ -467,6 +469,9 @@ function SubscriptionsPanel() {
           <option value="">All statuses</option>
           {Object.entries(SUB_STATUS_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
+        <button onClick={() => setShowManual(true)} className="bloom-btn bloom-btn-outline" data-testid="manual-subscriber-btn">
+          <Wand2 size={14} /> Add subscriber manually
+        </button>
         <div className="text-[11px] tracking-[0.18em] uppercase text-[var(--bloom-ink-muted)] ml-auto">
           {subs.length} subscription{subs.length === 1 ? "" : "s"}
         </div>
@@ -514,6 +519,12 @@ function SubscriptionsPanel() {
           </tbody>
         </table>
       </div>
+      {showManual && (
+        <ManualSubscriberModal
+          onClose={() => setShowManual(false)}
+          onCreated={() => { load(); }}
+        />
+      )}
     </div>
   );
 }

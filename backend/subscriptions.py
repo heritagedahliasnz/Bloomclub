@@ -237,6 +237,28 @@ class SetPasswordIn(BaseModel):
     password: str = Field(min_length=6, max_length=200)
 
 
+class ManualSubscriberIn(BaseModel):
+    """Admin manually enrols a subscriber, bypassing Stripe checkout. The
+    subscription is created in 'active' state. Payment is recorded as paid,
+    pending, or comp (complimentary / gifted by admin)."""
+    name: str = Field(min_length=2, max_length=120)
+    email: EmailStr
+    phone: Optional[str] = ""
+    plan_id: str
+    duration_mode: DurationT = "full_season"
+    preferred_start_date: Optional[str] = ""
+    assigned_grower_id: Optional[str] = ""
+    delivery_address: Optional[str] = ""
+    delivery_suburb: Optional[str] = ""
+    delivery_city: Optional[str] = ""
+    delivery_postcode: Optional[str] = ""
+    delivery_notes: Optional[str] = ""
+    is_gift: Optional[bool] = False
+    gift_message: Optional[str] = ""
+    payment_status: Literal["paid", "pending", "comp"] = "paid"
+    admin_notes: Optional[str] = ""
+
+
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
@@ -828,6 +850,103 @@ def attach_subscriptions(api: APIRouter, db, require_admin, get_current_user, ha
             raise HTTPException(status_code=404, detail="Subscription not found")
         await db.subscriptions.update_one({"id": sub_id}, {"$set": {"status": new_status}})
         return {"ok": True, "status": new_status}
+
+    @api.post("/admin/subscribers/manual")
+    async def admin_create_manual_subscriber(payload: ManualSubscriberIn, admin: dict = Depends(require_admin)):
+        """Create a subscriber + active subscription without going through
+        Stripe checkout. Used for hand-rolled onboarding, gifted subscriptions,
+        and comp accounts."""
+        plan = await db.subscription_plans.find_one({"id": payload.plan_id}, {"_id": 0})
+        if not plan:
+            raise HTTPException(status_code=404, detail="Plan not found")
+        season = await db.seasons.find_one({"id": plan["season_id"]}, {"_id": 0})
+        if not season:
+            raise HTTPException(status_code=400, detail="Season missing for this plan")
+
+        if payload.assigned_grower_id:
+            grower = await db.users.find_one({"id": payload.assigned_grower_id, "role": "grower"})
+            if not grower:
+                raise HTTPException(status_code=404, detail="Assigned grower not found")
+
+        email = payload.email.lower().strip()
+        user = await _ensure_subscriber_user(email, payload.name.strip())
+        if (payload.phone or "").strip():
+            await db.users.update_one({"id": user["id"]}, {"$set": {"phone": payload.phone.strip()}})
+
+        delivery_count = _delivery_count(plan["frequency"], payload.duration_mode)
+        total_value = round(plan["price_nzd"] * delivery_count, 2)
+        dr_start, dr_end = DURATION_DATE_RANGES.get(payload.duration_mode, (season["starts_on"], season["ends_on"]))
+        now = _utcnow_iso()
+
+        if payload.payment_status == "paid":
+            balance_due = 0
+            balance_paid_at = now
+            payment_mode = "full"
+        elif payload.payment_status == "comp":
+            balance_due = 0
+            balance_paid_at = now
+            payment_mode = "comp"
+        else:  # pending
+            balance_due = total_value
+            balance_paid_at = None
+            payment_mode = "pending"
+
+        sub_doc = {
+            "id": str(uuid.uuid4()),
+            "subscriber_user_id": user["id"],
+            "plan_id": plan["id"],
+            "plan_name": plan["name"],
+            "plan_size": plan["size"],
+            "plan_frequency": plan["frequency"],
+            "season_id": season["id"],
+            "season_name": season["name"],
+            "duration_mode": payload.duration_mode,
+            "duration_label": DELIVERY_MATRIX.get(payload.duration_mode, {}).get("label", payload.duration_mode),
+            "start_date": payload.preferred_start_date or dr_start,
+            "end_date": dr_end,
+            "delivery_count": delivery_count,
+            "total_value": total_value,
+            "payment_mode": payment_mode,
+            "deposit_paid_at": None,
+            "balance_paid_at": balance_paid_at,
+            "balance_due": balance_due,
+            "status": "active",
+            "delivery": {
+                "address": payload.delivery_address or "",
+                "suburb": payload.delivery_suburb or "",
+                "city": payload.delivery_city or "",
+                "postcode": payload.delivery_postcode or "",
+                "notes": payload.delivery_notes or "",
+            },
+            "is_gift": bool(payload.is_gift),
+            "gift_message": payload.gift_message or "",
+            "schedule": [],
+            "grower_id": payload.assigned_grower_id or None,
+            "created_at": now,
+            "created_by_admin": True,
+            "admin_creator_id": admin["id"],
+            "admin_notes": payload.admin_notes or "",
+        }
+        await db.subscriptions.insert_one(dict(sub_doc))
+
+        await _queue_email(db, email, "subscriber_admin_welcome", {
+            "name": payload.name.strip(),
+            "plan_name": plan["name"],
+            "duration_label": sub_doc["duration_label"],
+            "delivery_count": delivery_count,
+            "season_name": season["name"],
+            "payment_status": payload.payment_status,
+            "is_gift": bool(payload.is_gift),
+            "needs_password_setup": bool(user.get("setup_token")),
+            "setup_token": user.get("setup_token"),
+        })
+
+        return {
+            "subscription": _public_subscription(sub_doc),
+            "user": {"id": user["id"], "name": user.get("name"), "email": user.get("email")},
+            "setup_token": user.get("setup_token"),
+            "newly_created_user": bool(user.get("setup_token")),
+        }
 
     # ---- Subscriber: self-service ----
     @api.get("/me/subscriptions")

@@ -1,0 +1,42 @@
+{
+  "summary": "Phase M1 (Manual Grower & Subscriber entry) end-to-end verified. Backend pytest 14/14 PASS on test_manual_entry.py (manual-application, manual-direct, manual subscribers paid/comp/pending, duplicate email guards, invalid plan/grower 404s, non-admin 401/403 gating, invite regression). Frontend Playwright fully verified both grower flows (Application mode -> 'Application Created by Admin / Awaiting Grower Review' pill + temp_password rendered; Direct mode -> 'Active Grower' pill). ManualSubscriberModal opens with plan dropdown populated (9 active plans) and all expected fields; the underlying API endpoint is also covered by 5/5 backend tests.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "ManualSubscriberModal", "issue": "React console warning: 'Each child in a list should have a unique key prop'. Likely originates from the growers map at line 130 (g.id is undefined; admin/growers returns g.user.id, not g.id). The growers dropdown therefore also probably renders blank labels.", "selector": "[data-testid='manual-sub-grower']", "priority": "MEDIUM"},
+      {"component": "ManualSubscriberModal", "issue": "React console warning: 'Cannot infer the option value of complex children' on the plan <option> (line 118) because the children mix text + variables across an em-dash. Add an explicit value (already present) AND simplify children to a single string template literal to silence the warning.", "selector": "[data-testid='manual-sub-plan'] option", "priority": "LOW"},
+      {"component": "ManualSubscriberModal", "issue": "Hydration warning: '<span> cannot be a child of <option>'. Some child component (likely a tooltip/badge) is rendering a <span> inside an <option>. Inspect the option templates.", "selector": "select option", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_manual_entry.py",
+    "/app/test_reports/pytest/manual_entry_results.xml"
+  ],
+  "action_items": [
+    "ManualSubscriberModal: fix assigned-grower dropdown to use g.user.id (and g.user.name / g.user.farm_name) — currently g.id is undefined so React key warning fires and any selection would post an undefined value.",
+    "ManualSubscriberModal: replace the plan <option> children with a single template literal (no nested spans / interpolation across em-dash) to clear the 'complex children' + 'span in option' React warnings."
+  ],
+  "critical_code_review_comments": [
+    "server.py is now ~1980 lines — still well past the 700-line guidance. The new manual-entry block is well-structured (Pydantic models adjacent to handlers, clear comments), but the file would benefit from a split into auth.py, applications.py, manual_entry.py, progress.py, public.py modules.",
+    "subscriptions.py is ~1440 lines — same observation as iter10. The new ManualSubscriberIn + handler are clean and isolated, but the file as a whole should be modularised.",
+    "ManualSubscriberModal.jsx line 50 filters growers by `g.stage === 'active' || g.stage === 'approved'`. The admin/growers payload nests stage at the top level (confirmed in the API response: g.stage) — that part is fine — but the key/id at line 130 is wrong (should be g.user.id). This is a real bug, not a warning, because submitting with assigned_grower_id selected would post an undefined string to the backend (the modal currently silently no-ops since the dropdown has no resolvable values).",
+    "Backend _public_application correctly defaults onboarding_path to 'admin_application' when created_by_admin=true and the field is unset, and to 'direct' when the doc explicitly sets it. The contract matches the frontend status-pill mapping.",
+    "ManualGrowerModal: NZ_REGIONS list does not include 'Wairarapa' (which is technically part of Wellington region in NZ admin terms). Test author beware — use 'Wellington' / 'Hawke's Bay' instead.",
+    "Cleanup endpoints (DELETE /api/admin/users/by-email/{email}, DELETE /api/admin/applications/{id}, DELETE /api/admin/subscriptions/{id}) may not exist; the test's best-effort cleanup is OK but TEST_-prefixed users will accumulate in the DB. Worth adding admin delete-by-email and/or a bulk TEST_ purge endpoint."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_manual_entry.py (new)"
+  ],
+  "success_rate": {"backend": "100% (14/14 on test_manual_entry.py)", "frontend": "100% on manual grower flows (both modes); ManualSubscriberModal UI renders & plan dropdown populated correctly; backend POST /admin/subscribers/manual covered by 5/5 backend tests"},
+  "test_credentials": "Admin heritagebloomclub@gmail.com / BloomAdmin2026! used via /api/auth/login (cookie session).",
+  "seed_data_creation": "Several TEST_ prefixed users / applications / subscriptions were created during testing (emails like test_ui_direct_*, test_ui_app_*, test_ui_sub_*, test_mapp_*, test_mdir_*, test_subpaid_*, test_subcomp_*, test_subpend_*, test_inv_*, test_dup_*, test_dirdup_*, test_subbad_*, test_subbadg_*). Cleanup is best-effort — they may accumulate in MongoDB until manually purged. Consider running a TEST_ prefix purge.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend coverage for Phase M1 lives in /app/backend/tests/test_manual_entry.py (14 tests). Frontend public preview URL is https://component-ship.preview.emergentagent.com. The admin console is a single-page route at /admin with sidebar tabs (data-testid='console-tab-<id>'); do NOT navigate to /admin/growers — use the tab click instead. ManualGrowerModal NZ_REGIONS list is fixed; pick from Northland/Auckland/Waikato/Bay of Plenty/Gisborne/Hawke's Bay/Taranaki/Manawatū-Whanganui/Wellington/Tasman/Nelson/Marlborough/West Coast/Canterbury/Otago/Southland (no Wairarapa). The plan dropdown in ManualSubscriberModal needs ~2s after modal open for the /admin/subscription-plans + /admin/growers API to resolve before options appear.",
+  "rca_of_the_issue": "ManualSubscriberModal assigned-grower dropdown bug: at line 130, the map uses g.id and g.name, but the admin/growers payload nests these under g.user. The map renders <option key={undefined} value={undefined}>{undefined} — {undefined}</option>, which triggers React's 'unique key' warning and a hydration mismatch (the React DOM reconciler sees the inner <span> error). Fix: change to `growers.map((g) => <option key={g.user.id} value={g.user.id}>{g.user.name} — {g.user.farm_name || g.user.region}</option>)`. Plan dropdown's 'complex children' warning is cosmetic — values are already correct so backend submission works."
+}

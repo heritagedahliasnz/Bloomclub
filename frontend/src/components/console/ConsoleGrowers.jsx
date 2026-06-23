@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import api from "@/lib/api";
-import { Search, ChevronLeft, Sparkles, Sprout, FileText, BookOpen, UserCheck, X, Mail, UserPlus, Key, Copy, Unlock, Trash2, Eye } from "lucide-react";
+import { Search, ChevronLeft, Sparkles, Sprout, FileText, BookOpen, UserCheck, X, Mail, UserPlus, Key, Copy, Unlock, Trash2, Eye, Wand2 } from "lucide-react";
 import InviteGrowerModal from "@/components/console/InviteGrowerModal";
+import ManualGrowerModal from "@/components/console/ManualGrowerModal";
 import GrowerProfileEditor from "@/components/console/GrowerProfileEditor";
 import { StatusIcon } from "@/components/StatusIcon";
 
@@ -31,6 +32,7 @@ export default function ConsoleGrowers() {
   const [stage, setStage] = useState("");
   const [selected, setSelected] = useState(null);
   const [showInvite, setShowInvite] = useState(false);
+  const [showManual, setShowManual] = useState(false);
 
   const load = async () => {
     setLoading(true);
@@ -57,9 +59,14 @@ export default function ConsoleGrowers() {
           <h1 className="font-serif text-5xl md:text-6xl leading-none">Growers</h1>
           <p className="font-serif italic text-lg text-[var(--bloom-ink-soft)] mt-3">Every soul in the orchard, from the first sign up to the activated Founding Grower.</p>
         </div>
-        <button onClick={() => setShowInvite(true)} className="bloom-btn bloom-btn-primary" data-testid="invite-grower-btn">
-          <UserPlus size={14} /> Invite a Grower
-        </button>
+        <div className="flex items-center gap-2 flex-wrap">
+          <button onClick={() => setShowManual(true)} className="bloom-btn bloom-btn-outline" data-testid="manual-grower-btn">
+            <Wand2 size={14} /> Add manually
+          </button>
+          <button onClick={() => setShowInvite(true)} className="bloom-btn bloom-btn-primary" data-testid="invite-grower-btn">
+            <UserPlus size={14} /> Invite a Grower
+          </button>
+        </div>
       </div>
 
       {/* Filter / Search */}
@@ -150,6 +157,12 @@ export default function ConsoleGrowers() {
         <InviteGrowerModal
           onClose={() => setShowInvite(false)}
           onInvited={() => { load(); }}
+        />
+      )}
+      {showManual && (
+        <ManualGrowerModal
+          onClose={() => setShowManual(false)}
+          onCreated={() => { load(); }}
         />
       )}
     </div>

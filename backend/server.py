@@ -833,6 +833,245 @@ async def admin_invite_grower(payload: InviteGrowerIn, admin: dict = Depends(req
     }
 
 
+# ---- Manual grower entry (Phase E - M1) ----------------------------------
+class ManualGrowerApplicationIn(BaseModel):
+    """Admin submits an application on a grower's behalf. Grower receives a
+    sign-in link to review/complete the documents pack."""
+    name: str = Field(min_length=2, max_length=120)
+    email: EmailStr
+    phone: Optional[str] = ""
+    farm_name: Optional[str] = ""
+    region: Optional[str] = ""
+    town_city: Optional[str] = ""
+    address_line: Optional[str] = ""
+    postcode: Optional[str] = ""
+    ownership: Optional[str] = ""
+    years_growing: Optional[int] = 0
+    dahlia_years: Optional[int] = 0
+    growing_area_sqm: Optional[int] = 0
+    target_subscribers: Optional[int] = 0
+    weekly_capacity_boxes: Optional[int] = 0
+    why_join: Optional[str] = ""
+    vision_statement: Optional[str] = ""
+    admin_notes: Optional[str] = ""
+
+
+class ManualGrowerDirectIn(BaseModel):
+    """Admin adds a grower directly into the Bloom Club, bypassing the
+    application/documents flow. Used for known growers being onboarded by hand."""
+    name: str = Field(min_length=2, max_length=120)
+    email: EmailStr
+    phone: Optional[str] = ""
+    farm_name: str = Field(min_length=1, max_length=180)
+    region: str = Field(min_length=1, max_length=80)
+    town_city: Optional[str] = ""
+    address_line: Optional[str] = ""
+    postcode: Optional[str] = ""
+    founding_grower: bool = False
+    weekly_capacity_boxes: Optional[int] = 0
+    payment_split_pct: Optional[int] = None
+    start_date: Optional[str] = ""
+    admin_notes: Optional[str] = ""
+
+
+@api.post("/admin/growers/manual-application")
+async def admin_manual_grower_application(payload: ManualGrowerApplicationIn, admin: dict = Depends(require_admin)):
+    """Create a grower account + pre-filled application on the grower's behalf.
+    Status: draft + created_by_admin flag. Grower can sign in, finish the doc
+    pack, and submit. Pipeline status surfaces as
+    'Application Created by Admin > Awaiting Grower Review > Documents Pending > Approved > Active Grower'.
+    """
+    email = payload.email.lower().strip()
+    existing = await db.users.find_one({"email": email})
+    if existing:
+        raise HTTPException(status_code=400, detail="An account with this email already exists.")
+
+    temp_password = _generate_temp_password()
+    now = utcnow_iso()
+    user_doc = {
+        "id": str(uuid.uuid4()),
+        "name": payload.name.strip(),
+        "email": email,
+        "password_hash": hash_password(temp_password),
+        "role": "grower",
+        "phone": (payload.phone or "").strip(),
+        "farm_name": (payload.farm_name or "").strip(),
+        "region": (payload.region or "").strip(),
+        "created_at": now,
+        "invited_by": admin["id"],
+        "invited_at": now,
+        "must_change_password": True,
+        "created_by_admin": True,
+    }
+    await db.users.insert_one(user_doc)
+
+    # Prefill ApplicationData with the admin-supplied fields. Anything not
+    # provided stays at the ApplicationData() defaults so the wizard renders.
+    prefill = ApplicationData(
+        full_legal_name=payload.name.strip(),
+        phone=(payload.phone or "").strip(),
+        farm_name=(payload.farm_name or "").strip(),
+        address_line=(payload.address_line or "").strip(),
+        town_city=(payload.town_city or "").strip(),
+        region=(payload.region or "").strip(),
+        postcode=(payload.postcode or "").strip(),
+        ownership=payload.ownership or None,
+        years_growing=payload.years_growing or 0,
+        dahlia_years=payload.dahlia_years or 0,
+        growing_area_sqm=payload.growing_area_sqm or 0,
+        target_subscribers=payload.target_subscribers or 0,
+        weekly_capacity_boxes=payload.weekly_capacity_boxes or 0,
+        why_join=payload.why_join or "",
+        vision_statement=payload.vision_statement or "",
+    ).model_dump()
+
+    app_doc = {
+        "id": str(uuid.uuid4()),
+        "user_id": user_doc["id"],
+        "status": "draft",
+        "data": prefill,
+        "score": None,
+        "review_notes": payload.admin_notes or "",
+        "decision_at": None,
+        "decided_by": None,
+        "created_at": now,
+        "updated_at": now,
+        "submitted_at": None,
+        "created_by_admin": True,
+        "admin_creator_id": admin["id"],
+    }
+    await db.applications.insert_one(dict(app_doc))
+
+    # Stage 3 is unlocked so the grower can immediately see + finish their app
+    # when they sign in (admin has effectively walked them through Stages 1-2).
+    await db.progress.insert_one({
+        "user_id": user_doc["id"],
+        "chapters": {},
+        "documents": {},
+        "knowledge_check": None,
+        "acknowledgement": None,
+        "stage3_unlocked": True,
+        "unlocked_by_admin": admin["id"],
+        "unlocked_at": now,
+        "updated_at": now,
+    })
+
+    return {
+        "user": user_public(user_doc) | {"farm_name": user_doc["farm_name"], "region": user_doc["region"]},
+        "temp_password": temp_password,
+        "application_id": app_doc["id"],
+        "status": "created_by_admin",
+    }
+
+
+@api.post("/admin/growers/manual-direct")
+async def admin_manual_grower_direct(payload: ManualGrowerDirectIn, admin: dict = Depends(require_admin)):
+    """Bypass the application flow entirely. Creates the user, an
+    activated application, a grower_profile shell, and unlocks portal access.
+    """
+    email = payload.email.lower().strip()
+    existing = await db.users.find_one({"email": email})
+    if existing:
+        raise HTTPException(status_code=400, detail="An account with this email already exists.")
+
+    temp_password = _generate_temp_password()
+    now = utcnow_iso()
+    user_doc = {
+        "id": str(uuid.uuid4()),
+        "name": payload.name.strip(),
+        "email": email,
+        "password_hash": hash_password(temp_password),
+        "role": "grower",
+        "phone": (payload.phone or "").strip(),
+        "farm_name": payload.farm_name.strip(),
+        "region": payload.region.strip(),
+        "founding_grower": bool(payload.founding_grower),
+        "created_at": now,
+        "invited_by": admin["id"],
+        "invited_at": now,
+        "must_change_password": True,
+        "created_by_admin": True,
+        "onboarding_path": "direct",
+    }
+    await db.users.insert_one(user_doc)
+
+    prefill = ApplicationData(
+        full_legal_name=payload.name.strip(),
+        phone=(payload.phone or "").strip(),
+        farm_name=payload.farm_name.strip(),
+        address_line=(payload.address_line or "").strip(),
+        town_city=(payload.town_city or "").strip(),
+        region=payload.region.strip(),
+        postcode=(payload.postcode or "").strip(),
+        weekly_capacity_boxes=payload.weekly_capacity_boxes or 0,
+    ).model_dump()
+
+    # Application is immediately active. We still create it so the rest of the
+    # admin tools (signatures, scoring, profile editor) keep working.
+    app_doc = {
+        "id": str(uuid.uuid4()),
+        "user_id": user_doc["id"],
+        "status": "active",
+        "data": prefill,
+        "score": None,
+        "review_notes": payload.admin_notes or "",
+        "decision_at": now,
+        "decided_by": admin["id"],
+        "created_at": now,
+        "updated_at": now,
+        "submitted_at": now,
+        "activated_at": now,
+        "created_by_admin": True,
+        "admin_creator_id": admin["id"],
+        "onboarding_path": "direct",
+        "payment_split_pct": payload.payment_split_pct,
+        "start_date": payload.start_date or "",
+    }
+    await db.applications.insert_one(dict(app_doc))
+
+    # Seed a grower_profile shell so the public listing + profile editor work.
+    profile_doc = {
+        "id": str(uuid.uuid4()),
+        "grower_id": user_doc["id"],
+        "farm_name": payload.farm_name.strip(),
+        "display_name": payload.name.strip(),
+        "tagline": "",
+        "story": "",
+        "region": payload.region.strip(),
+        "town_city": (payload.town_city or "").strip(),
+        "hero_photo_url": "",
+        "gallery_urls": [],
+        "varieties": [],
+        "instagram_handle": "",
+        "website_url": "",
+        "show_on_public_site": False,
+        "founding_grower": bool(payload.founding_grower),
+        "created_at": now,
+        "updated_at": now,
+    }
+    await db.grower_profiles.insert_one(dict(profile_doc))
+
+    await db.progress.insert_one({
+        "user_id": user_doc["id"],
+        "chapters": {},
+        "documents": {},
+        "knowledge_check": None,
+        "acknowledgement": None,
+        "stage3_unlocked": True,
+        "unlocked_by_admin": admin["id"],
+        "unlocked_at": now,
+        "updated_at": now,
+    })
+
+    return {
+        "user": user_public(user_doc) | {"farm_name": user_doc["farm_name"], "region": user_doc["region"]},
+        "temp_password": temp_password,
+        "application_id": app_doc["id"],
+        "profile_id": profile_doc["id"],
+        "status": "active_grower",
+    }
+
+
 @api.post("/admin/growers/{user_id}/reset-password")
 async def admin_reset_grower_password(user_id: str, admin: dict = Depends(require_admin)):
     g = await db.users.find_one({"id": user_id, "role": "grower"})
@@ -1300,6 +1539,8 @@ def _public_application(a: dict) -> dict:
         "updated_at": a.get("updated_at"),
         "signatures": a.get("signatures", []),
         "activated_at": a.get("activated_at"),
+        "created_by_admin": bool(a.get("created_by_admin")),
+        "onboarding_path": a.get("onboarding_path") or ("admin_application" if a.get("created_by_admin") else "self_serve"),
     }
 
 
