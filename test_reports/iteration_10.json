@@ -1,0 +1,36 @@
+{
+  "summary": "Phase H Public Single Grower Page (/growers/:slug) verified end-to-end. Backend pytest 17/17 PASS on test_phase_h_iter9.py (includes lookup by profile.id, lookup by grower_id, 404 unknown, 404 unpublished, public published list regression). Frontend Playwright verified: /growers/<grower_id> renders all 17 required data-testids (public-grower-page, grower-page-back-link, grower-farm-name='TEST Sign Farm', grower-display-name='With TEST Display', grower-location='Havelock North, Hawke\\u2019s Bay', grower-tagline, grower-hero-photo with image src, grower-story, grower-varieties-section, 4 grower-variety-pill, grower-gallery-section, 2 grower-gallery-image, grower-region-section with NZ map, grower-instagram='@testfarm', grower-website-link, grower-cta-section, grower-cta-subscribe href=/subscribe, grower-cta-back href=/growers, breadcrumb href=/growers). /growers/non-existent-id renders the grower-page-not-found state with a back-to-growers link (href=/growers). /growers listing page renders grower-card-<applicationId> as a clickable <Link> (href=/growers/2872984a-188d-4dc8-afe7-10cd048c0bdc) containing the grower-card-view-link-<applicationId> 'View profile' affordance; clicking the card navigates to and renders the detail page. Em-dash/en-dash sweep on PublicGrowerPage.jsx and GrowersPage.jsx: 0 U+2014 and 0 U+2013. Active fixture grower (id 2872984a-188d-4dc8-afe7-10cd048c0bdc) is currently PUBLISHED with rich profile data for the next agent.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/admin/growers/{gid}/profile (GET)", "issue": "test_phase_h.py::TestGrowerProfile::test_get_creates_default_profile asserts show_on_public_site is False, but the test does not pre-unpublish the active fixture. When the grower is already published (as the spec requires for the /growers/:slug smoke test), the assertion fails. This is a test isolation bug, not a product bug. Recommend the test call POST /admin/growers/{gid}/unpublish in its setup, or set show_on_public_site=False via PATCH before asserting."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_phase_h_iter9.py",
+    "/app/test_reports/pytest/phase_h_iter9_results.xml"
+  ],
+  "action_items": [
+    "(Optional, low priority) Fix test_phase_h.py::test_get_creates_default_profile to be self-isolating: unpublish the fixture before asserting show_on_public_site is False, so it stays green regardless of cross-suite state."
+  ],
+  "critical_code_review_comments": [
+    "PublicGrowerPage.jsx: solid, single-purpose component (~270 lines), good conditional rendering (story/varieties/gallery/region only render when present), correct slug URL-encoding, useEffect cleanup with cancelled flag to avoid setState on unmounted component. No issues.",
+    "GrowersPage.jsx: detailHref falls back to pub.grower_id || pub.id which is correct (backend resolves both). However the current logic still issues GET /public/growers/published on every mount; consider extracting both fetches into a single backend endpoint (or caching) once the network grows beyond ~20 published growers.",
+    "Card hover affordance ('View profile' arrow) uses group-hover:gap-3 \\u2014 nice touch, but the entire card is a <Link>, so the inner 'View profile' div should not need its own data-testid for clickability. Keeping it for testing visibility is fine.",
+    "subscriptions.py is still ~1320 lines (carry-over from iteration 9). Splitting into public_routes / admin_routes / grower_profile_service / photo_service modules is still recommended.",
+    "PublicGrowerPage 'Loading the grower\\u2026' uses a horizontal ellipsis (U+2026), which is allowed under the spec (only U+2013 and U+2014 are forbidden). Confirmed via codepoint sweep."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (17/17 on test_phase_h_iter9.py)", "frontend": "100% (all 3 routes \\u2014 detail page, not_found, listing\\u2192detail click-through \\u2014 verified)"},
+  "test_credentials": "Admin heritagebloomclub@gmail.com / BloomAdmin2026! used via /api/auth/login.",
+  "seed_data_creation": "Active grower 2872984a-188d-4dc8-afe7-10cd048c0bdc (TEST Sign Farm, Havelock North, Hawke\\u2019s Bay) profile PATCH-ed with: display_name='TEST Display', tagline='Hand-tended blooms, picked at dawn.', story (full paragraph), varieties=['Cafe au Lait','Labyrinth','Linda Wackwitz Memory','Penhill Watermelon'], instagram_handle='@testfarm', website_url='https://example.com', hero_photo_url and 2 gallery_urls (unsplash). Profile is currently PUBLISHED \\u2014 the /growers/:slug page is live. Note: the unsplash hero_photo_url happens to be a non-flower photo (a car) because the seed used a random unsplash id; replace with a real flower photo before any user-facing demo.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "All Phase H deliverables (iter8 + iter9 + Public Single Grower Page) are green. Backend coverage lives in /app/backend/tests/test_phase_h_iter9.py (17 tests). The active fixture grower (2872984a-188d-4dc8-afe7-10cd048c0bdc) is published with rich data, so /growers and /growers/2872984a-188d-4dc8-afe7-10cd048c0bdc are live for any smoke test. If a future run needs the grower unpublished, hit POST /api/admin/growers/{gid}/unpublish with the admin cookie. Stripe is still off-limits \\u2014 do not call /api/checkout/* in test runs.",
+  "rca_of_the_issue": "No bugs in the feature under review. The only red signal is the pre-existing test_phase_h.py::test_get_creates_default_profile assertion that breaks when the fixture is left published by another suite \\u2014 a test isolation issue, not a code defect. Mitigation: have the test pre-unpublish in its setup."
+}

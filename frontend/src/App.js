@@ -10,6 +10,7 @@ import ApplicationPage from "@/pages/ApplicationPage";
 import AdminPage from "@/pages/AdminPage";
 import HomePage from "@/pages/HomePage";
 import GrowersPage from "@/pages/GrowersPage";
+import PublicGrowerPage from "@/pages/PublicGrowerPage";
 import TerritoriesPage from "@/pages/TerritoriesPage";
 import HowItWorksPage from "@/pages/HowItWorksPage";
 import BecomeAGrowerPage from "@/pages/BecomeAGrowerPage";
@@ -72,6 +73,7 @@ function App() {
             {/* Public Bloom Club site */}
             <Route path="/" element={<HomePage />} />
             <Route path="/growers" element={<GrowersPage />} />
+            <Route path="/growers/:slug" element={<PublicGrowerPage />} />
             <Route path="/territories" element={<TerritoriesPage />} />
             <Route path="/how-it-works" element={<HowItWorksPage />} />
             <Route path="/become-a-grower" element={<BecomeAGrowerPage />} />
