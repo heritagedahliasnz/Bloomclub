@@ -16,15 +16,12 @@ import pytest
 import requests
 from pymongo import MongoClient
 
-from _helpers import load_backend_url
+from _helpers import load_backend_url, grower_fixture_credentials, subscriber_fixture_credentials
 
 BASE_URL = load_backend_url()
 
-GROWER_EMAIL = "test_sign+1781842735936@example.com"
-GROWER_PASSWORD = "GrowerPass123!"
-
-SUB_EMAIL = "testsub@example.com"
-SUB_PASSWORD = "TestPass123!"
+GROWER_EMAIL, GROWER_PASSWORD = grower_fixture_credentials()
+SUB_EMAIL, SUB_PASSWORD = subscriber_fixture_credentials()
 
 
 def _login(email: str, password: str) -> requests.Session:

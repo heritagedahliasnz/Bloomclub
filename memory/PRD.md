@@ -1,5 +1,15 @@
 # PRD — Heritage Bloom Club
 
+
+## Code review cleanup (23 Jun 2026, post Phase H+) ✅
+- 🔴 **Security**: hardcoded test credentials in `test_grower_portal.py` moved into env-driven helpers (`grower_fixture_credentials`, `subscriber_fixture_credentials` in `_helpers.py`). Dev defaults retained for local convenience; CI / prod must supply `TEST_GROWER_EMAIL/PASSWORD`, `TEST_SUBSCRIBER_EMAIL/PASSWORD`.
+- 🔴 **Security**: Admin Test-Mode impersonation token migrated from `localStorage` → `sessionStorage` in `api.js` + `TestLoginPage.jsx`. Tab-scoped storage limits XSS persistence and matches the "one test session per tab" design intent. httpOnly cookies remain the primary auth surface for normal users.
+- 🟡 **Empty catch removed**: `api.js` interceptor now logs `console.warn(...)` instead of silently swallowing storage errors.
+- 🟡 **Static computation hoisted**: `SubscriberPage` precomputes `STICKER_SECTIONS` at module scope (eliminates per-render `SECTIONS.filter(...)` call).
+- 🟡 **Array index keys**: all 17 instances in `ChapterBlocks.jsx` replaced with stable composite keys (`${type}-${i}`, `${name}-${i}`, etc.).
+- 🟢 Lint clean on all edited files; backend pytest 37/37 PASS across `test_grower_portal.py`, `test_phase_h.py`, `test_phase_h_iter9.py`. Smoke screenshot of `/growers` confirms the listing renders with 1 clickable "View profile" affordance for the published grower.
+- 🟡 **Deferred to Phase G** (overlaps with planned refactor): the 47 missing react-hooks deps, `subscriptions.py`/`server.py` function complexity, and component splits (`ChapterBlocks.Block`, `ApplicationWizard`, `AdminApplications.ApplicationDetail`).
+
 ## Status, Phase C Subscriber Portal Stage 1 LIVE · 20 Jun 2026 ✅
 
 Two-sided platform with full admin console, Phase 1 Media Library, Phase B Subscription Engine (Stripe), and Phase C Subscriber Portal (this iteration).

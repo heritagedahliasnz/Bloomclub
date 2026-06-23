@@ -8,16 +8,18 @@ const api = axios.create({
   withCredentials: true,
 });
 
-// Optional Bearer token (used by Admin "Test Mode" impersonation in new tabs)
+// Optional Bearer token for Admin "Test Mode" impersonation. Stored in
+// sessionStorage (tab-scoped) rather than localStorage to limit XSS surface
+// and to match the design intent of "one test session per tab".
 api.interceptors.request.use((config) => {
   try {
-    const tok = typeof window !== "undefined" && window.localStorage.getItem("impersonation_token");
+    const tok = typeof window !== "undefined" && window.sessionStorage.getItem("impersonation_token");
     if (tok) {
       config.headers = config.headers || {};
       config.headers.Authorization = `Bearer ${tok}`;
     }
   } catch (err) {
-    // localStorage may be unavailable; ignore
+    console.warn("api.js: could not read impersonation token", err);
   }
   return config;
 });

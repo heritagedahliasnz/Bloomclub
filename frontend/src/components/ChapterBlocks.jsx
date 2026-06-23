@@ -27,7 +27,7 @@ const ICONS = {
 export default function ChapterBlocks({ blocks }) {
   return (
     <div className="space-y-2">
-      {blocks.map((b, i) => <Block key={i} block={b} />)}
+      {blocks.map((b, i) => <Block key={`${b.type}-${i}`} block={b} />)}
     </div>
   );
 }
@@ -37,7 +37,7 @@ function Block({ block }) {
     case "text":
       return (
         <div className="bloom-prose">
-          {block.content.split("\n\n").map((p, i) => <p key={i}>{p.trim()}</p>)}
+          {block.content.split("\n\n").map((p, i) => <p key={`p-${i}-${p.length}`}>{p.trim()}</p>)}
         </div>
       );
 
@@ -76,7 +76,7 @@ function Block({ block }) {
         <div className="my-10">
           <div className="space-y-3 max-w-md mx-auto">
             {block.steps.map((step, i) => (
-              <React.Fragment key={i}>
+              <React.Fragment key={`step-${i}-${String(step).slice(0, 24)}`}>
                 <div className="border border-[var(--bloom-border)] bg-[var(--bloom-bg)] py-4 px-6 text-center">
                   <span className="text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)] mr-3">
                     {String(i + 1).padStart(2, "0")}
@@ -114,7 +114,7 @@ function Block({ block }) {
             </div>
             {block.rows.map((r, i) => (
               <div
-                key={i}
+                key={`${r.label}-${i}`}
                 className={`grid grid-cols-[1fr_auto] px-5 py-3 items-center ${i < block.rows.length - 1 ? "border-b border-[var(--bloom-border)]" : ""}`}
               >
                 <span className="font-serif text-base">{r.label}</span>
@@ -144,7 +144,7 @@ function Block({ block }) {
             {block.steps.map((s, i) => {
               const widthPct = 100 - i * (70 / Math.max(1, block.steps.length - 1));
               return (
-                <React.Fragment key={i}>
+                <React.Fragment key={`funnel-${s.number}-${i}`}>
                   <div
                     className="bg-[var(--bloom-ink)] text-[var(--bloom-bg)] mx-auto py-4 px-6 flex items-baseline justify-between gap-6"
                     style={{ width: `${widthPct}%`, minWidth: "240px" }}
@@ -181,7 +181,7 @@ function Block({ block }) {
             {block.steps.map((s, i) => {
               const Icon = ICONS[s.icon] || Sprout;
               return (
-                <React.Fragment key={i}>
+                <React.Fragment key={`info-${s.label}-${i}`}>
                   <div className="flex md:flex-col items-center gap-3 md:gap-2 md:w-24 text-center">
                     <div className="w-12 h-12 rounded-full border border-[var(--bloom-brand)] flex items-center justify-center text-[var(--bloom-brand)] shrink-0">
                       <Icon size={20} strokeWidth={1.5} />
@@ -211,7 +211,7 @@ function Block({ block }) {
       return (
         <div className="my-10 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 max-w-3xl mx-auto">
           {block.items.map((v, i) => (
-            <div key={i} className="flex gap-4">
+            <div key={`value-${v.name}-${i}`} className="flex gap-4">
               <Leaf size={22} strokeWidth={1.5} className="text-[var(--bloom-brand)] mt-1 shrink-0" />
               <div>
                 <h4 className="font-serif text-xl mb-1">{v.name}</h4>
@@ -233,7 +233,7 @@ function Block({ block }) {
         <div className="my-10">
           <div className={`grid grid-cols-1 ${colClass} gap-px bg-[var(--bloom-border)] border border-[var(--bloom-border)]`}>
             {block.columns.map((c, i) => (
-              <ColumnPanel key={i} title={c.title} items={c.items} />
+              <ColumnPanel key={`${c.title}-${i}`} title={c.title} items={c.items} />
             ))}
           </div>
           {block.footer && (
@@ -249,7 +249,7 @@ function Block({ block }) {
       return (
         <div className="my-10 space-y-6 max-w-2xl mx-auto">
           {block.items.map((r, i) => (
-            <React.Fragment key={i}>
+            <React.Fragment key={`${r.year}-${i}`}>
               <div className="border border-[var(--bloom-border)] bg-[var(--bloom-bg)] p-6 md:p-8">
                 <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-4">
                   <span className="font-serif text-3xl text-[var(--bloom-brand)]">{r.year}</span>
@@ -259,7 +259,7 @@ function Block({ block }) {
                 </div>
                 <ul className="space-y-2 mb-5">
                   {r.bullets.map((b, j) => (
-                    <li key={j} className="flex items-start gap-3 text-sm leading-relaxed">
+                    <li key={`${r.year}-bullet-${j}`} className="flex items-start gap-3 text-sm leading-relaxed">
                       <Leaf size={12} strokeWidth={1.5} className="text-[var(--bloom-brand)] mt-1.5 shrink-0" />
                       <span>{b}</span>
                     </li>
@@ -291,7 +291,7 @@ function Block({ block }) {
                 <tr>
                   {block.headers.map((h, i) => (
                     <th
-                      key={i}
+                      key={`${h}-${i}`}
                       className={`px-5 py-3 text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)] font-medium ${i === 0 ? "text-left" : "text-right"}`}
                     >
                       {h}
@@ -302,12 +302,12 @@ function Block({ block }) {
               <tbody>
                 {block.rows.map((row, i) => (
                   <tr
-                    key={i}
+                    key={`row-${i}-${String(row[0] ?? "").slice(0, 16)}`}
                     className={i < block.rows.length - 1 ? "border-b border-[var(--bloom-border)]" : ""}
                   >
                     {row.map((cell, j) => (
                       <td
-                        key={j}
+                        key={`cell-${i}-${j}`}
                         className={`px-5 py-3 ${j === 0 ? "font-serif text-base" : "text-right font-serif text-base"}`}
                       >
                         {cell}
@@ -365,7 +365,7 @@ function NZNetworkMap({ block }) {
           />
           {/* Dots + labels */}
           {block.regions.map((r, i) => (
-            <g key={i}>
+            <g key={`${r.name}-${i}`}>
               <circle cx={r.x} cy={r.y} r="4.5" fill={phaseColors[r.phase] || phaseColors[1]} />
               <circle cx={r.x} cy={r.y} r="9" fill={phaseColors[r.phase] || phaseColors[1]} opacity="0.18" />
               <text
@@ -386,7 +386,7 @@ function NZNetworkMap({ block }) {
         {/* Legend */}
         <div className="space-y-4 max-w-xs">
           {block.phases.map((p, i) => (
-            <div key={i} className="flex items-start gap-3">
+            <div key={`phase-${p.phase}-${i}`} className="flex items-start gap-3">
               <span
                 className="w-3 h-3 rounded-full mt-1.5 shrink-0"
                 style={{ background: phaseColors[p.phase] }}
@@ -416,7 +416,7 @@ function ColumnPanel({ title, items }) {
       <div className="bloom-label mb-5">{title}</div>
       <ul className="space-y-3">
         {items.map((it, i) => (
-          <li key={i} className="flex items-start gap-3 text-sm leading-relaxed">
+          <li key={`item-${i}-${String(it).slice(0, 24)}`} className="flex items-start gap-3 text-sm leading-relaxed">
             <Sprout size={14} className="text-[var(--bloom-brand)] mt-1 shrink-0" strokeWidth={1.5} />
             <span>{it}</span>
           </li>

@@ -60,3 +60,17 @@ def club_admin_credentials() -> tuple[str, str]:
         or "BloomAdmin2026!"
     )
     return email, password
+
+
+def grower_fixture_credentials() -> tuple[str, str]:
+    """Phase D grower fixture credentials (read from env, dev default for local)."""
+    email = os.environ.get("TEST_GROWER_EMAIL") or "test_sign+1781842735936@example.com"
+    password = os.environ.get("TEST_GROWER_PASSWORD") or "GrowerPass123!"
+    return email, password
+
+
+def subscriber_fixture_credentials() -> tuple[str, str]:
+    """Phase C subscriber fixture credentials (read from env, dev default for local)."""
+    email = os.environ.get("TEST_SUBSCRIBER_EMAIL") or "testsub@example.com"
+    password = os.environ.get("TEST_SUBSCRIBER_PASSWORD") or "TestPass123!"
+    return email, password

@@ -20,6 +20,9 @@ const SECTIONS = [
   { id: "account", label: "My Account", icon: Settings, iconKey: "account.preferences" },
 ];
 
+// Pre-computed sticker grid (Dashboard excluded). Static, safe to compute once.
+const STICKER_SECTIONS = SECTIONS.filter((s) => s.id !== "dashboard");
+
 export default function SubscriberPage() {
   const { user, logout, refresh } = useAuth();
   const navigate = useNavigate();
@@ -248,7 +251,7 @@ function DashboardPanel({ dashboard, setActive }) {
       {/* Sticker grid (the 6 tiles) */}
       <h2 className="font-serif text-2xl mb-4">Browse</h2>
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-        {SECTIONS.filter((s) => s.id !== "dashboard").map((s) => {
+        {STICKER_SECTIONS.map((s) => {
           const Icon = s.icon;
           return (
             <button

@@ -22,7 +22,7 @@ export default function TestLoginPage() {
     }
     (async () => {
       try {
-        localStorage.setItem("impersonation_token", token);
+        sessionStorage.setItem("impersonation_token", token);
         await refresh();
       } catch (err) {
         console.warn("test-login refresh failed", err);
