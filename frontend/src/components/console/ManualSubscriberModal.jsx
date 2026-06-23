@@ -115,7 +115,10 @@ export default function ManualSubscriberModal({ onClose, onCreated }) {
                     <Field label="Plan *">
                       <select value={form.plan_id} onChange={(e) => set("plan_id", e.target.value)} className="bloom-input" data-testid="manual-sub-plan">
                         <option value=""> </option>
-                        {plans.map((p) => <option key={p.id} value={p.id}>{p.name} — ${p.price_nzd} / {p.frequency}</option>)}
+                        {plans.map((p) => {
+                          const label = `${p.name} · $${p.price_nzd} / ${p.frequency}`;
+                          return <option key={p.id} value={p.id}>{label}</option>;
+                        })}
                       </select>
                     </Field>
                     <Field label="Duration">
@@ -127,7 +130,11 @@ export default function ManualSubscriberModal({ onClose, onCreated }) {
                     <Field label="Assigned grower (optional)">
                       <select value={form.assigned_grower_id} onChange={(e) => set("assigned_grower_id", e.target.value)} className="bloom-input" data-testid="manual-sub-grower">
                         <option value="">Auto-assign later</option>
-                        {growers.map((g) => <option key={g.id} value={g.id}>{g.name} — {g.farm_name || g.region}</option>)}
+                        {growers.map((g) => {
+                          const u = g.user || {};
+                          const label = `${u.name || "·"} · ${u.farm_name || u.region || ""}`;
+                          return <option key={u.id} value={u.id}>{label}</option>;
+                        })}
                       </select>
                     </Field>
                   </Grid>

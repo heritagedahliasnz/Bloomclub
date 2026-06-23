@@ -1,6 +1,20 @@
 # PRD — Heritage Bloom Club
 
 
+## Phase M1 — Manual Grower & Subscriber Entry (23 Jun 2026) ✅ NEW
+- Backend: 3 new admin endpoints
+  - `POST /api/admin/growers/manual-application` — admin pre-fills application on grower's behalf; creates user (must_change_password=true) + draft application with `created_by_admin=true` + progress doc with stage3_unlocked=true. Returns temp_password + application_id.
+  - `POST /api/admin/growers/manual-direct` — bypasses application flow; creates user + active+activated application + grower_profile shell + unlocked progress doc. Persists founding_grower, weekly_capacity_boxes, payment_split_pct, start_date.
+  - `POST /api/admin/subscribers/manual` (in subscriptions.py) — creates subscriber user (via `_ensure_subscriber_user`) + active subscription bypassing Stripe. Supports payment_status ∈ {paid, comp, pending}, is_gift+gift_message, assigned_grower_id. Queues `subscriber_admin_welcome` email.
+- `_public_application` now surfaces `created_by_admin` + `onboarding_path` (`admin_application` | `direct` | `self_serve`) so the UI can render the correct status pill.
+- Frontend:
+  - New `ManualGrowerModal.jsx` with mode toggle (Submit Application vs Bypass & Add Directly). Application mode shows experience/story sections; direct mode shows founding-grower checkbox + capacity + payment split + start date. Success panel renders temp_password (with copy button) and status pill.
+  - New `ManualSubscriberModal.jsx` with plan dropdown (active plans), duration, optional assigned-grower dropdown (filtered to active/approved), full delivery address, payment_status select, gift toggle + message.
+  - `ConsoleGrowers.jsx`: new "Add manually" button alongside "Invite a Grower".
+  - `ConsoleSubscriptions.jsx`: new "Add subscriber manually" button on the Subscribers sub-tab.
+- Testing: iteration_11.json — backend pytest 14/14 PASS on new `test_manual_entry.py`; both grower flows (Application + Direct) verified end-to-end on Playwright; subscriber modal verified after dropdown fix (grower options now resolve to `g.user.id` not `g.id`). 46 leftover test users + related rows purged.
+
+
 ## Code review cleanup (23 Jun 2026, post Phase H+) ✅
 - 🔴 **Security**: hardcoded test credentials in `test_grower_portal.py` moved into env-driven helpers (`grower_fixture_credentials`, `subscriber_fixture_credentials` in `_helpers.py`). Dev defaults retained for local convenience; CI / prod must supply `TEST_GROWER_EMAIL/PASSWORD`, `TEST_SUBSCRIBER_EMAIL/PASSWORD`.
 - 🔴 **Security**: Admin Test-Mode impersonation token migrated from `localStorage` → `sessionStorage` in `api.js` + `TestLoginPage.jsx`. Tab-scoped storage limits XSS persistence and matches the "one test session per tab" design intent. httpOnly cookies remain the primary auth surface for normal users.
