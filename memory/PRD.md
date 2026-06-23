@@ -1,6 +1,30 @@
 # PRD — Heritage Bloom Club
 
 
+## Phase E / M2 — Territory CRUD + Interactive NZ Map (23 Jun 2026) ✅ NEW
+- New backend module `/app/backend/territories.py` (370 lines) keeps server.py lean. Idempotently seeds one default territory per NZ region on first admin GET.
+- Endpoints:
+  - `GET /api/admin/territories?region=&status=&include_archived=` — returns enriched list (current_subscribers, waitlist_count, revenue_nzd, available_spaces, capacity_used_pct) + totals tiles + nz_regions.
+  - `POST /api/admin/territories` — create with duplicate-name-per-region guard.
+  - `GET /api/admin/territories/{id}` — single territory.
+  - `PATCH /api/admin/territories/{id}` — partial update (status, color, sticker, capacities, delivery_days, growers, notes).
+  - `POST /api/admin/territories/{id}/archive` + `/unarchive` — soft archive.
+  - `DELETE /api/admin/territories/{id}` — hard delete only when no subscriptions reference it; otherwise 400.
+  - `POST /api/admin/territories/{id}/assign-grower` + `/remove-grower` — primary OR backup role.
+  - `POST /api/admin/territories/merge` — merges source ids into a new target, redirects subscriptions + waitlist, archives sources, sums capacities.
+  - `GET /api/public/territory-map` — public-safe (admin fields excluded).
+- New frontend page `ConsoleTerritory.jsx` (665 lines, 9 sub-components):
+  - 5 stats tiles (territories / active / waitlist / subscribers / revenue)
+  - Search input + region filter + status filter + 'Include archived' toggle
+  - 50/50 grid: NZTerritoryMap (clickable region pins toggle the filter) on the left, region-grouped territory cards on the right
+  - Each card: sticker badge with colour-tinted frame, name, region, status pill, subscriber count, capacity progress bar
+  - Editor modal: full field set including a 10-sticker grid picker, native colour picker, capacity controls (subscribers/weekly/fortnightly/monthly/seasonal), 7 delivery-day chips, primary grower select, backup growers checkbox list, notes
+  - Merge mode: toggle, multi-select cards across regions, summary modal, merge action
+  - New territory modal with the same field set
+- 10 stained-glass sticker assets compressed to WebP (~5-12 KB each) under `/app/frontend/public/territory-stickers/` (keys: bloom, bud, petal, garden, leaf, trophy, ribbon, blossom, delivery, bouquet) sourced from the user-provided cropasaurus-pack.
+- Testing: iteration_12.json — backend pytest 17/17 PASS on new `tests/test_territories.py`; frontend 100% PASS on all M2 flows (map click toggles filter, CRUD, archive/unarchive, hard delete, merge with capacity summing, sticker picker, capacity bar). One LOW-priority `<span>-inside-<option>` React warning was fixed post-test by inlining the option label into a template literal.
+
+
 ## Phase M1 — Manual Grower & Subscriber Entry (23 Jun 2026) ✅ NEW
 - Backend: 3 new admin endpoints
   - `POST /api/admin/growers/manual-application` — admin pre-fills application on grower's behalf; creates user (must_change_password=true) + draft application with `created_by_admin=true` + progress doc with stage3_unlocked=true. Returns temp_password + application_id.

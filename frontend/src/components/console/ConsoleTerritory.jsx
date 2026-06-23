@@ -484,7 +484,10 @@ function TerritoryEditor({ territory, growers, nzRegions, onClose, onSaved }) {
             <Field label="Primary grower">
               <select value={form.primary_grower_id} onChange={(e) => set("primary_grower_id", e.target.value)} className="bloom-input" data-testid="editor-primary-grower">
                 <option value="">Unassigned</option>
-                {growers.map((g) => <option key={g.id} value={g.id}>{g.name} · {g.farm_name || g.region}</option>)}
+                {growers.map((g) => {
+                  const label = `${g.name} · ${g.farm_name || g.region || ""}`;
+                  return <option key={g.id} value={g.id}>{label}</option>;
+                })}
               </select>
             </Field>
             <Field label={`Backup growers (${form.backup_grower_ids.length})`}>
