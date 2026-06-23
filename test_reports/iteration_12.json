@@ -1,0 +1,33 @@
+{
+  "summary": "Phase M2 (Territory CRUD + interactive NZ map editor) — full end-to-end verified. Backend pytest 17/17 PASS on /app/backend/tests/test_territories.py. Frontend Playwright covered: 17 territory cards render (16 seeded + Upper Hutt), 5 stats tiles, region/status filters, map pin click toggling region filter (Wellington pin -> filter='Wellington' showing 2 cards; second click clears -> 17 cards), new-territory modal create flow with sticker selection, duplicate-name inline error ('A territory with this name already exists in that region.'), editor modal opens with all expected fields (editor-color, sticker-picker with 10 swatches, cap-subs, editor-delivery-days, editor-primary-grower, editor-save, editor-archive, editor-delete) all pre-filled, PATCH save round-trip, archive (card disappears from default list, returns with 'Include archived'), unarchive restores it, hard delete removes territory completely, merge flow (select 2 sources -> merge modal -> sources archived + new target with summed capacity appears), and capacity-bar renders with 0% width on Upper Hutt (capacity=40, subscribers=0).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "TerritoryEditor (Primary grower select)", "issue": "React hydration warning: '<span> cannot be a child of <option>' originating at ConsoleTerritory.jsx line 487. The grower <option> children interpolate multiple variables (e.g. `${g.name} — ${g.farm_name || g.region}`) which React's dev tooling wraps in a span. Same bug pattern reported in iteration_11 for ManualSubscriberModal. Functional impact: none observed (select still works), but it pollutes the console.", "selector": "[data-testid='editor-primary-grower'] option", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_territories.py",
+    "/app/test_reports/pytest/territories_results.xml"
+  ],
+  "action_items": [
+    "Cosmetic: in ConsoleTerritory.jsx line ~487, change grower <option> children to a single template literal string (e.g. `{`${g.name} — ${g.farm_name || g.region}`}`) to silence the React hydration warning '<span> cannot be a child of <option>'. Same fix pattern as iteration_11 recommended for ManualSubscriberModal."
+  ],
+  "critical_code_review_comments": [
+    "ConsoleTerritory.jsx is 665 lines — within the 700-line guideline but the file packs 6 components (ConsoleTerritory main, TerritoryCard, TerritorySticker, TerritoryEditor, NewTerritoryModal, StickerPicker, CapField, Field, Tile). Splitting into ./territory/{ConsoleTerritory,TerritoryCard,TerritoryEditor,NewTerritoryModal}.jsx would improve maintainability.",
+    "territories.py backend module: well-structured with 10 admin endpoints + 1 public endpoint, _enrich_territory aggregator, idempotent seed, soft-archive semantics, merge with auto-redirect. _id exclusion handled correctly (uses Pydantic models). No critical issues.",
+    "Merge endpoint correctly archives sources and sets merged_into pointer; target capacity is summed. Public /api/public/territory-map correctly excludes admin-only fields (notes, primary_grower_id) — verified by test_public_map_excludes_admin_fields.",
+    "Capacity bar logic in TerritoryCard: shows bar only when capacity_subscribers > 0; with 0 subscribers, width: 0% (no visible fill) — matches spec. ✅",
+    "Sticker swatches: all 10 keys (bloom, bud, petal, garden, leaf, trophy, ribbon, blossom, delivery, bouquet) render in the picker; each is loaded from /territory-stickers/{key}.webp — verified all 10 present in editor sticker grid."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (17/17)", "frontend": "100% on all M2 flows (map click filter toggle, CRUD, archive/unarchive, delete, merge, sticker picker, capacity bar)"},
+  "test_credentials": "Admin heritagebloomclub@gmail.com / BloomAdmin2026! via /api/auth/login cookie session.",
+  "seed_data_creation": "Cleaned up all test artifacts: Pytest*, MergeA/B, Merged Canterbury, MergeUI A/B, Merged Tasman UI all deleted. Final state: 16 seeded NZ regions + manually-created 'Upper Hutt' (Wellington sub-region) — 17 territories remain as expected.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Phase M2 backend regression lives in /app/backend/tests/test_territories.py (17 tests, ~2.8s). Frontend Territory tab is at /admin (click [data-testid='console-tab-territory']). Map pins are <button data-testid='map-pin-<region-lowercase>'> with text 'Region · count' — clicking sets [data-testid='territory-region-filter'] value; clicking same pin again clears it. Editor (data-testid='territory-editor-modal') exposes: editor-color, sticker-picker (10 sticker-<key> swatches), cap-subs, editor-delivery-days, editor-primary-grower, editor-save, editor-archive (or editor-unarchive when already archived), editor-delete. The duplicate-name guard returns 400 from POST /api/admin/territories with message 'A territory with this name already exists in that region.' and is rendered inline (no specific data-testid).",
+  "rca_of_the_issue": "Cosmetic React warning only: TerritoryEditor primary grower <select> renders <option>{g.name} — {g.farm_name || g.region}</option> with multiple interpolations; React DevTools wraps these in a <span>, which is invalid HTML inside <option>. Same root cause as iteration_11 ManualSubscriberModal warning. Fix: collapse to a single template literal child."
+}

@@ -1895,6 +1895,10 @@ async def root():
 # Attach Phase B Subscription Engine routes BEFORE including the router
 attach_subscriptions(api, db, require_admin, get_current_user, hash_password, create_access_token)
 
+# Attach Phase E / M2 Territory management routes
+from territories import attach_territories  # noqa: E402
+attach_territories(api, db, require_admin)
+
 app.include_router(api)
 # Note: must be before app.include_router
 
