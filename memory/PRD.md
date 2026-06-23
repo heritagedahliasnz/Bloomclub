@@ -88,7 +88,16 @@ HomePage, How It Works, Subscribe, Meet the Growers, Territory Map, Become a Gro
 - Wired into `/subscribe` wizard (Size + Payment steps), CheckoutReturn welcome, SubscriberPage sidebar + dashboard hero + sticker grid + deliveries table + welcome toast
 - StatusIcon component falls back to Lucide icons cleanly if registry hasn't loaded yet
 
-## Phase H+ Photo Upload + Preview view (23 Jun 2026) ✅ NEW
+## Phase H+ Public Single Grower Page (23 Jun 2026) ✅ NEW
+- New route `/growers/:slug` with `PublicGrowerPage.jsx` (270 lines, single-purpose component)
+- Resolves slug as either `grower_profiles.id` OR `grower_profiles.grower_id` (backend already supported both)
+- Renders: hero photo (4/5), farm name, display name, location, tagline (in quotes), full story, varieties pills, gallery grid, NZ stained-glass map with region highlighted, Instagram handle, website link, and a CTA card linking to /subscribe and back to /growers
+- Graceful states: loading, ready, not_found (with friendly empty state and back link)
+- `GrowersPage` now fetches `/api/public/growers/published` in parallel and turns published growers' cards into clickable `<Link>` elements with a 'View profile →' affordance (group-hover expand)
+- iteration_10.json: backend 17/17 PASS, frontend 100% PASS (17 data-testids verified, listing→detail click-through verified, /growers/non-existent-id renders not_found state)
+- Minor test-isolation fix in `test_phase_h.py::test_get_creates_default_profile` (now pre-unpublishes fixture before asserting default state)
+
+## Phase H+ Photo Upload + Preview view (23 Jun 2026) ✅
 - **Drag-and-drop photo upload** in the Grower Profile Editor for Hero + Gallery
   - Server-side PIL pipeline: max 1920px long edge + WebP quality 82 + 12 MB upload cap
   - Returns optimised data URL, slots directly into `hero_photo_url` / `gallery_urls[]`

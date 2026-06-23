@@ -47,6 +47,8 @@ def grower_id(admin_session: requests.Session) -> str:
 # --------------------- Grower Profile Editor ---------------------
 class TestGrowerProfile:
     def test_get_creates_default_profile(self, admin_session, grower_id):
+        # Ensure isolated starting state - other suites may leave this grower published.
+        admin_session.post(f"{BASE_URL}/api/admin/growers/{grower_id}/unpublish")
         r = admin_session.get(f"{BASE_URL}/api/admin/growers/{grower_id}/profile")
         assert r.status_code == 200, r.text
         data = r.json()
