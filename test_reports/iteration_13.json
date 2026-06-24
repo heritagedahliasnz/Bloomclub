@@ -1,0 +1,64 @@
+{
+  "summary": "Mobile drawer fix + Admin EDIT capability audit. Mobile layout verified on iPhone XR (414x896) and Android (360x740): desktop sidebar hidden, mobile topbar visible with hamburger + active section label + logout icon, drawer opens with backdrop and animate-slideIn, backdrop tap closes drawer, nav tap closes drawer + switches section. Desktop 1280x800: sidebar returns, topbar hidden. Backend admin-edit pytest 7/7 PASS covering: grower profile PATCH + publish + unpublish + public list cross-check, application decision flow (draft -> approved, status verified), territory PATCH (color, sticker_key, capacity, delivery_days), subscription plan PATCH (name + price_nzd), media PATCH (title/tags), etchery note POST/PATCH/DELETE, waitlist status POST. All mutations reverted to original values after assertions.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "AdminPage.jsx (drawer + sidebar share data-testids)",
+        "issue": "Both the desktop <aside data-testid='console-sidebar'> (class 'hidden lg:flex') and the mobile <aside data-testid='console-drawer'> render <button data-testid='console-tab-{id}'> with identical testids. On mobile the desktop aside is in DOM (display:none) so Playwright locators match BOTH elements; first match resolves to the hidden desktop button, breaking automated UI tests. Workaround used in test: query the drawer first; better fix: scope the testids (e.g. 'console-drawer-tab-growers' inside the drawer body) or unmount the desktop aside on small viewports.",
+        "selector": "[data-testid='console-tab-growers']",
+        "priority": "LOW"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "gap_report_public_website_cms": {
+    "summary": "The admin console can EDIT data records (growers, applications, territories, plans, media, etchery notes, waitlist) but CANNOT edit any of the public marketing website copy. All public copy is hardcoded React JSX.",
+    "not_editable_via_admin": [
+      "HomePage hero/sections — /app/frontend/src/pages/HomePage.jsx (213 lines, six hardcoded <h2> sections including hero headline, 'A different way to do flowers.', 'Meet our growers.', 'Join the waitlist.', etc.)",
+      "AboutPage copy — /app/frontend/src/pages/AboutPage.jsx (40 lines, hardcoded 'An heirloom flower society.' heading + body)",
+      "BecomeAGrowerPage copy — /app/frontend/src/pages/BecomeAGrowerPage.jsx (70 lines, hardcoded 'Grow with us.', 'From curiosity to Founding Grower.', step list, CTAs)",
+      "Chapter content (ChapterBlocks.jsx, 427 lines) — chapters/blocks consumed by the grower training portal are entirely hardcoded; no /api/admin/chapters CRUD",
+      "Public Growers page intro / Territories page intro / How It Works / Subscribe page copy — all hardcoded",
+      "Public footer text + navigation labels — hardcoded in Layout/Header components",
+      "Brand assets (logos, swatches) — defined in /app/frontend/src/lib/brandAssets.js (no admin upload UI)"
+    ],
+    "editable_via_admin_today": [
+      "Grower profile fields (farm_name, tagline, region, bio, photos, is_published) via /api/admin/growers/{app_id}/profile",
+      "Territory cards (name, region, color, sticker_key, capacity, delivery_days, status) via /api/admin/territories/{id}",
+      "Subscription plans (name, price_nzd, frequency, status) via /api/admin/subscription-plans/{id}",
+      "Media assets (name, tags, description) via /api/admin/media/{id}",
+      "Etchery notes (title, body, category) via /api/admin/etchery/notes/{id}",
+      "Applications status (decision flow) via /api/admin/applications/{id}/decision",
+      "Waitlist entry status via /api/admin/waitlist/{id}/status"
+    ],
+    "recommendation": "Plan a CMS-style content editor (Phase N candidate). Suggested minimal scope: a 'Site Content' admin tab backed by a key/value collection (e.g. site_content { key: 'home.hero.headline', value: '...' }) and a 7-page editor (Home, About, Become-a-Grower, Growers index, Territories index, How-It-Works, Footer). Chapter content should remain a separate dedicated editor because it has structured block schemas."
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_admin_edits.py",
+    "/app/test_reports/pytest/admin_edits_results.xml"
+  ],
+  "action_items": [
+    "Build a CMS-style 'Site Content' admin section so the team can edit hero/about/become-a-grower/footer copy without code changes (user's intent behind 'edit the website').",
+    "Scope the mobile drawer's nav-button data-testids (e.g. prefix them with 'drawer-' inside the drawer aside, or stop rendering the desktop sidebar on small viewports) so automated tests can target the visible button unambiguously.",
+    "Optional: expose the application_id on the /api/admin/growers list response so frontends/tests don't need a second /api/admin/applications call to map user -> application."
+  ],
+  "critical_code_review_comments": [
+    "AdminPage.jsx is clean (155 LoC) and the drawer pattern is correct (lg:hidden + slideIn keyframe + backdrop + auto-close via pickSection). One smell: sidebarBody is rendered TWICE in DOM on mobile (inside both the hidden desktop aside and the drawer), so every nav button has a duplicate data-testid. Either unmount the desktop aside via a media-query state, or pass a 'scope' prop that prefixes testids.",
+    "Grower profile PATCH endpoint requires the APPLICATION id, but the /api/admin/growers list does NOT include application.id (returned as null). Frontend GrowerProfileEditor must therefore call /api/admin/applications separately to resolve the id — confirm this is being done; otherwise editor would 404.",
+    "Application decision endpoint accepts {status: 'approved'} (NOT {decision: 'approved'}). The Pydantic model rejects the latter with 422. Confirm AdminApplications.jsx posts the correct field name.",
+    "Waitlist status enum is strictly ['new', 'invited', 'subscribed', 'declined']. The UI must constrain its dropdown to those four values; any other status (e.g. 'waitlisted') is rejected with 422.",
+    "No admin CMS for public-facing pages — confirmed gap. All landing/about/become-a-grower/footer copy is hardcoded JSX. User's 'edit the website' wording is currently NOT satisfied for marketing pages."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_admin_edits.py (new regression suite, 7 tests)"
+  ],
+  "success_rate": {"backend": "100% (7/7 admin-edit endpoints)", "frontend": "100% mobile layout flows (iPhone XR + Android + Desktop)"},
+  "test_credentials": "Admin heritagebloomclub@gmail.com / BloomAdmin2026! (cookie session)",
+  "seed_data_creation": "All mutations reverted: territory[0] (Auckland) restored to color #A878D4 + sticker bloom + cap 0 + delivery_days []; plan[0] (Small Weekly) restored to $65; media[0] (Delivery Schedule) name+tags+description restored; ephemeral etchery note deleted; grower profile (Stage3 UI Farm) restored; waitlist[0] status returned to original 'invited'. Application 882b3c77 was promoted from draft -> approved as a forward-only side effect (no safe revert).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Regression suite: pytest /app/backend/tests/test_admin_edits.py (~2s, 7/7). Grower profile editor expects APPLICATION_ID, not user_id. Admin decision endpoint expects {status: 'approved'} body. Waitlist status enum: new/invited/subscribed/declined. Mobile drawer has duplicate data-testids — when writing Playwright tests at <1024px viewport, scope your locator to '[data-testid=\"console-drawer\"] [data-testid=\"console-tab-...\"]' to avoid the hidden desktop sidebar.",
+  "rca_of_the_issue": "Mobile bug (sidebar locked at 256px squeezing content to ~100px) is FIXED: the new AdminPage.jsx hides the 'lg:flex' aside below the lg breakpoint (1024px) and substitutes a fixed top bar + slide-in drawer overlay; main content uses flex-1 min-w-0 with px-4 sm:px-6 lg:px-12. Verified via Playwright at 414x896 (main bbox = 414px wide), 360x740 (main bbox = 360px wide), and 1280x800 (sidebar reappears, topbar hidden). The only residual smell is the duplicate data-testid attributes between the still-mounted desktop aside (display:none on mobile) and the drawer — see action items."
+}
