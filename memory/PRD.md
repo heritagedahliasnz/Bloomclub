@@ -1,6 +1,17 @@
 # PRD — Heritage Bloom Club
 
 
+## Etchery Partnership EP-1 — Scaffold (24 Jun 2026) ✅ NEW
+- New top-level admin tab **"Etchery Partnership"** (Handshake icon) between Territory and Media Library.
+- 9-section sub-nav: Dashboard · Plant Tags · Tag Orders · Watering Block Program · Grower Watering Database · Supplies · Financials · Reports · Etchery Notes.
+- **Dashboard panel**: 4 widget groups (Plant Tags, Watering Blocks, Supplies, Financial Summary) with all tiles in place. Numbers are zero/placeholder until E2-E4 modules populate them.
+- **Etchery Notes**: full CRUD wired today — create / list / filter by category (Production · Design · Supply · Meeting · Block Development · General) / edit / delete. Each note stores title, body, author, timestamps. Use as a shared partnership log immediately.
+- **All other 7 sections**: rich placeholder panels describing the upcoming functionality + checklist of fields/features, so the user knows what's coming in E2 (Plant Tags + Tag Orders), E3 (Watering Blocks + Grower DB), E4 (Supplies + Financials + Reports).
+- Backend: new `/app/backend/etchery.py` module (110 LoC) with `attach_etchery(api, db, require_admin)` wiring 5 endpoints: GET /admin/etchery/dashboard, GET/POST/PATCH/DELETE /admin/etchery/notes.
+- Frontend: new `/app/frontend/src/components/console/ConsoleEtchery.jsx` (~350 LoC) keeps all panels in one file so the framework is easy to extend module-by-module.
+- Smoke tested: dashboard renders, sub-nav switches between all 9 sections, notes CRUD works via curl.
+
+
 ## Phase E / M2 — Territory CRUD + Interactive NZ Map (23 Jun 2026) ✅ NEW
 - New backend module `/app/backend/territories.py` (370 lines) keeps server.py lean. Idempotently seeds one default territory per NZ region on first admin GET.
 - Endpoints:
