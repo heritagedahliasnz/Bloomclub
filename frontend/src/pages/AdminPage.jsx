@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { LayoutDashboard, Users, FileText, Mail, Map, Image, Settings, LogOut, ChevronRight, BadgeDollarSign, TestTube, Handshake, Menu, X } from "lucide-react";
@@ -32,6 +32,20 @@ export default function AdminPage() {
   const navigate = useNavigate();
   const [active, setActive] = useState("overview");
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== "undefined" ? window.matchMedia("(min-width: 1024px)").matches : true
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const mql = window.matchMedia("(min-width: 1024px)");
+    const onChange = (e) => {
+      setIsDesktop(e.matches);
+      if (e.matches) setDrawerOpen(false);
+    };
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, []);
   const Section = (SECTIONS.find((s) => s.id === active) || SECTIONS[0]).component;
   const activeLabel = (SECTIONS.find((s) => s.id === active) || SECTIONS[0]).label;
 
@@ -97,38 +111,42 @@ export default function AdminPage() {
 
   return (
     <div className="club-theme min-h-screen flex" data-testid="club-console">
-      {/* Mobile top bar (hidden on lg+) */}
-      <header className="lg:hidden fixed top-0 inset-x-0 z-40 h-14 border-b border-[var(--bloom-border)] bg-[var(--bloom-bg)] flex items-center justify-between px-4" data-testid="console-mobile-topbar">
-        <button onClick={() => setDrawerOpen(true)} className="p-2 -ml-2" data-testid="console-drawer-open" aria-label="Open menu">
-          <Menu size={20} strokeWidth={1.5} />
-        </button>
-        <div className="flex items-center gap-2 min-w-0">
-          <img src={BRAND_ASSETS.logo_circle} alt="" className="w-7 h-7 object-contain shrink-0" />
-          <div className="font-serif text-base truncate">{activeLabel}</div>
-        </div>
-        <button onClick={onLogout} className="p-2 -mr-2 text-[var(--bloom-ink-muted)]" aria-label="Sign out" data-testid="console-mobile-logout">
-          <LogOut size={18} strokeWidth={1.5} />
-        </button>
-      </header>
+      {/* Mobile top bar (only when not desktop) */}
+      {!isDesktop && (
+        <header className="fixed top-0 inset-x-0 z-40 h-14 border-b border-[var(--bloom-border)] bg-[var(--bloom-bg)] flex items-center justify-between px-4" data-testid="console-mobile-topbar">
+          <button onClick={() => setDrawerOpen(true)} className="p-2 -ml-2" data-testid="console-drawer-open" aria-label="Open menu">
+            <Menu size={20} strokeWidth={1.5} />
+          </button>
+          <div className="flex items-center gap-2 min-w-0">
+            <img src={BRAND_ASSETS.logo_circle} alt="" className="w-7 h-7 object-contain shrink-0" />
+            <div className="font-serif text-base truncate">{activeLabel}</div>
+          </div>
+          <button onClick={onLogout} className="p-2 -mr-2 text-[var(--bloom-ink-muted)]" aria-label="Sign out" data-testid="console-mobile-logout">
+            <LogOut size={18} strokeWidth={1.5} />
+          </button>
+        </header>
+      )}
 
-      {/* Desktop sidebar — unchanged */}
-      <aside
-        className="hidden lg:flex w-64 flex-shrink-0 border-r border-[var(--bloom-border)] bg-[var(--bloom-bg)] sticky top-0 self-start h-screen flex-col"
-        data-testid="console-sidebar"
-      >
-        {sidebarBody}
-      </aside>
+      {/* Desktop sidebar — mounted ONLY when desktop, so testids stay unique */}
+      {isDesktop && (
+        <aside
+          className="flex w-64 flex-shrink-0 border-r border-[var(--bloom-border)] bg-[var(--bloom-bg)] sticky top-0 self-start h-screen flex-col"
+          data-testid="console-sidebar"
+        >
+          {sidebarBody}
+        </aside>
+      )}
 
       {/* Mobile drawer */}
-      {drawerOpen && (
+      {!isDesktop && drawerOpen && (
         <>
           <div
-            className="lg:hidden fixed inset-0 z-40 bg-[var(--bloom-ink)]/50 backdrop-blur-sm"
+            className="fixed inset-0 z-40 bg-[var(--bloom-ink)]/50 backdrop-blur-sm"
             onClick={() => setDrawerOpen(false)}
             data-testid="console-drawer-backdrop"
           />
           <aside
-            className="lg:hidden fixed top-0 left-0 z-50 w-72 max-w-[85vw] h-full border-r border-[var(--bloom-border)] bg-[var(--bloom-bg)] flex flex-col shadow-2xl animate-[slideIn_.18s_ease-out]"
+            className="fixed top-0 left-0 z-50 w-72 max-w-[85vw] h-full border-r border-[var(--bloom-border)] bg-[var(--bloom-bg)] flex flex-col shadow-2xl animate-[slideIn_.18s_ease-out]"
             data-testid="console-drawer"
           >
             <button
@@ -145,8 +163,8 @@ export default function AdminPage() {
       )}
 
       {/* Main */}
-      <main className="flex-1 min-w-0 pt-14 lg:pt-0" data-testid="console-main">
-        <div className="px-4 sm:px-6 lg:px-12 py-6 lg:py-10">
+      <main className="flex-1 min-w-0" data-testid="console-main">
+        <div className={`px-4 sm:px-6 lg:px-12 py-6 lg:py-10 ${!isDesktop ? "pt-20" : ""}`}>
           <Section />
         </div>
       </main>
