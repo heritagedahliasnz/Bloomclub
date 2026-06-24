@@ -4,12 +4,14 @@ import api from "@/lib/api";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import { MapPin, ArrowRight, Sparkles } from "lucide-react";
+import { useSiteContent } from "@/context/SiteContentContext";
 
 export default function GrowersPage() {
   const [growers, setGrowers] = useState([]);
   const [publishedById, setPublishedById] = useState({}); // keyed by grower_id (application id)
   const [loading, setLoading] = useState(true);
   const [region, setRegion] = useState("");
+  const { t } = useSiteContent();
 
   useEffect(() => {
     Promise.all([
@@ -36,12 +38,12 @@ export default function GrowersPage() {
     <div className="club-theme min-h-screen" data-testid="growers-page">
       <PublicHeader />
       <section className="max-w-7xl mx-auto px-6 md:px-12 pt-20 pb-12">
-        <div className="bloom-divider mb-6">✦ Chapter II · The Network ✦</div>
+        <div className="bloom-divider mb-6">✦ {t("growers.eyebrow", "Chapter II · The Network")} ✦</div>
         <h1 className="font-serif text-5xl md:text-7xl leading-[0.95] max-w-3xl">
-          Meet our <em>growers</em>.
+          {t("growers.headline", "Meet our growers.")}
         </h1>
         <p className="font-serif italic text-xl text-[var(--bloom-ink-soft)] mt-6 max-w-2xl">
-          A small, independent network of flower farms across Aotearoa. Each one shaping the Bloom Club from their own corner of the country.
+          {t("growers.sub", "A small, independent network of flower farms across Aotearoa. Each one shaping the Bloom Club from their own corner of the country.")}
         </p>
         {regions.length > 0 && (
           <div className="mt-10 flex items-center gap-3 flex-wrap" data-testid="growers-filter">

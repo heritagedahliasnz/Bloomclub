@@ -6,10 +6,12 @@ import PublicFooter from "@/components/PublicFooter";
 import WaitlistForm from "@/components/WaitlistForm";
 import { Mail, Sprout, Users, MapPin, ArrowRight, Sparkles } from "lucide-react";
 import { BRAND_ASSETS } from "@/lib/brandAssets";
+import { useSiteContent } from "@/context/SiteContentContext";
 
 export default function HomePage() {
   const [growers, setGrowers] = useState([]);
   const [territories, setTerritories] = useState(null);
+  const { t } = useSiteContent();
 
   useEffect(() => {
     api.get("/public/growers").then(({ data }) => setGrowers(data.growers || []));
@@ -34,19 +36,18 @@ export default function HomePage() {
         />
 
         <h1 className="font-serif italic text-3xl md:text-5xl leading-[1.1] mt-12 md:mt-16 px-2" data-testid="hero-headline">
-          A small, considered subscription<br className="hidden md:block"/> for people who love seasonal flowers,
-          dahlias and the slow craft of growing.
+          {t("home.hero.headline", "A small, considered subscription for people who love seasonal flowers, dahlias and the slow craft of growing.")}
         </h1>
 
         <div className="mt-12 md:mt-14 flex flex-col gap-4 max-w-md mx-auto" data-testid="hero-ctas">
           <Link to="/waitlist" className="bloom-btn bloom-btn-primary justify-center" data-testid="hero-waitlist-cta">
             <Mail size={16} strokeWidth={1.5} />
-            <span>Join the Waitlist</span>
+            <span>{t("home.hero.cta_primary", "Join the Waitlist")}</span>
             <ArrowRight size={16} strokeWidth={1.5} />
           </Link>
           <Link to="/become-a-grower" className="bloom-btn bloom-btn-outline justify-center" data-testid="hero-grower-cta">
             <Sprout size={16} strokeWidth={1.5} />
-            <span>Become a Grower</span>
+            <span>{t("home.hero.cta_secondary", "Become a Grower")}</span>
           </Link>
         </div>
 
@@ -126,7 +127,7 @@ export default function HomePage() {
         <section className="max-w-6xl mx-auto px-5 md:px-8 py-16" data-testid="growers-preview-section">
           <div className="text-center mb-12">
             <div className="bloom-label mb-3">✦ Our network ✦</div>
-            <h2 className="font-serif italic text-3xl md:text-4xl">Meet our growers.</h2>
+            <h2 className="font-serif italic text-3xl md:text-4xl">{t("home.section.growers.heading", "Meet our growers.")}</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {featuredGrowers.map((g) => (
@@ -145,10 +146,9 @@ export default function HomePage() {
       <section className="max-w-3xl mx-auto px-5 md:px-8 py-16" data-testid="waitlist-section">
         <div className="text-center mb-10">
           <div className="bloom-label mb-3">✦ Summer 2027 ✦</div>
-          <h2 className="font-serif italic text-3xl md:text-4xl mb-4">Join the waitlist.</h2>
+          <h2 className="font-serif italic text-3xl md:text-4xl mb-4">{t("home.section.waitlist.heading", "Join the waitlist.")}</h2>
           <p className="font-serif italic text-lg text-[var(--bloom-ink-soft)] max-w-xl mx-auto">
-            Pop your details below and we&rsquo;ll let you know the moment your area opens up.
-            Boxes are limited per region.
+            {t("home.section.waitlist.sub", "Pop your details below and we'll let you know the moment your area opens up. Boxes are limited per region.")}
           </p>
         </div>
         <WaitlistForm />

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import api, { formatApiError } from "@/lib/api";
-import { X, Check, Copy, UserPlus, AlertCircle, FileText, Zap } from "lucide-react";
+import { X, Check, Copy, UserPlus, AlertCircle, FileText, Zap, FileSignature } from "lucide-react";
 
 const NZ_REGIONS = [
   "Northland", "Auckland", "Waikato", "Bay of Plenty", "Gisborne", "Hawke's Bay",
@@ -27,7 +27,7 @@ const EMPTY = {
 };
 
 export default function ManualGrowerModal({ onClose, onCreated }) {
-  const [mode, setMode] = useState("application"); // application | direct
+  const [mode, setMode] = useState("application"); // application | pre_approved | direct
   const [form, setForm] = useState(EMPTY);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
@@ -40,9 +40,9 @@ export default function ManualGrowerModal({ onClose, onCreated }) {
     if (form.name.trim().length < 2 || !form.email.includes("@")) {
       return "Please give a name and a valid email.";
     }
-    if (mode === "direct") {
-      if (!form.farm_name.trim()) return "Farm name is required for direct add.";
-      if (!form.region.trim()) return "Region is required for direct add.";
+    if (mode === "direct" || mode === "pre_approved") {
+      if (!form.farm_name.trim()) return "Farm name is required.";
+      if (!form.region.trim()) return "Region is required.";
     }
     return "";
   };
@@ -54,36 +54,52 @@ export default function ManualGrowerModal({ onClose, onCreated }) {
     if (v) return setErr(v);
     setBusy(true);
     try {
-      const endpoint = mode === "direct"
-        ? "/admin/growers/manual-direct"
-        : "/admin/growers/manual-application";
-      const payload = mode === "direct"
-        ? {
-            name: form.name, email: form.email, phone: form.phone || "",
-            farm_name: form.farm_name, region: form.region,
-            town_city: form.town_city || "", address_line: form.address_line || "",
-            postcode: form.postcode || "",
-            founding_grower: !!form.founding_grower,
-            weekly_capacity_boxes: Number(form.weekly_capacity_boxes) || 0,
-            payment_split_pct: form.payment_split_pct === "" ? null : Number(form.payment_split_pct),
-            start_date: form.start_date || "",
-            admin_notes: form.admin_notes || "",
-          }
-        : {
-            name: form.name, email: form.email, phone: form.phone || "",
-            farm_name: form.farm_name || "", region: form.region || "",
-            town_city: form.town_city || "", address_line: form.address_line || "",
-            postcode: form.postcode || "",
-            ownership: form.ownership || "",
-            years_growing: Number(form.years_growing) || 0,
-            dahlia_years: Number(form.dahlia_years) || 0,
-            growing_area_sqm: Number(form.growing_area_sqm) || 0,
-            target_subscribers: Number(form.target_subscribers) || 0,
-            weekly_capacity_boxes: Number(form.weekly_capacity_boxes) || 0,
-            why_join: form.why_join || "",
-            vision_statement: form.vision_statement || "",
-            admin_notes: form.admin_notes || "",
-          };
+      let endpoint;
+      let payload;
+      if (mode === "direct") {
+        endpoint = "/admin/growers/manual-direct";
+        payload = {
+          name: form.name, email: form.email, phone: form.phone || "",
+          farm_name: form.farm_name, region: form.region,
+          town_city: form.town_city || "", address_line: form.address_line || "",
+          postcode: form.postcode || "",
+          founding_grower: !!form.founding_grower,
+          weekly_capacity_boxes: Number(form.weekly_capacity_boxes) || 0,
+          payment_split_pct: form.payment_split_pct === "" ? null : Number(form.payment_split_pct),
+          start_date: form.start_date || "",
+          admin_notes: form.admin_notes || "",
+        };
+      } else if (mode === "pre_approved") {
+        endpoint = "/admin/growers/manual-pre-approved";
+        payload = {
+          name: form.name, email: form.email, phone: form.phone || "",
+          farm_name: form.farm_name, region: form.region,
+          town_city: form.town_city || "", address_line: form.address_line || "",
+          postcode: form.postcode || "",
+          founding_grower: !!form.founding_grower,
+          weekly_capacity_boxes: Number(form.weekly_capacity_boxes) || 0,
+          payment_split_pct: form.payment_split_pct === "" ? null : Number(form.payment_split_pct),
+          start_date: form.start_date || "",
+          admin_notes: form.admin_notes || "",
+        };
+      } else {
+        endpoint = "/admin/growers/manual-application";
+        payload = {
+          name: form.name, email: form.email, phone: form.phone || "",
+          farm_name: form.farm_name || "", region: form.region || "",
+          town_city: form.town_city || "", address_line: form.address_line || "",
+          postcode: form.postcode || "",
+          ownership: form.ownership || "",
+          years_growing: Number(form.years_growing) || 0,
+          dahlia_years: Number(form.dahlia_years) || 0,
+          growing_area_sqm: Number(form.growing_area_sqm) || 0,
+          target_subscribers: Number(form.target_subscribers) || 0,
+          weekly_capacity_boxes: Number(form.weekly_capacity_boxes) || 0,
+          why_join: form.why_join || "",
+          vision_statement: form.vision_statement || "",
+          admin_notes: form.admin_notes || "",
+        };
+      }
       const { data } = await api.post(endpoint, payload);
       setResult({ ...data, mode });
       onCreated?.(data);
@@ -114,21 +130,29 @@ export default function ManualGrowerModal({ onClose, onCreated }) {
         {!result ? (
           <form onSubmit={submit} className="p-6" data-testid="manual-grower-form">
             {/* Mode toggle */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
               <ModeCard
                 active={mode === "application"}
                 onClick={() => setMode("application")}
                 icon={<FileText size={18} strokeWidth={1.5} />}
                 title="Submit Application"
-                hint="Pre-fill the application on the grower's behalf. They sign in and finish the documents pack."
+                hint="Pre-fill the application on the grower's behalf. They sign in and finish the wizard, then go through review."
                 testId="manual-mode-application"
+              />
+              <ModeCard
+                active={mode === "pre_approved"}
+                onClick={() => setMode("pre_approved")}
+                icon={<FileSignature size={18} strokeWidth={1.5} />}
+                title="Pre-approved (Docs only)"
+                hint="Already approved. They just need to sign in, read the documents, and sign the agreement. Then auto-active."
+                testId="manual-mode-pre-approved"
               />
               <ModeCard
                 active={mode === "direct"}
                 onClick={() => setMode("direct")}
                 icon={<Zap size={18} strokeWidth={1.5} />}
                 title="Bypass &amp; Add Directly"
-                hint="Skip the application entirely. Grower goes straight to the portal as Active."
+                hint="Skip everything. Grower goes straight to the portal as Active. No docs, no signing."
                 testId="manual-mode-direct"
               />
             </div>
@@ -147,7 +171,7 @@ export default function ManualGrowerModal({ onClose, onCreated }) {
 
               <Section title="Location">
                 <Grid cols={2}>
-                  <Field label={mode === "direct" ? "Region *" : "Region"}>
+                  <Field label={mode === "application" ? "Region" : "Region *"}>
                     <select value={form.region} onChange={(e) => set("region", e.target.value)} className="bloom-input" data-testid="manual-grower-region">
                       <option value=""> </option>
                       {NZ_REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
@@ -210,7 +234,10 @@ export default function ManualGrowerModal({ onClose, onCreated }) {
             <div className="mt-6 flex justify-end gap-3">
               <button type="button" onClick={onClose} className="bloom-btn bloom-btn-ghost">Cancel</button>
               <button type="submit" disabled={busy} className="bloom-btn bloom-btn-primary" data-testid="manual-grower-submit">
-                {busy ? "Creating…" : mode === "direct" ? "Add as Active Grower" : "Create Application"}
+                {busy ? "Creating…" :
+                  mode === "direct" ? "Add as Active Grower" :
+                  mode === "pre_approved" ? "Create Pre-approved Grower" :
+                  "Create Application"}
               </button>
             </div>
           </form>
@@ -221,7 +248,9 @@ export default function ManualGrowerModal({ onClose, onCreated }) {
             <p className="text-center font-serif italic text-[var(--bloom-ink-soft)] mb-4">{result.user.email}</p>
             <div className="text-center mb-6">
               <span className="inline-block text-[10px] tracking-[0.2em] uppercase px-3 py-1 border border-[var(--bloom-border)] bg-[var(--bloom-surface)]" data-testid="manual-grower-status-pill">
-                {result.mode === "direct" ? "Active Grower" : "Application Created by Admin / Awaiting Grower Review"}
+                {result.mode === "direct" ? "Active Grower" :
+                 result.mode === "pre_approved" ? "Pre-approved · Awaiting Document Signing" :
+                 "Application Created by Admin / Awaiting Grower Review"}
               </span>
             </div>
 

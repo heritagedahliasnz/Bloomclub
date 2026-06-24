@@ -3,6 +3,7 @@ import "@/App.css";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { IconRegistryProvider } from "@/components/StatusIcon";
+import { SiteContentProvider } from "@/context/SiteContentContext";
 import LoginPage from "@/pages/LoginPage";
 import RegisterPage from "@/pages/RegisterPage";
 import PortalPage from "@/pages/PortalPage";
@@ -68,6 +69,7 @@ function App() {
     <div className="App">
       <AuthProvider>
         <IconRegistryProvider>
+          <SiteContentProvider>
           <BrowserRouter>
           <Routes>
             {/* Public Bloom Club site */}
@@ -103,6 +105,7 @@ function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
           </BrowserRouter>
+          </SiteContentProvider>
         </IconRegistryProvider>
       </AuthProvider>
     </div>

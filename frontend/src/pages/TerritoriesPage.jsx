@@ -5,10 +5,12 @@ import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import NZTerritoryMap from "@/components/NZTerritoryMap";
 import { MapPin } from "lucide-react";
+import { useSiteContent } from "@/context/SiteContentContext";
 
 export default function TerritoriesPage() {
   const [data, setData] = useState({ regions: [], total_growers: 0, total_waitlist: 0 });
   const [activeRegion, setActiveRegion] = useState(null);
+  const { t } = useSiteContent();
   useEffect(() => {
     api.get("/public/territories").then(({ data }) => setData(data));
   }, []);
@@ -17,10 +19,10 @@ export default function TerritoriesPage() {
     <div className="club-theme min-h-screen" data-testid="territories-page">
       <PublicHeader />
       <section className="max-w-7xl mx-auto px-6 md:px-12 pt-20 pb-12">
-        <div className="bloom-divider mb-6">✦ Chapter V · Territory ✦</div>
-        <h1 className="font-serif text-5xl md:text-7xl leading-[0.95] max-w-3xl">Where we <em>bloom</em>.</h1>
+        <div className="bloom-divider mb-6">✦ {t("territories.eyebrow", "Chapter III · Aotearoa")} ✦</div>
+        <h1 className="font-serif text-5xl md:text-7xl leading-[0.95] max-w-3xl">{t("territories.headline", "Our corners of the country.")}</h1>
         <p className="font-serif italic text-xl text-[var(--bloom-ink-soft)] mt-6 max-w-2xl">
-          A living map of our growing network across Aotearoa. One carefully chosen region at a time.
+          {t("territories.sub", "The Bloom Club grows region by region. Each territory has its own grower, its own season, and its own rhythm.")}
         </p>
         <div className="mt-10 flex flex-wrap items-end gap-x-10 gap-y-4">
           <Stat n={data.total_growers} l="growers in network" />

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import { ArrowRight, Check } from "lucide-react";
+import { useSiteContent } from "@/context/SiteContentContext";
 
 const PILLARS = [
   { title: "Starter package", body: "Every approved grower receives a starter package with packaging, promotional materials for your farm, and our guide to how we do things." },
@@ -20,18 +21,18 @@ const STEPS = [
 ];
 
 export default function BecomeAGrowerPage() {
+  const { t } = useSiteContent();
   return (
     <div className="club-theme min-h-screen" data-testid="become-grower-page">
       <PublicHeader />
       <section className="max-w-7xl mx-auto px-6 md:px-12 pt-20 pb-12">
-        <div className="bloom-divider mb-6">✦ Chapter IV · For Growers ✦</div>
-        <h1 className="font-serif text-5xl md:text-7xl leading-[0.95] max-w-3xl">Grow <em>with</em> us.</h1>
+        <div className="bloom-divider mb-6">✦ {t("grower.eyebrow", "Chapter I · Become a Grower")} ✦</div>
+        <h1 className="font-serif text-5xl md:text-7xl leading-[0.95] max-w-3xl">{t("grower.headline", "Grow with us.")}</h1>
         <p className="font-serif italic text-xl text-[var(--bloom-ink-soft)] mt-6 max-w-2xl">
-          Heritage handles the brand, customer experience and subscriptions. You harvest, pack and deliver
-          from your own region, and get paid for it.
+          {t("grower.sub", "We're carefully accepting Founding Growers one region at a time. If you grow with care, we'd love to talk.")}
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/register" className="bloom-btn bloom-btn-primary" data-testid="apply-cta">Apply now <ArrowRight size={14} /></Link>
+          <Link to="/register" className="bloom-btn bloom-btn-primary" data-testid="apply-cta">{t("grower.cta", "Begin your application")} <ArrowRight size={14} /></Link>
           <Link to="/login" className="bloom-btn bloom-btn-outline" data-testid="signin-cta">Existing grower sign in</Link>
         </div>
       </section>

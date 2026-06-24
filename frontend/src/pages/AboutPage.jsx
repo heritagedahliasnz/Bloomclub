@@ -2,18 +2,20 @@ import React from "react";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import { BRAND_ASSETS } from "@/lib/brandAssets";
+import { useSiteContent } from "@/context/SiteContentContext";
 
 export default function AboutPage() {
+  const { t } = useSiteContent();
   return (
     <div className="club-theme min-h-screen" data-testid="about-page">
       <PublicHeader />
       <section className="max-w-4xl mx-auto px-6 md:px-12 pt-20 pb-16">
         <div className="bloom-divider mb-6">✦ The Manifesto ✦</div>
-        <h1 className="font-serif text-5xl md:text-7xl leading-[0.95]">An <em>heirloom</em> flower society.</h1>
+        <h1 className="font-serif text-5xl md:text-7xl leading-[0.95]">{t("about.headline", "An heirloom flower society.")}</h1>
         <div className="mt-12 grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-8 space-y-6 font-serif text-lg text-[var(--bloom-ink)] leading-[1.85]">
             <p className="italic text-2xl text-[var(--bloom-brand)]">
-              "The Heritage Bloom Club isn't just a flower subscription. It's a way of reconnecting people with local flower farms."
+              {t("about.body", "Heritage Bloom Club is a slow, considered flower subscription. We work with a small network of independent growers across Aotearoa to bring you seasonal, locally-grown blooms.")}
             </p>
             <p>
               Customers sign up to receive a seasonal bloom box filled with freshly picked dahlias and complementary flowers,

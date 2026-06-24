@@ -874,6 +874,26 @@ class ManualGrowerDirectIn(BaseModel):
     admin_notes: Optional[str] = ""
 
 
+class ManualGrowerPreApprovedIn(BaseModel):
+    """Admin adds a PRE-APPROVED grower. They skip the application wizard and
+    review process, but still must read the documents and sign the Founding
+    Grower agreement on first sign-in. Status sits at 'approved' until they
+    finish signing, then auto-promotes to 'active'."""
+    name: str = Field(min_length=2, max_length=120)
+    email: EmailStr
+    phone: Optional[str] = ""
+    farm_name: str = Field(min_length=1, max_length=180)
+    region: str = Field(min_length=1, max_length=80)
+    town_city: Optional[str] = ""
+    address_line: Optional[str] = ""
+    postcode: Optional[str] = ""
+    founding_grower: bool = False
+    weekly_capacity_boxes: Optional[int] = 0
+    payment_split_pct: Optional[int] = None
+    start_date: Optional[str] = ""
+    admin_notes: Optional[str] = ""
+
+
 @api.post("/admin/growers/manual-application")
 async def admin_manual_grower_application(payload: ManualGrowerApplicationIn, admin: dict = Depends(require_admin)):
     """Create a grower account + pre-filled application on the grower's behalf.
@@ -1069,6 +1089,95 @@ async def admin_manual_grower_direct(payload: ManualGrowerDirectIn, admin: dict 
         "application_id": app_doc["id"],
         "profile_id": profile_doc["id"],
         "status": "active_grower",
+    }
+
+
+@api.post("/admin/growers/manual-pre-approved")
+async def admin_manual_grower_pre_approved(payload: ManualGrowerPreApprovedIn, admin: dict = Depends(require_admin)):
+    """Create a pre-approved grower. They skip the application wizard but must
+    read the documents and sign before becoming active. On first sign-in they
+    land on Stage 3 (Sign & Activate). Signing the last required document flips
+    their status from 'approved' to 'active' via the existing signature handler.
+    """
+    email = payload.email.lower().strip()
+    existing = await db.users.find_one({"email": email})
+    if existing:
+        raise HTTPException(status_code=400, detail="An account with this email already exists.")
+
+    temp_password = _generate_temp_password()
+    now = utcnow_iso()
+    user_doc = {
+        "id": str(uuid.uuid4()),
+        "name": payload.name.strip(),
+        "email": email,
+        "password_hash": hash_password(temp_password),
+        "role": "grower",
+        "phone": (payload.phone or "").strip(),
+        "farm_name": payload.farm_name.strip(),
+        "region": payload.region.strip(),
+        "founding_grower": bool(payload.founding_grower),
+        "created_at": now,
+        "invited_by": admin["id"],
+        "invited_at": now,
+        "must_change_password": True,
+        "created_by_admin": True,
+        "onboarding_path": "pre_approved",
+    }
+    await db.users.insert_one(user_doc)
+
+    prefill = ApplicationData(
+        full_legal_name=payload.name.strip(),
+        phone=(payload.phone or "").strip(),
+        farm_name=payload.farm_name.strip(),
+        address_line=(payload.address_line or "").strip(),
+        town_city=(payload.town_city or "").strip(),
+        region=payload.region.strip(),
+        postcode=(payload.postcode or "").strip(),
+        weekly_capacity_boxes=payload.weekly_capacity_boxes or 0,
+    ).model_dump()
+
+    # Status='approved' is the magic state: existing /me/applications/sign endpoint
+    # promotes to 'active' once all required signatures are collected.
+    app_doc = {
+        "id": str(uuid.uuid4()),
+        "user_id": user_doc["id"],
+        "status": "approved",
+        "data": prefill,
+        "score": None,
+        "review_notes": payload.admin_notes or "",
+        "decision_at": now,
+        "decided_by": admin["id"],
+        "created_at": now,
+        "updated_at": now,
+        "submitted_at": now,
+        "signatures": [],
+        "created_by_admin": True,
+        "admin_creator_id": admin["id"],
+        "onboarding_path": "pre_approved",
+        "payment_split_pct": payload.payment_split_pct,
+        "start_date": payload.start_date or "",
+    }
+    await db.applications.insert_one(dict(app_doc))
+
+    # Stage 3 unlocked so they can sign immediately. No public profile auto-created
+    # - that happens via the existing profile editor flow.
+    await db.progress.insert_one({
+        "user_id": user_doc["id"],
+        "chapters": {},
+        "documents": {},
+        "knowledge_check": None,
+        "acknowledgement": None,
+        "stage3_unlocked": True,
+        "unlocked_by_admin": admin["id"],
+        "unlocked_at": now,
+        "updated_at": now,
+    })
+
+    return {
+        "user": user_public(user_doc) | {"farm_name": user_doc["farm_name"], "region": user_doc["region"]},
+        "temp_password": temp_password,
+        "application_id": app_doc["id"],
+        "status": "pre_approved",
     }
 
 
@@ -1843,7 +1952,20 @@ def _public_grower_card(app_doc: dict, user_doc: Optional[dict]) -> dict:
 
 @api.get("/public/growers")
 async def public_growers():
-    cur = db.applications.find({"status": {"$in": ["approved", "active"]}}, {"_id": 0})
+    """Return ONLY growers whose admin has explicitly published their profile.
+    A grower being approved or active is NOT enough — the admin must flip the
+    publish toggle in the Grower Profile Editor for them to appear here."""
+    published_cur = db.grower_profiles.find(
+        {"show_on_public_site": True},
+        {"_id": 0, "grower_id": 1},
+    )
+    published_ids = [p["grower_id"] for p in await published_cur.to_list(length=500)]
+    if not published_ids:
+        return {"growers": [], "count": 0}
+    cur = db.applications.find(
+        {"user_id": {"$in": published_ids}, "status": {"$in": ["approved", "active"]}},
+        {"_id": 0},
+    )
     items = await cur.to_list(length=500)
     out = []
     for a in items:
@@ -1902,6 +2024,10 @@ attach_territories(api, db, require_admin)
 # Attach Etchery Partnership scaffold (EP-1)
 from etchery import attach_etchery  # noqa: E402
 attach_etchery(api, db, require_admin)
+
+# Attach Site Content CMS (Phase N)
+from site_content import attach_site_content  # noqa: E402
+attach_site_content(api, db, require_admin)
 
 app.include_router(api)
 # Note: must be before app.include_router
