@@ -2041,6 +2041,10 @@ attach_etchery(api, db, require_admin)
 from site_content import attach_site_content  # noqa: E402
 attach_site_content(api, db, require_admin)
 
+# Attach Etchery Watering Blocks (E3)
+from watering_blocks import attach_watering_blocks  # noqa: E402
+attach_watering_blocks(api, db, require_admin)
+
 app.include_router(api)
 # Note: must be before app.include_router
 

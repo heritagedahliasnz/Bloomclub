@@ -1,6 +1,14 @@
 # PRD — Heritage Bloom Club
 
 
+## Home Banner Crop Fix (24 Jun 2026) ✅ NEW
+- Replaced legacy banner JPG with user-supplied cropped PNG.
+- Compressed to WebP (1600 wide, q88, ~390 KB) and served locally from `/banner-home.webp`.
+- `BRAND_ASSETS.banner` now points to the local WebP. Hero CSS unchanged (object-contain, drop-shadow).
+- Verified visually on desktop (1920) and mobile (390) viewports - both render cleanly with no awkward whitespace.
+
+
+
 ## Phase E2 — Plant Tags + Tag Orders + Footer wiring (24 Jun 2026) ✅ NEW
 ### Plant Tags catalogue
 - New `etchery_tag_products` collection. Auto-seeds Style A (Standard $4.50, $1.20 cost) and Style B (Premium $9.50, $3.40 cost) on first list call.

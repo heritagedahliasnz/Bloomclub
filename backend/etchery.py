@@ -153,6 +153,12 @@ def attach_etchery(api, db, require_admin):
                 revenue += t["revenue"]
                 cost += t["cost"]
         notes_count = await db.etchery_notes.count_documents({})
+        # Watering blocks rollup
+        blocks_cur = db.etchery_grower_blocks.find({}, {"_id": 0})
+        blocks = await blocks_cur.to_list(length=1000)
+        blocks_required = sum(int(b.get("blocks_required") or b.get("calculated_blocks_required") or 0) for b in blocks)
+        blocks_produced = sum(int(b.get("blocks_produced") or 0) for b in blocks)
+        blocks_sent = sum(int(b.get("blocks_sent") or 0) for b in blocks)
         return {
             "tags": {
                 "orders_this_month": sum(1 for o in orders if (o.get("created_at") or "").startswith(month_prefix)),
@@ -162,8 +168,14 @@ def attach_etchery(api, db, require_admin):
                 "production_cost_nzd": round(cost, 2),
                 "gross_profit_nzd": round(revenue - cost, 2),
             },
-            "watering_blocks": {"growers_requiring": 0, "blocks_required": 0, "blocks_produced": 0,
-                                "blocks_dispatched": 0, "blocks_outstanding": 0, "project_cost_nzd": 0},
+            "watering_blocks": {
+                "growers_requiring": sum(1 for b in blocks if b.get("status") != "not_assessed"),
+                "blocks_required": blocks_required,
+                "blocks_produced": blocks_produced,
+                "blocks_dispatched": blocks_sent,
+                "blocks_outstanding": max(0, blocks_required - blocks_sent),
+                "project_cost_nzd": 0,
+            },
             "supplies": {"low_stock_alerts": 0, "due_for_reorder": 0, "inventory_value_nzd": 0},
             "financials": {"revenue_nzd": round(revenue, 2), "costs_nzd": round(cost, 2),
                            "profit_nzd": round(revenue - cost, 2), "owed_to_etchery_nzd": round(cost, 2),
