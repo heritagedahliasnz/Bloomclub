@@ -2045,6 +2045,10 @@ attach_site_content(api, db, require_admin)
 from watering_blocks import attach_watering_blocks  # noqa: E402
 attach_watering_blocks(api, db, require_admin)
 
+# Attach simple Area Map (public-facing map + admin toggles)
+from area_map import attach_area_map  # noqa: E402
+attach_area_map(api, db, require_admin)
+
 app.include_router(api)
 # Note: must be before app.include_router
 

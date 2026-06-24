@@ -7,7 +7,7 @@ import ConsoleGrowers from "@/components/console/ConsoleGrowers";
 import AdminApplications from "@/components/AdminApplications";
 import ConsoleSubscribers from "@/components/console/ConsoleSubscribers";
 import ConsoleSubscriptions from "@/components/console/ConsoleSubscriptions";
-import ConsoleTerritory from "@/components/console/ConsoleTerritory";
+import ConsoleAreaMap from "@/components/console/ConsoleAreaMap";
 import ConsoleMedia from "@/components/console/ConsoleMedia";
 import ConsoleEmailOutbox from "@/components/console/ConsoleEmailOutbox";
 import ConsoleEtchery from "@/components/console/ConsoleEtchery";
@@ -21,7 +21,7 @@ const SECTIONS = [
   { id: "applications", label: "Applications", icon: FileText, component: AdminApplications },
   { id: "subscriptions", label: "Subscriptions", icon: BadgeDollarSign, component: ConsoleSubscriptions },
   { id: "subscribers", label: "Waitlist", icon: Mail, component: ConsoleSubscribers },
-  { id: "territory", label: "Territory", icon: Map, component: ConsoleTerritory },
+  { id: "territory", label: "Map", icon: Map, component: ConsoleAreaMap },
   { id: "etchery", label: "Etchery Partnership", icon: Handshake, component: ConsoleEtchery },
   { id: "site-content", label: "Site Content", icon: Type, component: ConsoleSiteContent },
   { id: "media", label: "Media Library", icon: Image, component: ConsoleMedia },

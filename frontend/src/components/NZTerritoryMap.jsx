@@ -1,58 +1,99 @@
 /**
- * NZ Territory Map, lilac stained-glass version with region pins.
+ * NZ Territory Map - lilac stained-glass version, status-driven pins.
  *
- * Region coordinates are percentage-based against the saved image
- * (`/maps/nz-territory.webp`, 1254x1254 square crop) so the pins
- * scale correctly at any size.
+ * Each `area` row drives a single pin:
+ *   { region, city, status: "open" | "pending" | "looking",
+ *     waitlist_teaser, label, grower_name }
  *
- * Usage:
- *   <NZTerritoryMap
- *     pins={[{region: "Hawke's Bay", count: 3}, ...]}
- *     activeRegion="Hawke's Bay"
- *     onRegionClick={(region) => ...}
- *   />
+ * Pins are placed by city name when known (CITY_COORDS), else by the
+ * region centroid (REGION_COORDS). Status colours:
+ *   open    - solid lilac brand, larger pin, badge with grower
+ *   pending - gold, "Coming soon"
+ *   looking - light/outlined, "Looking for growers"
  */
 import React from "react";
 
-// Approximate centroid % positions (x, y) on the 1254x1254 NZ map image
-export const NZ_REGIONS = {
-  "Northland":          { x: 65, y: 13 },
-  "Auckland":           { x: 67, y: 22 },
-  "Waikato":            { x: 66, y: 28 },
-  "Bay of Plenty":      { x: 73, y: 28 },
-  "Gisborne":           { x: 80, y: 33 },
-  "Taranaki":           { x: 58, y: 36 },
-  "Manawatu-Whanganui": { x: 64, y: 41 },
-  "Hawke's Bay":        { x: 75, y: 39 },
-  "Wellington":         { x: 64, y: 50 },
-  "Tasman":             { x: 47, y: 56 },
-  "Nelson":             { x: 49, y: 54 },
-  "Marlborough":        { x: 55, y: 56 },
-  "West Coast":         { x: 39, y: 67 },
-  "Canterbury":         { x: 47, y: 73 },
-  "Otago":              { x: 38, y: 84 },
-  "Southland":          { x: 30, y: 90 },
+// Region centroids on the 1254x1254 NZ map image (percentage based).
+export const REGION_COORDS = {
+  "Northland":            { x: 65, y: 13 },
+  "Auckland":             { x: 67, y: 22 },
+  "Waikato":              { x: 64, y: 28 },
+  "Bay of Plenty":        { x: 73, y: 28 },
+  "Gisborne":             { x: 80, y: 33 },
+  "Taranaki":             { x: 55, y: 36 },
+  "Manawatu-Whanganui":   { x: 64, y: 41 },
+  "Hawke's Bay":          { x: 75, y: 39 },
+  "Wellington":           { x: 64, y: 50 },
+  "Tasman":               { x: 47, y: 56 },
+  "Nelson":               { x: 49, y: 54 },
+  "Marlborough":          { x: 55, y: 56 },
+  "West Coast":           { x: 39, y: 67 },
+  "Canterbury":           { x: 47, y: 73 },
+  "Otago":                { x: 41, y: 84 },
+  "Southland":            { x: 30, y: 90 },
 };
 
+// City pins (used when an area has a city set). Offset from region centroids.
+export const CITY_COORDS = {
+  "Wellington":   { x: 64, y: 50 },
+  "New Plymouth": { x: 55, y: 36 },
+  "Taupo":        { x: 68, y: 33 },
+  "Queenstown":   { x: 33, y: 81 },
+};
+
+const STATUS_STYLES = {
+  open: {
+    dot: "w-5 h-5 bg-[var(--bloom-brand)] border-white shadow-lg shadow-[var(--bloom-brand)]/40",
+    label: "bg-[var(--bloom-brand)] text-white",
+  },
+  pending: {
+    dot: "w-4 h-4 bg-[#C9A14A] border-white shadow-md",
+    label: "bg-[#C9A14A] text-white",
+  },
+  looking: {
+    dot: "w-2.5 h-2.5 bg-white/85 border-[var(--bloom-ink-soft)]",
+    label: "bg-white/90 text-[var(--bloom-ink-soft)] border border-[var(--bloom-border)]",
+  },
+};
+
+function pinKey(a) {
+  return `${a.region}__${a.city || ""}`;
+}
+
+function coordsFor(area) {
+  if (area.city && CITY_COORDS[area.city]) return CITY_COORDS[area.city];
+  return REGION_COORDS[area.region] || null;
+}
+
 export default function NZTerritoryMap({
-  pins = [],
-  activeRegion = null,
-  onRegionClick = null,
+  areas = null,
+  pins = null,           // legacy: [{region, count}]
+  activeKey = null,
+  activeRegion = null,   // legacy
+  onPinClick = null,
+  onRegionClick = null,  // legacy
   className = "",
   showLegend = true,
-  size = "default", // "compact" | "default" | "large"
+  size = "default", // compact | default | large
 }) {
+  // Legacy adapter: convert old {region,count} pins into status-less areas.
+  const effectiveAreas = areas || (pins || []).map((p) => ({
+    id: `legacy-${p.region}`,
+    region: p.region,
+    city: null,
+    status: p.count > 0 ? "open" : "looking",
+    waitlist_teaser: 0,
+    label: p.region,
+  }));
+  const effectiveActiveKey = activeKey || (activeRegion ? `${activeRegion}__` : null);
+  const handleClick = (a) => {
+    if (onPinClick) onPinClick(a);
+    else if (onRegionClick) onRegionClick(a.region);
+  };
   const heightClass =
     size === "compact" ? "max-h-[360px]" :
     size === "large"   ? "max-h-[720px]" :
                          "max-h-[560px]";
-
-  // Build a lookup of count by region (matching loose names too)
-  const countByRegion = {};
-  for (const p of pins) {
-    const key = normalise(p.region);
-    countByRegion[key] = (countByRegion[key] || 0) + (p.count || 1);
-  }
 
   return (
     <div className={`relative w-full ${className}`} data-testid="nz-territory-map">
@@ -63,61 +104,52 @@ export default function NZTerritoryMap({
           className="absolute inset-0 w-full h-full object-contain"
           draggable={false}
         />
-        {/* Pins */}
-        {Object.entries(NZ_REGIONS).map(([region, pos]) => {
-          const count = countByRegion[normalise(region)] || 0;
-          const isActive = activeRegion && normalise(activeRegion) === normalise(region);
-          const isHot = count > 0;
+
+        {effectiveAreas.map((a) => {
+          const pos = coordsFor(a);
+          if (!pos) return null;
+          const styles = STATUS_STYLES[a.status] || STATUS_STYLES.looking;
+          const key = pinKey(a);
+          const isActive = effectiveActiveKey === key;
+          const label = a.city || a.region;
+          const teaser = a.waitlist_teaser || 0;
           return (
             <button
-              key={region}
+              key={key}
               type="button"
-              onClick={() => onRegionClick && onRegionClick(region)}
-              className={`absolute group transition-all hover:z-20 ${onRegionClick ? "cursor-pointer" : "cursor-default"}`}
+              onClick={() => handleClick(a)}
+              className={`absolute group transition-all hover:z-20 ${(onPinClick || onRegionClick) ? "cursor-pointer" : "cursor-default"} ${isActive ? "z-30" : ""}`}
               style={{
                 left: `${pos.x}%`,
                 top: `${pos.y}%`,
                 transform: "translate(-50%, -50%)",
               }}
-              data-testid={`map-pin-${normalise(region)}`}
+              data-testid={`map-pin-${a.id || normalise(label)}`}
             >
               <span
-                className={`block rounded-full border-2 transition-all ${
-                  isActive
-                    ? "w-7 h-7 bg-[var(--bloom-ink)] border-white shadow-lg shadow-[var(--bloom-ink)]/40"
-                    : isHot
-                    ? "w-5 h-5 bg-[var(--bloom-brand)] border-white shadow-md group-hover:scale-125"
-                    : "w-3 h-3 bg-white/80 border-[var(--bloom-ink-soft)] group-hover:scale-150 group-hover:bg-[var(--bloom-accent)]"
-                }`}
+                className={`block rounded-full border-2 transition-all group-hover:scale-125 ${styles.dot} ${isActive ? "ring-2 ring-[var(--bloom-ink)] ring-offset-2 ring-offset-white" : ""}`}
               />
-              {(isActive || isHot) && (
-                <span className="absolute left-1/2 -translate-x-1/2 mt-1 whitespace-nowrap font-serif text-[10px] tracking-[0.15em] uppercase text-[var(--bloom-ink)] bg-white/80 px-1.5 py-0.5 rounded">
-                  {region}{count > 0 ? ` · ${count}` : ""}
-                </span>
-              )}
-              {!isActive && !isHot && (
-                <span className="absolute left-1/2 -translate-x-1/2 mt-1 whitespace-nowrap font-serif text-[10px] tracking-[0.15em] uppercase text-[var(--bloom-ink-muted)] opacity-0 group-hover:opacity-100 transition">
-                  {region}
-                </span>
-              )}
+              <span className={`absolute left-1/2 -translate-x-1/2 mt-1 whitespace-nowrap font-serif text-[10px] tracking-[0.12em] uppercase px-1.5 py-0.5 rounded ${styles.label} ${a.status === "looking" ? "opacity-0 group-hover:opacity-100 transition" : ""}`}>
+                {label}{teaser > 0 ? ` · ${teaser}` : ""}
+              </span>
             </button>
           );
         })}
       </div>
 
       {showLegend && (
-        <div className="mt-4 flex items-center justify-center gap-6 font-serif italic text-xs text-[var(--bloom-ink-muted)] flex-wrap">
+        <div className="mt-4 flex items-center justify-center gap-5 font-serif italic text-xs text-[var(--bloom-ink-muted)] flex-wrap" data-testid="map-legend">
           <span className="flex items-center gap-2">
             <span className="w-3 h-3 rounded-full bg-[var(--bloom-brand)] border-2 border-white shadow-sm" />
-            Growers in region
+            Open, taking subscribers
           </span>
           <span className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full bg-white/80 border-2 border-[var(--bloom-ink-soft)]" />
-            Open territory
+            <span className="w-3 h-3 rounded-full bg-[#C9A14A] border-2 border-white" />
+            Coming soon
           </span>
           <span className="flex items-center gap-2">
-            <span className="w-3.5 h-3.5 rounded-full bg-[var(--bloom-ink)] border-2 border-white" />
-            Your region
+            <span className="w-2.5 h-2.5 rounded-full bg-white border border-[var(--bloom-ink-soft)]" />
+            Looking for a grower
           </span>
         </div>
       )}

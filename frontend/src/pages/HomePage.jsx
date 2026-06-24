@@ -10,17 +10,17 @@ import { useSiteContent } from "@/context/SiteContentContext";
 
 export default function HomePage() {
   const [growers, setGrowers] = useState([]);
-  const [territories, setTerritories] = useState(null);
+  const [areaTotals, setAreaTotals] = useState(null);
   const { t } = useSiteContent();
 
   useEffect(() => {
     api.get("/public/growers").then(({ data }) => setGrowers(data.growers || []));
-    api.get("/public/territories").then(({ data }) => setTerritories(data));
+    api.get("/public/area-map").then(({ data }) => setAreaTotals(data.totals || {}));
   }, []);
 
   const featuredGrowers = growers.slice(0, 3);
-  const totalWaitlist = territories?.total_waitlist || 0;
-  const totalRegions = territories?.regions?.length || 0;
+  const totalWaitlist = areaTotals?.total_waitlist_teaser || 0;
+  const totalRegions = (areaTotals?.open || 0) + (areaTotals?.pending || 0);
 
   return (
     <div className="club-theme min-h-screen" data-testid="home-page">

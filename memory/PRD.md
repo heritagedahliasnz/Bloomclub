@@ -1,6 +1,18 @@
 # PRD — Heritage Bloom Club
 
 
+## Public Area Map rebuild (24 Jun 2026) ✅ NEW
+- New lightweight `area_pins` collection + `/api/public/area-map` + `/api/admin/area-map` (in `area_map.py`). Independent of the older `territories` allocation engine.
+- Three statuses per pin: `open` (lilac, taking subscribers), `pending` (gold, coming soon), `looking` (light dot, "Apply to grow with us"). Each pin carries a `waitlist_teaser` count for cheeky scarcity.
+- Seeded defaults: Wellington / New Plymouth / Queenstown OPEN; Waikato + Taupo PENDING; remaining 12 NZ regions LOOKING with believable tease numbers (2 to 19).
+- `NZTerritoryMap` rewritten to status-driven pins with city-level coords (Wellington, New Plymouth, Taupo, Queenstown) layered on region centroids. Back-compat shim preserves all existing callers using legacy `pins` prop.
+- New admin panel `ConsoleAreaMap` replaces the old complex Territory tab: status dropdown + inline tease number per row, click-pin-to-edit on the map, "Reseed defaults" button, full add/edit modal.
+- Public `/territories` page rebuilt with three card sections (Open / Coming soon / Looking) and per-area CTAs.
+- HomePage hero pill now reads tease totals from `/public/area-map` (e.g. "205 on the waitlist · 5 regions").
+- Old `ConsoleTerritory.jsx`, `territories.py`, and `/public/territories` left in place for the backend allocation engine; not surfaced in admin UI.
+
+
+
 ## Home Banner Crop Fix (24 Jun 2026) ✅ NEW
 - Replaced legacy banner JPG with user-supplied cropped PNG.
 - Compressed to WebP (1600 wide, q88, ~390 KB) and served locally from `/banner-home.webp`.
