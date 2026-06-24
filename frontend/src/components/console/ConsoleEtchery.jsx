@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import api, { formatApiError } from "@/lib/api";
+import TagProductsPanel from "@/components/console/etchery/TagProductsPanel";
+import TagOrdersPanel from "@/components/console/etchery/TagOrdersPanel";
 import {
   LayoutDashboard, Tag, Package, Droplets, Users as UsersIcon,
   Boxes, Coins, BarChart3, StickyNote, AlertCircle, Plus, Trash2, X, Edit2,
@@ -63,23 +65,8 @@ export default function ConsoleEtchery() {
       </div>
 
       {section === "dashboard" && <DashboardPanel />}
-      {section === "tags" && <PlaceholderPanel title="Plant Tag products" milestone="E2"
-        copy="Custom tag product catalogue. Style A (Standard) and Style B (Premium) preset. Each product captures name, material, colour options, production cost, retail price, status, description and image."
-        items={[
-          "Style A (Standard) and Style B (Premium) base templates",
-          "Per-product material, colour, costs, retail price",
-          "Active/inactive toggle, description, image upload",
-        ]}
-      />}
-      {section === "orders" && <PlaceholderPanel title="Tag Orders" milestone="E2"
-        copy="Multi-line production orders flowing through a 7-stage workflow (New Order → Confirmed → Sent → In Production → Ready For Collection → Completed, with an Issue/Rework branch). Each line carries plant name, style, colour, quantity, unit price and computed profit."
-        items={[
-          "Customer + grower contact, multi-plant line items",
-          "Artwork / notes / design file uploads",
-          "Per-line unit price, qty, production cost, total + profit",
-          "Order timeline + status history",
-        ]}
-      />}
+      {section === "tags" && <TagProductsPanel />}
+      {section === "orders" && <TagOrdersPanel />}
       {section === "blocks" && <PlaceholderPanel title="Watering Block Program" milestone="E3"
         copy="The joint Heritage Bloom Club × The Etchery rollout. Block-program dashboard widgets, project spend, remaining budget, growers supplied vs outstanding."
         items={[

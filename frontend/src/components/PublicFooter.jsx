@@ -2,14 +2,17 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Instagram, Mail } from "lucide-react";
 import { BRAND_ASSETS } from "@/lib/brandAssets";
+import { useSiteContent } from "@/context/SiteContentContext";
 
 export default function PublicFooter() {
+  const { t } = useSiteContent();
+  const contactEmail = t("footer.contact_email", "heritagebloomclub@gmail.com");
   return (
     <footer className="mt-20" style={{ background: "#2A1432", color: "#EFE5EF" }} data-testid="public-footer">
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-20 grid grid-cols-1 md:grid-cols-12 gap-10">
         <div className="md:col-span-5">
           <div className="text-[10px] tracking-[0.3em] uppercase text-[#EFE5EF]/60 mb-4">
-            ✦ Aotearoa New Zealand ✦
+            ✦ {t("footer.tagline", "Heritage Bloom Club · Aotearoa New Zealand")} ✦
           </div>
           <div className="flex items-start gap-5">
             <img src={BRAND_ASSETS.logo_circle} alt="Heritage Bloom Club" className="w-20 h-20 object-contain flex-shrink-0" />
@@ -44,13 +47,13 @@ export default function PublicFooter() {
         <FooterCol title="Sign In" links={[
           { to: "/login", label: "Grower portal" },
           { to: "/register", label: "Begin application" },
-        ]} contact={true} />
+        ]} contact={true} contactEmail={contactEmail} />
       </div>
 
       <div style={{ borderTop: "1px solid rgba(239,229,239,0.12)" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-12 py-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="text-[10px] tracking-[0.25em] uppercase" style={{ color: "rgba(239,229,239,0.45)" }}>
-            © 2026 Heritage Dahlias NZ Ltd · Heritage Bloom Club
+            {t("footer.copyright", "© Heritage Bloom Club. All rights reserved.")}
           </div>
           <div className="flex items-center gap-5">
             <div className="text-[10px] tracking-[0.25em] uppercase" style={{ color: "rgba(239,229,239,0.45)" }}>
@@ -71,7 +74,7 @@ export default function PublicFooter() {
   );
 }
 
-function FooterCol({ title, links, contact }) {
+function FooterCol({ title, links, contact, contactEmail }) {
   return (
     <div className="md:col-span-2">
       <div className="text-[10px] tracking-[0.25em] uppercase mb-4" style={{ color: "rgba(239,229,239,0.45)" }}>{title}</div>
@@ -83,7 +86,7 @@ function FooterCol({ title, links, contact }) {
         ))}
         {contact && (
           <li className="pt-4 flex items-center gap-3">
-            <a href="mailto:heritagebloomclub@gmail.com" style={{ color: "rgba(239,229,239,0.6)" }}><Mail size={16} /></a>
+            <a href={`mailto:${contactEmail}`} style={{ color: "rgba(239,229,239,0.6)" }}><Mail size={16} /></a>
             <a href="https://instagram.com/heritagedahlias" target="_blank" rel="noreferrer" style={{ color: "rgba(239,229,239,0.6)" }}><Instagram size={16} /></a>
           </li>
         )}
