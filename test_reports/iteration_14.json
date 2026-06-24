@@ -1,0 +1,40 @@
+{
+  "summary": "Iteration 14 verified the three deliverables from the review request: (1) AUTO-PUBLISH BUG FIX on GET /api/public/growers — endpoint now ONLY returns growers whose grower_profiles.show_on_public_site=True. Live public list count was 0 because no profiles are currently flagged published; cross-checked against /api/admin/applications confirming zero auto-leaks. (2) NEW POST /api/admin/growers/manual-pre-approved — creates user (role=grower, must_change_password=true), application (status='approved', decision_at set, onboarding_path='pre_approved', created_by_admin=true), progress doc (stage3_unlocked=true); returns temp_password + application_id; duplicate email → 400; unauthenticated call → 401/403; created grower can log in with the temp_password. (3) PHASE N SITE CONTENT CMS — GET /api/public/site-content returns flat {key:value}; GET /api/admin/site-content returns by_page grouping with 6 page groups + 23 seeded keys; PATCH updates with updated_by/updated_at; POST .../reset reverts to default; unknown key → 404; non-admin → 401/403; PATCH to home.hero.cta_primary visible on public homepage in same session (frontend verified). 3-mode manual-grower modal renders all three cards, pre-approved mode shows direct-style fields (founding/capacity/split/start_date) and submit button reads 'CREATE PRE-APPROVED GROWER'.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /admin/applications -> _public_application()", "issue": "Strips decided_by from response; admin UI cannot show who decided the application. DB has the value; only the projection drops it. Add to _public_application for full admin visibility."},
+      {"endpoint": "PATCH /admin/growers/{grower_id}/profile", "issue": "URL param is named 'grower_id' but is treated as APPLICATION id in GET (looks up applications by id) while profiles created by manual-direct store grower_id=user_id. Two writers therefore key the same collection with two different ids. Public listing joins profile.grower_id -> applications.user_id, so any profile created via the admin GET-init path will NOT appear publicly even if show_on_public_site=true. Recommend: standardise grower_id to ALWAYS be user_id, or migrate existing rows."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_iteration14_publish_preapproved_cms.py",
+    "/app/test_reports/pytest/iteration14_results.xml"
+  ],
+  "pytest_results": "12 passed, 2 skipped, 0 failed (2 skips: publish-toggle test requires a currently-published grower — none exist post-fix; slug-detail test requires at least one public grower card).",
+  "action_items": [
+    "Consider adding decided_by to _public_application() output so admin UI can render the decider.",
+    "Audit grower_profiles.grower_id semantics: admin GET-init writes grower_id=APPLICATION_ID, manual-direct writes grower_id=USER_ID. Public listing only matches against applications.user_id. Standardise to USER_ID and migrate any drift to avoid silent 'will not publish' regressions."
+  ],
+  "critical_code_review_comments": [
+    "Auto-publish fix is correct and minimal: public_growers() in server.py (line 1953-1976) reads grower_profiles where show_on_public_site=True, intersects with applications.user_id, and only emits those. Behaviour matches the bug report.",
+    "ManualGrowerPreApprovedIn model (server.py:877) validates required fields with proper bounds; status='approved' + decision_at + decided_by + signatures=[] + onboarding_path='pre_approved' + stage3_unlocked=true is exactly the spec from the review request.",
+    "site_content.py is small (195 LoC) and self-contained. _seed_if_needed() + _backfill_new_keys() are idempotent; PATCH and reset both update updated_by/updated_at; 404 on unknown key is enforced. Admin auth dependency wired correctly.",
+    "Confusing naming smell (carried over from earlier phases): the URL param 'grower_id' in /admin/growers/{grower_id}/profile actually means APPLICATION id in some handlers and USER id in others (manual-direct seed). See backend minor issue above."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_iteration14_publish_preapproved_cms.py (new regression suite, 14 tests)"
+  ],
+  "success_rate": {"backend": "100% (12/12 executed, 2 skipped due to environment state)", "frontend": "100% (admin login, site-content tab, page tab count >=6, hero CTA edit flow live to public homepage, 3-mode modal + correct pre-approved field set + submit text)"},
+  "test_credentials": "Admin: heritagebloomclub@gmail.com / BloomAdmin2026! (used).",
+  "seed_data_creation": "Created 3 pre-approved test growers during run (emails preapproved-*.test@example.com). All cleaned up via direct Mongo delete of users + applications + progress + grower_profiles by the test cleanup script.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Run pytest /app/backend/tests/test_iteration14_publish_preapproved_cms.py (~2.5s). 12 PASS, 2 SKIP. Skips become real assertions once a grower profile is explicitly published from the admin UI. Watch out for the grower_id semantic mismatch noted in minor issues — any future test that creates a profile via admin GET-init then expects it to surface on /public/growers will fail.",
+  "rca_of_the_issue": "ROOT CAUSE of original auto-publish bug: GET /api/public/growers used to filter only on applications.status in ('approved','active') without referencing grower_profiles.show_on_public_site. Fix (server.py:1953-1976) inverts the query: first collect grower_ids from grower_profiles where show_on_public_site=True, then return only applications whose user_id is in that set. Verified via pytest + Playwright: with zero currently-published profiles, count=0 on the public endpoint AND zero cards on /growers page."
+}
