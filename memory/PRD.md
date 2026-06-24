@@ -1,6 +1,32 @@
 # PRD — Heritage Bloom Club
 
 
+## Phase E2 — Plant Tags + Tag Orders + Footer wiring (24 Jun 2026) ✅ NEW
+### Plant Tags catalogue
+- New `etchery_tag_products` collection. Auto-seeds Style A (Standard $4.50, $1.20 cost) and Style B (Premium $9.50, $3.40 cost) on first list call.
+- Fields: name, style (standard|premium), material, colour_options[], production_cost, retail_price, active, description, image_url.
+- DELETE blocks (400) when any order references the product. Deactivate via `active=false` instead.
+- Frontend: `etchery/TagProductsPanel.jsx` - card grid with thumbnail, cost/retail/margin tiles, colour pills, full create/edit modal.
+
+### Tag Orders + 7-stage workflow
+- New `etchery_tag_orders` collection. Auto-incrementing `order_number` starting at 101.
+- Multi-line items: each line has plant_name, style, colour, quantity, unit_price, production_cost. Server computes line totals + order totals (quantity, revenue, cost, profit) on every read.
+- 7-stage flow: new → confirmed → sent_to_etchery → in_production → ready → completed. Plus non-linear `issue` branch reachable from any state.
+- Timeline: every status change pushes a {at, by, by_name, from, to, note} entry. Atomic `$push` so concurrent updates won't drop entries.
+- Endpoints: GET list (status filter), GET single, POST create, PATCH update, POST /status (transition + timeline), DELETE.
+- Frontend: `etchery/TagOrdersPanel.jsx` - row list with status pill + "Advance to {next}" shortcut, full modal editor with multi-line add/remove, live client-side totals preview, all 7 status buttons + Issue, reverse-chrono timeline list.
+
+### Dashboard live data
+- `/admin/etchery/dashboard` now returns real numbers: orders_this_month (ISO prefix match), in_production count, completed count, revenue/cost/profit summed across completed orders. Financials block mirrors the same totals.
+
+### PublicFooter wired to CMS
+- `footer.tagline`, `footer.copyright`, `footer.contact_email` now read via `useSiteContent()`. Admin can edit each in Site Content > Footer and the public site updates without a deploy.
+
+### Testing
+- iteration_15.json: 19/19 backend tests PASS on new `tests/test_etchery_e2.py` (auth gating 4, tag products CRUD + delete-block 6, tag orders CRUD + totals + timeline + filter 7, dashboard rollup 2). 100% frontend on Plant Tags CRUD, Tag Orders create/advance/status filter/editor reopen/all 7 status buttons, and PublicFooter mailto.
+- Post-test fixes: added `data-testid` to order line `unit_price` and `production_cost` inputs + timeline entries.
+
+
 ## Phase N — Site Content CMS + Pre-approved Grower + Auto-publish bug (24 Jun 2026) ✅ NEW
 ### Site Content CMS
 - New backend module `/app/backend/site_content.py` (~195 LoC): seeds ~23 keys across 6 pages on first request; GET /admin/site-content groups by page; PATCH /admin/site-content/{key} writes updated_at/updated_by; POST /admin/site-content/{key}/reset reverts to default; GET /public/site-content returns flat {key: value} for the client.

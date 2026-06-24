@@ -185,8 +185,8 @@ function OrderEditor({ initial, onClose, onSave, onStatus }) {
                 <div className="col-span-4 md:col-span-2"><Field label="Style"><select value={l.style} onChange={(e) => setLine(i, "style", e.target.value)} className="bloom-input">{STYLES_FOR_LINE.map((s) => <option key={s.v} value={s.v}>{s.label}</option>)}</select></Field></div>
                 <div className="col-span-4 md:col-span-2"><Field label="Colour"><input value={l.colour || ""} onChange={(e) => setLine(i, "colour", e.target.value)} className="bloom-input" /></Field></div>
                 <div className="col-span-4 md:col-span-1"><Field label="Qty"><input type="number" min="1" value={l.quantity} onChange={(e) => setLine(i, "quantity", e.target.value)} className="bloom-input" data-testid={`order-line-qty-${i}`} /></Field></div>
-                <div className="col-span-6 md:col-span-1"><Field label="Unit $"><input type="number" step="0.01" value={l.unit_price} onChange={(e) => setLine(i, "unit_price", e.target.value)} className="bloom-input" /></Field></div>
-                <div className="col-span-6 md:col-span-1"><Field label="Cost $"><input type="number" step="0.01" value={l.production_cost} onChange={(e) => setLine(i, "production_cost", e.target.value)} className="bloom-input" /></Field></div>
+                <div className="col-span-6 md:col-span-1"><Field label="Unit $"><input type="number" step="0.01" value={l.unit_price} onChange={(e) => setLine(i, "unit_price", e.target.value)} className="bloom-input" data-testid={`order-line-price-${i}`} /></Field></div>
+                <div className="col-span-6 md:col-span-1"><Field label="Cost $"><input type="number" step="0.01" value={l.production_cost} onChange={(e) => setLine(i, "production_cost", e.target.value)} className="bloom-input" data-testid={`order-line-cost-${i}`} /></Field></div>
                 <div className="col-span-12 md:col-span-1 flex justify-end">{form.lines.length > 1 && (<button type="button" onClick={() => removeLine(i)} className="p-2 text-[var(--bloom-accent)] hover:bg-[var(--bloom-surface)]" aria-label="Remove line"><Trash2 size={13} /></button>)}</div>
               </div>
             ))}
@@ -220,7 +220,7 @@ function OrderEditor({ initial, onClose, onSave, onStatus }) {
               {form.timeline?.length > 0 && (
                 <ol className="space-y-2 text-xs font-serif">
                   {[...form.timeline].reverse().map((t, i) => (
-                    <li key={`${t.at}-${i}`} className="border-l-2 border-[var(--bloom-border)] pl-3">
+                    <li key={`${t.at}-${i}`} className="border-l-2 border-[var(--bloom-border)] pl-3" data-testid={`timeline-entry-${i}`}>
                       <div className="text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)]">{new Date(t.at).toLocaleString()}</div>
                       <div>{t.from ? `${t.from} → ` : ""}<strong>{t.to}</strong> · {t.by_name}{t.note ? ` — ${t.note}` : ""}</div>
                     </li>
