@@ -1954,7 +1954,13 @@ def _public_grower_card(app_doc: dict, user_doc: Optional[dict]) -> dict:
 async def public_growers():
     """Return ONLY growers whose admin has explicitly published their profile.
     A grower being approved or active is NOT enough — the admin must flip the
-    publish toggle in the Grower Profile Editor for them to appear here."""
+    publish toggle in the Grower Profile Editor for them to appear here.
+
+    Note: `grower_profiles.grower_id` historically maps to either application.id
+    OR users.id depending on the creation path (legacy admin GET-init vs the
+    newer manual-direct/pre-approved flows). We match against both fields so
+    every published profile surfaces regardless of which writer created it.
+    """
     published_cur = db.grower_profiles.find(
         {"show_on_public_site": True},
         {"_id": 0, "grower_id": 1},
@@ -1963,7 +1969,13 @@ async def public_growers():
     if not published_ids:
         return {"growers": [], "count": 0}
     cur = db.applications.find(
-        {"user_id": {"$in": published_ids}, "status": {"$in": ["approved", "active"]}},
+        {
+            "$or": [
+                {"user_id": {"$in": published_ids}},
+                {"id": {"$in": published_ids}},
+            ],
+            "status": {"$in": ["approved", "active"]},
+        },
         {"_id": 0},
     )
     items = await cur.to_list(length=500)

@@ -1,6 +1,29 @@
 # PRD — Heritage Bloom Club
 
 
+## Phase N — Site Content CMS + Pre-approved Grower + Auto-publish bug (24 Jun 2026) ✅ NEW
+### Site Content CMS
+- New backend module `/app/backend/site_content.py` (~195 LoC): seeds ~23 keys across 6 pages on first request; GET /admin/site-content groups by page; PATCH /admin/site-content/{key} writes updated_at/updated_by; POST /admin/site-content/{key}/reset reverts to default; GET /public/site-content returns flat {key: value} for the client.
+- New `SiteContentProvider` + `useSiteContent()` hook with `t(key, fallback)` helper; mounted in App.js so every public page receives live updates after a save.
+- New `ConsoleSiteContent.jsx` admin tab (sidebar item "Site Content" with the Type icon): 6 page tabs, inline text/textarea editors, search, per-row Save + Reset + "just saved" feedback.
+- Wired HomePage hero (headline, both CTAs, growers heading, waitlist heading + sub), AboutPage (headline + body), BecomeAGrowerPage (eyebrow, headline, sub, CTA), GrowersPage (eyebrow, headline, sub), TerritoriesPage (eyebrow, headline, sub). Footer keys are seeded but not yet wired in PublicFooter.jsx (next pass).
+
+### Pre-approved Grower path (3rd manual onboarding mode)
+- New POST /api/admin/growers/manual-pre-approved (server.py). Status='approved' (not draft), decision_at + decided_by set, signatures=[], stage3_unlocked=true. Grower signs in with the temp password, completes docs + signature, status auto-promotes to 'active' via existing signature handler. onboarding_path='pre_approved' is tagged for UI.
+- ManualGrowerModal.jsx now shows 3 mode cards: Submit Application · Pre-approved (Docs only) · Bypass & Add Directly. Submit button text and status pill text both vary per mode.
+
+### Auto-publish bug fix
+- GET /api/public/growers now filters by `grower_profiles.show_on_public_site=true` BEFORE returning anything. Defensive: matches by both `applications.user_id` and `applications.id` to cover the legacy/new grower_id semantic drift the testing agent flagged.
+- Previous behaviour: any approved/active grower auto-leaked to /growers regardless of admin's publish toggle. Now: nothing surfaces until admin explicitly clicks Publish in the Grower Profile Editor.
+
+### Testing
+- iteration_14.json: backend 12/12 pass on new `test_iteration14_publish_preapproved_cms.py` (3 skips are intentional - require a published grower fixture); frontend 100% on the 3-mode modal + CMS editor live update flow.
+- Full regression: 72 passed, 2 skipped across test_phase_h.py + test_phase_h_iter9.py + test_iteration14_publish_preapproved_cms.py + test_territories.py + test_manual_entry.py. The TEST Sign Farm fixture grower that was orphaned during an earlier DB purge was re-seeded.
+
+### Minor architectural note (deferred)
+- `grower_profiles.grower_id` field is written as application.id by the legacy admin GET-init path AND as user.id by the newer manual-direct path. Public listing now matches both for safety, but the canonical schema should be standardised on user_id with a one-shot migration when convenient. Tracked as a follow-up.
+
+
 ## Etchery Partnership EP-1 — Scaffold (24 Jun 2026) ✅ NEW
 - New top-level admin tab **"Etchery Partnership"** (Handshake icon) between Territory and Media Library.
 - 9-section sub-nav: Dashboard · Plant Tags · Tag Orders · Watering Block Program · Grower Watering Database · Supplies · Financials · Reports · Etchery Notes.
