@@ -23,10 +23,10 @@ export default function EtcheryPartnershipPage() {
           />
         </div>
         <h1 className="font-serif text-5xl md:text-7xl leading-[0.95] max-w-3xl mx-auto">
-          A maker, a flower club, <em className="italic">and an idea.</em>
+          A maker, two flower brands, <em className="italic">and one big idea.</em>
         </h1>
         <p className="font-serif italic text-xl text-[var(--bloom-ink-soft)] mt-6 max-w-2xl mx-auto">
-          The Etchery &amp; Co is our trusted partner, hand-making every plant tag and watering block that goes out with the Heritage Bloom Club.
+          The Etchery &amp; Co is our trusted partner across both Heritage Dahlias and the Heritage Bloom Club. Less waste, more time in the garden, better made things.
         </p>
 
         <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
@@ -53,18 +53,52 @@ export default function EtcheryPartnershipPage() {
       {/* THE PARTNERSHIP */}
       <section className="max-w-4xl mx-auto px-6 md:px-12 py-12" data-testid="etchery-about">
         <div className="bloom-label mb-3 text-center">✦ The partnership ✦</div>
-        <h2 className="font-serif italic text-3xl md:text-4xl text-center mb-10">Why we work together.</h2>
+        <h2 className="font-serif italic text-3xl md:text-4xl text-center mb-10">Less waste, more time in the garden.</h2>
 
         <div className="space-y-6 font-serif text-lg text-[var(--bloom-ink-soft)] leading-[1.85]">
           <p>
-            Every Heritage Bloom Club box leaves the farm with a small etched plant tag, a hand-built watering block, and a handful of other small, considered things. None of that happens without The Etchery &amp; Co.
+            We don&rsquo;t just want to grow good flowers, we want to grow them with less stuff thrown away at the end of the season. That&rsquo;s where The Etchery &amp; Co comes in.
           </p>
           <p>
             Hannah and her team don&rsquo;t just make products, they solve problems. From mechanical parts and workshop solutions to clever hacks that make everyday life easier, if it can be designed and made, they&rsquo;re keen to give it a go.
           </p>
-          <p className="italic text-center text-[var(--bloom-ink)]">
-            Useful, well-made items at affordable prices, made right here in Aotearoa.
+          <p>
+            Together we&rsquo;re building tools that last. Hand-etched plant tags that don&rsquo;t fade in a season. Watering blocks that mean less time hand-watering and more time enjoying the bloom. And next, a fully reusable flat-lay flower box, designed to be returned, refilled, and used again.
           </p>
+          <p className="italic text-center text-[var(--bloom-ink)]">
+            Useful, well-made things, designed to be used again. Made right here in Aotearoa.
+          </p>
+        </div>
+      </section>
+
+      {/* THE PRODUCTS */}
+      <section className="max-w-6xl mx-auto px-6 md:px-12 py-12" data-testid="etchery-products">
+        <div className="text-center mb-12">
+          <div className="bloom-label mb-3">✦ What we&rsquo;re making together ✦</div>
+          <h2 className="font-serif italic text-3xl md:text-4xl">Three products, one philosophy.</h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <ProductCard
+            badge="Heritage Dahlias"
+            badgeClass="bg-[var(--bloom-ink)] text-white"
+            title="Custom plant tags"
+            body="Hand-etched, weather-tough plant tags that stay legible through a full season and the next. Designed for Heritage Dahlias garden customers and growers."
+            testid="product-plant-tags"
+          />
+          <ProductCard
+            badge="Heritage Bloom Club"
+            badgeClass="bg-[var(--bloom-brand)] text-white"
+            title="Watering blocks"
+            body="A clever water-holding block sized for the Bloom Club&rsquo;s weekly subscription stems. Means fewer trips to the tap and a longer vase life, without any single-use foam."
+            testid="product-watering-blocks"
+          />
+          <ProductCard
+            badge="Coming soon · Bloom Club"
+            badgeClass="bg-[#C9A14A] text-white"
+            title="Reusable flat-lay flower box"
+            body="A fully reusable, returnable Bloom Club flower box. Built to travel, hold flat-lay stems beautifully, and come back for next week&rsquo;s box. Less cardboard, more flowers."
+            testid="product-flat-lay-box"
+          />
         </div>
       </section>
 
@@ -135,6 +169,16 @@ function Pillar({ icon: Icon, title, body }) {
       <Icon size={24} strokeWidth={1.4} className="mb-4 text-[var(--bloom-brand)] mx-auto md:mx-0" />
       <h3 className="font-serif text-2xl leading-tight mb-3">{title}</h3>
       <p className="font-serif text-base text-[var(--bloom-ink-soft)] leading-relaxed italic">{body}</p>
+    </div>
+  );
+}
+
+function ProductCard({ badge, badgeClass, title, body, testid }) {
+  return (
+    <div className="bloom-card p-6 flex flex-col" data-testid={testid}>
+      <span className={`text-[9px] tracking-[0.25em] uppercase px-2 py-1 self-start mb-4 ${badgeClass}`}>{badge}</span>
+      <h3 className="font-serif text-2xl leading-tight mb-3">{title}</h3>
+      <p className="font-serif text-base text-[var(--bloom-ink-soft)] italic leading-relaxed">{body}</p>
     </div>
   );
 }
