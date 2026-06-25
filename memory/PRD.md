@@ -1,6 +1,17 @@
 # PRD — Heritage Bloom Club
 
 
+## Etchery Partnership login + Watering Block Lab (25 Jun 2026) ✅ NEW
+- New `etchery` role with seeded partner login: `partner@theetcheryco.nz` / `EtcheryBloom2026!` (overridable via `ETCHERY_EMAIL` / `ETCHERY_PASSWORD` env).
+- `require_etchery_or_admin` guard added; all `/api/admin/etchery/*` routes now accept either admin or etchery role. All other `/api/admin/*` routes still require admin only.
+- AdminPage filters its sidebar by role: etchery sees ONLY the Etchery Partnership tab and is labelled "Etchery Partner".
+- New public marketing page at `/partnership/etchery` with the partner logo, hero copy, three pillar cards, an external link to https://theetcheryco.nz, and an Etchery sign-in CTA. Linked from the public footer (Network column).
+- New backend module `etchery_lab.py` + collection `etchery_lab_posts`. Endpoints: list (with rollup), create, get, patch, status, delete, attachments add/delete, comments add/delete. Base64 attachments inline; 14MB per-post cap; 12-attachment cap; mime allowlist (images, PDFs, ZIP, CAD .stl/.step/.dwg/.obj/.3mf, docs).
+- Frontend Watering Block Lab panel replaces the old placeholder. Full team-page experience: kind selector (Idea/Concept/Design/Prototype/Decision/Question), status pipeline (open→shortlisted→in_progress→done|parked), drag-into-button file upload everywhere (composer, "Add files" on detail, comment attach), threaded comments with their own attachments, edit/delete, tag pills, rollup tiles.
+- Test coverage: 18-test pytest suite at `/app/backend/tests/test_etchery_lab.py`, all passing. Full Playwright E2E run confirmed.
+
+
+
 ## Public Area Map rebuild (24 Jun 2026) ✅ NEW
 - New lightweight `area_pins` collection + `/api/public/area-map` + `/api/admin/area-map` (in `area_map.py`). Independent of the older `territories` allocation engine.
 - Three statuses per pin: `open` (lilac, taking subscribers), `pending` (gold, coming soon), `looking` (light dot, "Apply to grow with us"). Each pin carries a `waitlist_teaser` count for cheeky scarcity.
