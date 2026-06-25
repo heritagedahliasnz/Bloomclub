@@ -22,6 +22,7 @@ export default function LoginPage() {
       let dest = location.state?.from;
       if (!dest) {
         if (u?.role === "admin") dest = "/admin";
+        else if (u?.role === "etchery") dest = "/admin";
         else if (u?.role === "subscriber" || (u?.roles || []).includes("subscriber")) dest = "/subscriber";
         else if (u?.role === "grower" && u?.application_status === "active") dest = "/grower";
         else dest = "/portal";

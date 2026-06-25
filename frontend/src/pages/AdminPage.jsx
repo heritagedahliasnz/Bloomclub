@@ -15,7 +15,7 @@ import ConsoleSiteContent from "@/components/console/ConsoleSiteContent";
 import ConsoleTesting from "@/components/console/ConsoleTesting";
 import { BRAND_ASSETS } from "@/lib/brandAssets";
 
-const SECTIONS = [
+const ALL_SECTIONS = [
   { id: "overview", label: "Overview", icon: LayoutDashboard, component: ConsoleOverview },
   { id: "growers", label: "Growers", icon: Users, component: ConsoleGrowers },
   { id: "applications", label: "Applications", icon: FileText, component: AdminApplications },
@@ -29,10 +29,17 @@ const SECTIONS = [
   { id: "testing", label: "Test Mode", icon: TestTube, component: ConsoleTesting },
 ];
 
+// Etchery partner role only sees these section ids.
+const ETCHERY_ALLOWED = new Set(["etchery"]);
+
 export default function AdminPage() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const [active, setActive] = useState("overview");
+  const isEtchery = user?.role === "etchery";
+  const SECTIONS = isEtchery
+    ? ALL_SECTIONS.filter((s) => ETCHERY_ALLOWED.has(s.id))
+    : ALL_SECTIONS;
+  const [active, setActive] = useState(isEtchery ? "etchery" : "overview");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== "undefined" ? window.matchMedia("(min-width: 1024px)").matches : true
@@ -102,7 +109,7 @@ export default function AdminPage() {
       <div className="p-4 border-t border-[var(--bloom-border)]">
         <div className="px-2 mb-3">
           <div className="font-serif italic text-sm text-[var(--bloom-ink)]">{user?.name}</div>
-          <div className="text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)] mt-0.5">Administrator</div>
+          <div className="text-[10px] tracking-[0.2em] uppercase text-[var(--bloom-ink-muted)] mt-0.5">{isEtchery ? "Etchery Partner" : "Administrator"}</div>
         </div>
         <button onClick={onLogout} className="w-full text-left flex items-center gap-2 px-3 py-2 text-sm text-[var(--bloom-ink-muted)] hover:text-[var(--bloom-ink)]" data-testid="console-logout">
           <LogOut size={14} /> Sign out

@@ -143,6 +143,14 @@ async def require_admin(user: dict = Depends(get_current_user)) -> dict:
     return user
 
 
+async def require_etchery_or_admin(user: dict = Depends(get_current_user)) -> dict:
+    """Etchery partner OR admin can access. Used for Etchery Partnership routes."""
+    role = user.get("role")
+    if role not in ("admin", "etchery"):
+        raise HTTPException(status_code=403, detail="Etchery partner access required")
+    return user
+
+
 # ---------------------------------------------------------------------------
 # Models
 # ---------------------------------------------------------------------------
@@ -2033,21 +2041,25 @@ attach_subscriptions(api, db, require_admin, get_current_user, hash_password, cr
 from territories import attach_territories  # noqa: E402
 attach_territories(api, db, require_admin)
 
-# Attach Etchery Partnership scaffold (EP-1)
+# Attach Etchery Partnership scaffold (EP-1) - accepts etchery role or admin
 from etchery import attach_etchery  # noqa: E402
-attach_etchery(api, db, require_admin)
+attach_etchery(api, db, require_etchery_or_admin)
 
 # Attach Site Content CMS (Phase N)
 from site_content import attach_site_content  # noqa: E402
 attach_site_content(api, db, require_admin)
 
-# Attach Etchery Watering Blocks (E3)
+# Attach Etchery Watering Blocks (E3) - etchery partner or admin
 from watering_blocks import attach_watering_blocks  # noqa: E402
-attach_watering_blocks(api, db, require_admin)
+attach_watering_blocks(api, db, require_etchery_or_admin)
 
 # Attach simple Area Map (public-facing map + admin toggles)
 from area_map import attach_area_map  # noqa: E402
 attach_area_map(api, db, require_admin)
+
+# Attach Etchery Lab (team page with file uploads)
+from etchery_lab import attach_etchery_lab  # noqa: E402
+attach_etchery_lab(api, db, require_etchery_or_admin)
 
 app.include_router(api)
 # Note: must be before app.include_router
@@ -2124,6 +2136,30 @@ async def on_startup():
                 logger.info(f"Updated admin password for: {email}")
             elif existing.get("role") != "admin":
                 await db.users.update_one({"email": email}, {"$set": {"role": "admin"}})
+
+    # Seed the Etchery partner account (single shared login for Hannah at The Etchery & Co)
+    etchery_email = os.environ.get("ETCHERY_EMAIL", "partner@theetcheryco.nz").lower()
+    etchery_password = os.environ.get("ETCHERY_PASSWORD", "EtcheryBloom2026!")
+    existing_etchery = await db.users.find_one({"email": etchery_email})
+    if not existing_etchery:
+        await db.users.insert_one({
+            "id": str(uuid.uuid4()),
+            "name": "The Etchery & Co",
+            "email": etchery_email,
+            "password_hash": hash_password(etchery_password),
+            "role": "etchery",
+            "created_at": utcnow_iso(),
+        })
+        logger.info(f"Seeded etchery partner user: {etchery_email}")
+    else:
+        if not verify_password(etchery_password, existing_etchery["password_hash"]):
+            await db.users.update_one(
+                {"email": etchery_email},
+                {"$set": {"password_hash": hash_password(etchery_password), "role": "etchery"}},
+            )
+            logger.info(f"Updated etchery partner password: {etchery_email}")
+        elif existing_etchery.get("role") != "etchery":
+            await db.users.update_one({"email": etchery_email}, {"$set": {"role": "etchery"}})
 
 
 @app.on_event("shutdown")

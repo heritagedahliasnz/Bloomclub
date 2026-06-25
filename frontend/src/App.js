@@ -22,6 +22,7 @@ import CheckoutReturnPage from "@/pages/CheckoutReturnPage";
 import SubscriberPage from "@/pages/SubscriberPage";
 import GrowerPortalPage from "@/pages/GrowerPortalPage";
 import TestLoginPage from "@/pages/TestLoginPage";
+import EtcheryPartnershipPage from "@/pages/EtcheryPartnershipPage";
 
 function isSubscriber(user) {
   if (!user) return false;
@@ -43,7 +44,7 @@ function SubscriberProtected({ children }) {
   return children;
 }
 
-function Protected({ children, adminOnly = false }) {
+function Protected({ children, adminOnly = false, adminOrEtchery = false }) {
   const { user, bootstrapped } = useAuth();
   if (!bootstrapped) {
     return (
@@ -53,6 +54,7 @@ function Protected({ children, adminOnly = false }) {
     );
   }
   if (!user) return <Navigate to="/login" replace />;
+  if (adminOrEtchery && user.role !== "admin" && user.role !== "etchery") return <Navigate to="/portal" replace />;
   if (adminOnly && user.role !== "admin") return <Navigate to="/portal" replace />;
   return children;
 }
@@ -60,7 +62,11 @@ function Protected({ children, adminOnly = false }) {
 function PublicOnly({ children }) {
   const { user, bootstrapped } = useAuth();
   if (!bootstrapped) return null;
-  if (user) return <Navigate to={user.role === "admin" ? "/admin" : "/portal"} replace />;
+  if (user) {
+    let dest = "/portal";
+    if (user.role === "admin" || user.role === "etchery") dest = "/admin";
+    return <Navigate to={dest} replace />;
+  }
   return children;
 }
 
@@ -83,6 +89,7 @@ function App() {
             <Route path="/waitlist" element={<WaitlistPage />} />
             <Route path="/subscribe" element={<SubscribePage />} />
             <Route path="/checkout/return" element={<CheckoutReturnPage />} />
+            <Route path="/partnership/etchery" element={<EtcheryPartnershipPage />} />
 
             {/* Auth, always accessible so admins can sign out & register a test grower */}
             <Route path="/login" element={<LoginPage />} />
@@ -91,7 +98,7 @@ function App() {
             {/* Grower portal */}
             <Route path="/portal" element={<Protected><PortalPage /></Protected>} />
             <Route path="/application" element={<Protected><ApplicationPage /></Protected>} />
-            <Route path="/admin" element={<Protected adminOnly><AdminPage /></Protected>} />
+            <Route path="/admin" element={<Protected adminOrEtchery><AdminPage /></Protected>} />
 
             {/* Subscriber portal (Phase C) */}
             <Route path="/subscriber" element={<SubscriberProtected><SubscriberPage /></SubscriberProtected>} />

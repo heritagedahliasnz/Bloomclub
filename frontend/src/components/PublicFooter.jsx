@@ -42,6 +42,7 @@ export default function PublicFooter() {
           { to: "/growers", label: "Meet the growers" },
           { to: "/territories", label: "Territory map" },
           { to: "/become-a-grower", label: "Become a grower" },
+          { to: "/partnership/etchery", label: "The Etchery Partnership" },
         ]} />
 
         <FooterCol title="Sign In" links={[

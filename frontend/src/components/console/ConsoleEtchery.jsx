@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import api, { formatApiError } from "@/lib/api";
 import TagProductsPanel from "@/components/console/etchery/TagProductsPanel";
 import TagOrdersPanel from "@/components/console/etchery/TagOrdersPanel";
+import WateringBlockLabPanel from "@/components/console/etchery/WateringBlockLabPanel";
 import {
   LayoutDashboard, Tag, Package, Droplets, Users as UsersIcon,
   Boxes, Coins, BarChart3, StickyNote, AlertCircle, Plus, Trash2, X, Edit2,
@@ -67,14 +68,7 @@ export default function ConsoleEtchery() {
       {section === "dashboard" && <DashboardPanel />}
       {section === "tags" && <TagProductsPanel />}
       {section === "orders" && <TagOrdersPanel />}
-      {section === "blocks" && <PlaceholderPanel title="Watering Block Program" milestone="E3"
-        copy="The joint Heritage Bloom Club × The Etchery rollout. Block-program dashboard widgets, project spend, remaining budget, growers supplied vs outstanding."
-        items={[
-          "Growers requiring blocks, blocks required / produced / dispatched",
-          "Project spend + remaining budget",
-          "Status by grower and territory",
-        ]}
-      />}
+      {section === "blocks" && <WateringBlockLabPanel />}
       {section === "growers" && <PlaceholderPanel title="Grower Watering Database" milestone="E3"
         copy="One row per Bloom Club grower (auto-seeded from the existing grower list). Each profile tracks subscriber mix, calculated block requirement, production status (8 stages), dispatch logistics, replacement history, and admin overrides."
         items={[

@@ -1,0 +1,40 @@
+{
+  "summary": "Iteration 16 - Full regression of the Etchery Partnership (E3) feature: backend role isolation + Etchery Lab CRUD/attachments/comments/status, plus end-to-end Playwright flow on the public marketing page, footer link, etchery partner login routing, Watering Block Lab (compose, file upload, detail modal with status + comments), and admin cross-role collaboration. New backend suite /app/backend/tests/test_etchery_lab.py runs 18 tests covering: etchery login role payload, 403 isolation on /api/admin/growers and /api/admin/applications, allow-through on /api/admin/etchery/{notes,tag-products,tag-orders,watering-blocks,lab/posts}, list rollup shape, create with author auto-fill, get/patch/status, attachment add+delete, attachment validators (non-data-URL rejected, bad mime rejected, >14MB rejected), comment add+delete, cross-role (admin GET + comment + create on etchery posts), and delete-then-404. All 18 PASS in ~3.9s. Frontend Playwright run verified the public /partnership/etchery page (logo /etchery-logo.webp, hero phrase, Visit theetcheryco.nz CTA with target=_blank, Etchery sign-in CTA to /login, pillars section, footer link 'The Etchery Partnership'), home-page footer also exposes the partnership link, etchery partner login redirects to /admin with sidebar containing ONLY 'Etchery Partnership' (zero forbidden tabs found) and labelled 'Etchery Partner' (not 'Administrator'), Watering Block Lab loaded with rollup tiles + filters + Drop-an-idea button, compose (no-file and with-file) succeeded with the file appearing as an image tile on the post card, detail modal exposes all 5 status buttons + edit + add-files + comment textarea/submit/attach with comment posted and status flipped to In progress live, admin login still sees ALL tabs (Overview, Growers, Applications, Subscriptions, Waitlist, Map, Site Content, Media Library, Email Outbox, Test Mode, Etchery Partnership) labelled 'Administrator' and could create lab posts via the same UI. All E2E-prefixed test posts cleaned up at end of run (remaining=0).",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_etchery_lab.py",
+    "/app/test_reports/pytest/etchery_lab_results.xml"
+  ],
+  "pytest_results": "18 passed, 0 failed in 3.91s",
+  "action_items": [],
+  "critical_code_review_comments": [
+    "etchery_lab.py (276 LoC) is clean: Pydantic schemas with bounds, _validate_attachments() guards against non-data-URL, disallowed mime prefixes, base64 decode errors, and the 14MB total cap; ALL list-returning queries project out _id; status route uses $set with updated_at refresh; comments/attachments use $push or rewrite-then-$set atomically.",
+    "Role isolation is correctly enforced TWO ways: require_etchery_or_admin gates the entire /api/admin/etchery/* tree (allows both roles), and the other /api/admin/* routes use require_admin which returns 403 to etchery sessions (verified for /admin/growers and /admin/applications).",
+    "Author identity on posts/comments is filled server-side from the logged-in user (id+name+role) - cannot be spoofed by a client payload. Author.role correctly differentiates 'admin' vs 'etchery' (verified in tests).",
+    "Frontend Protected wrapper carries adminOrEtchery flag and AdminPage filters SECTIONS by role - the SECTIONS list rendered for etchery role contains a single entry, so even direct nav clicks cannot land on admin-only sub-pages. Sidebar role label is data-driven from user.role.",
+    "Attachment storage is inline base64 (same pattern as media_assets) - safe under the 16MB Mongo doc cap thanks to the 14MB per-post total, 12-attachment limit, and mime allowlist that excludes executables and disallowed types.",
+    "EtcheryPartnershipPage is fully public (no auth gate), uses an external-link target=_blank with rel=noreferrer for theetcheryco.nz, and reuses PublicFooter so the Network column 'The Etchery Partnership' link is visible site-wide.",
+    "WateringBlockLabPanel exposes a full set of data-testid hooks (lab-rollup, lab-kind-filter, lab-status-filter, lab-new-post-btn, lab-composer, lab-title-input, lab-body-input, lab-tags-input, lab-upload-btn, lab-file-input, lab-file-staging, lab-submit, lab-detail-modal, lab-status-{open|shortlisted|in_progress|done|parked}, lab-edit-btn, lab-add-files-btn, lab-comment-input, lab-comment-submit, lab-comment-attach-btn, lab-att-<id>, lab-comment-<id>) - excellent testability.",
+    "WateringBlockLabPanel.jsx is ~750 LoC in a single file. It's still readable (StagedFile, PostCard, ComposerModal, DetailModal, AttachmentTile sub-components inline) but is past the 700-line guideline - consider extracting ComposerModal and DetailModal into siblings in /components/console/etchery/lab/ for future maintainability. Not a blocker."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_etchery_lab.py (new, 18 tests)",
+    "/app/test_reports/iteration_16.json (this report)",
+    "/app/test_reports/pytest/etchery_lab_results.xml (junit output)"
+  ],
+  "success_rate": {"backend": "100% (18/18)", "frontend": "100% on all required flows (public page + footer + etchery login isolation + lab compose + file upload + detail modal comment + status change + admin cross-role)"},
+  "test_credentials": "Admin: heritagebloomclub@gmail.com / BloomAdmin2026!; Etchery: partner@theetcheryco.nz / EtcheryBloom2026! - both worked.",
+  "seed_data_creation": "Backend test fixture and Playwright run created ~5 lab posts (titles prefixed E2E or TEST_) plus their attachments/comments. ALL cleaned up via /api/admin/etchery/lab/posts/{id} DELETE at end of run. Confirmed remaining lab posts = 0 after cleanup.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Run `pytest /app/backend/tests/test_etchery_lab.py -v` (~4s, 18 tests, self-cleaning). Pairs with the existing /app/backend/tests/test_etchery_e2.py (19 tests) for full Etchery coverage. If WateringBlockLabPanel ever splits into sub-files, the data-testids should be preserved 1:1 to keep the Playwright script working. Etchery partner credentials are seeded at startup in server.py (~line 2141) - if the partner password changes, update the seed AND /app/memory/test_credentials.md (line 21-26).",
+  "rca_of_the_issue": "N/A - feature is functioning per spec; no issues found."
+}
